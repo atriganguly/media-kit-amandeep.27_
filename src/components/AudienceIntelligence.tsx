@@ -35,26 +35,20 @@ export function AudienceIntelligence({ audience }: AudienceIntelligenceProps) {
               role="img"
               aria-label={`Female ${audience.genderSplit.female}%, Male ${audience.genderSplit.male}%, Other ${audience.genderSplit.other}%`}
             >
-              <rect
-                x="0"
-                y="0"
-                width={audience.genderSplit.female}
-                height="6"
-                fill="var(--ink-primary)"
-              />
+              <rect x="0" y="0" width={audience.genderSplit.female} height="6" fill="#141413" />
               <rect
                 x={audience.genderSplit.female}
                 y="0"
                 width={audience.genderSplit.male}
                 height="6"
-                fill="var(--accent-bronze)"
+                fill="#9A7B4F"
               />
               <rect
                 x={audience.genderSplit.female + audience.genderSplit.male}
                 y="0"
                 width={audience.genderSplit.other}
                 height="6"
-                fill="var(--border-hairline)"
+                fill="#D4CEC3"
               />
             </svg>
             <div className="mt-3 flex items-center justify-between gap-2 font-mono text-xs tabular-nums">
@@ -79,7 +73,7 @@ export function AudienceIntelligence({ audience }: AudienceIntelligenceProps) {
                 <div className="h-1.5 w-full bg-hairline">
                   <div
                     className="h-full bg-ink-primary"
-                    style={{ width: `${Math.min(Math.max(bracket.percentage, 0), 100)}%` }}
+                    style={{ width: `${bracket.percentage}%` }}
                   />
                 </div>
               </div>
@@ -109,7 +103,7 @@ export function AudienceIntelligence({ audience }: AudienceIntelligenceProps) {
                 <div className="h-1.5 w-full bg-hairline">
                   <div
                     className="h-full bg-bronze"
-                    style={{ width: `${Math.min(Math.max(item.percentage, 0), 100)}%` }}
+                    style={{ width: `${Math.min(item.percentage * 2.2, 100)}%` }}
                   />
                 </div>
               </div>

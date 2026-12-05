@@ -1,6 +1,6 @@
 import { Check, Copy, Lock, Mail, Sparkles } from 'lucide-react';
 import { useState } from 'react';
-import { ALL_VERTICALS, type NicheVerticalId, type PricingConfig } from '../types/mediaKit';
+import type { NicheVerticalId, PricingConfig } from '../types/mediaKit';
 
 interface CollaborationRatesProps {
   pricing: PricingConfig;
@@ -75,14 +75,12 @@ export function CollaborationRates({
   }
 
   const filteredPackages =
-    activeVertical === ALL_VERTICALS
+    activeVertical === 'all'
       ? pricing.packages
       : pricing.packages.filter((pkg) => pkg.verticalFit.includes(activeVertical));
 
   const activePackage =
-    filteredPackages.find((p) => p.id === selectedPackageId) ??
-    filteredPackages[0] ??
-    pricing.packages[0];
+    filteredPackages.find((p) => p.id === selectedPackageId) ?? filteredPackages[0];
   const activeUsage =
     pricing.usageRightsMultipliers.find((u) => u.id === selectedUsageId) ??
     pricing.usageRightsMultipliers[0];
@@ -93,19 +91,18 @@ export function CollaborationRates({
   if (!activePackage || !activeUsage || !activeExclusivity) {
     return (
       <section className="border-b border-hairline py-12">
-        <div className="border border-hairline bg-surface p-8 text-center text-xs text-ink-secondary">
-          Rate packages are currently being updated. Contact{' '}
-          <a
-            href={`mailto:${bookingEmail}`}
-            className="font-mono text-ink-primary underline decoration-hairline underline-offset-4"
-          >
+        <p className="border border-hairline bg-surface px-6 py-8 text-center text-xs text-ink-secondary">
+          No rate packages configured for this vertical yet. Contact{' '}
+          <a href={`mailto:${bookingEmail}`} className="underline">
             {bookingEmail}
           </a>{' '}
-          for a custom quote.
-        </div>
+          for a bespoke quote.
+        </p>
       </section>
     );
   }
+
+  const formatMultiplier = (m: number) => `${Number(m.toFixed(2))}x`;
 
   const estimatedTotal = Math.round(
     activePackage.startingPriceUsd *
@@ -116,24 +113,16 @@ export function CollaborationRates({
   const proposalBrief = [
     `Partnership Brief — ${creatorName}`,
     `Deliverable Package: ${activePackage.name} (${pricing.currencySymbol}${activePackage.startingPriceUsd.toLocaleString()})`,
-    `Usage Rights: ${activeUsage.label} (${activeUsage.multiplier}x)`,
-    `Category Exclusivity: ${activeExclusivity.label} (${activeExclusivity.multiplier}x)`,
+    `Usage Rights: ${activeUsage.label} (${formatMultiplier(activeUsage.multiplier)})`,
+    `Category Exclusivity: ${activeExclusivity.label} (${formatMultiplier(activeExclusivity.multiplier)})`,
     `Estimated Investment: ${pricing.currencySymbol}${estimatedTotal.toLocaleString()}`,
     `Turnaround: ${activePackage.turnaroundDays} business days from brief & product receipt`,
   ].join('\n');
 
-  const handleCopyBrief = async () => {
-    let success = false;
+  const handleCopyBrief = () => {
     if (navigator.clipboard?.writeText) {
-      try {
-        await navigator.clipboard.writeText(proposalBrief);
-        success = true;
-      } catch {
-        success = false;
-      }
-    }
-    if (!success) {
-      const previousFocus = document.activeElement as HTMLElement | null;
+      navigator.clipboard.writeText(proposalBrief).catch(() => {});
+    } else {
       const textarea = document.createElement('textarea');
       textarea.value = proposalBrief;
       textarea.setAttribute('readonly', '');
@@ -141,18 +130,11 @@ export function CollaborationRates({
       textarea.style.opacity = '0';
       document.body.appendChild(textarea);
       textarea.select();
-      try {
-        success = document.execCommand('copy');
-      } catch {
-        success = false;
-      }
+      document.execCommand('copy');
       document.body.removeChild(textarea);
-      previousFocus?.focus();
     }
-    if (success) {
-      setCopiedBrief(true);
-      window.setTimeout(() => setCopiedBrief(false), 2200);
-    }
+    setCopiedBrief(true);
+    window.setTimeout(() => setCopiedBrief(false), 2200);
   };
 
   return (
@@ -174,79 +156,73 @@ export function CollaborationRates({
       </div>
 
       {/* Baseline Organic Packages */}
-      {filteredPackages.length === 0 ? (
-        <div className="border border-hairline bg-surface p-6 text-center text-xs text-ink-secondary">
-          No packages are mapped to this vertical filter. Select &ldquo;All Verticals&rdquo; to view all packages.
-        </div>
-      ) : (
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-          {filteredPackages.map((pkg) => {
-            const isSelected = pkg.id === activePackage.id;
-            return (
-              <div
-                key={pkg.id}
-                className={`avoid-break flex flex-col justify-between border p-6 transition-colors ${
-                  isSelected
-                    ? 'border-bronze bg-surface'
-                    : 'border-hairline bg-surface/60'
-                }`}
-              >
-                <div>
-                  <div className="flex items-start justify-between gap-3">
-                    <h3 className="font-serif text-2xl font-normal text-ink-primary">
-                      {pkg.name}
-                    </h3>
-                    <span className="font-mono text-[11px] text-ink-secondary">
-                      {pkg.turnaroundDays}d SLA
-                    </span>
-                  </div>
-
-                  <div className="mt-3 flex items-baseline gap-1.5 border-b border-hairline pb-4">
-                    <span className="text-[11px] uppercase tracking-[0.14em] text-ink-secondary">
-                      Starting at
-                    </span>
-                    <span className="font-mono text-2xl font-medium tabular-nums text-ink-primary">
-                      {pricing.currencySymbol}
-                      {pkg.startingPriceUsd.toLocaleString()}
-                    </span>
-                  </div>
-
-                  <ul className="mt-4 space-y-2">
-                    {pkg.deliverables.map((line) => (
-                      <li
-                        key={line}
-                        className="flex items-start gap-2 text-xs leading-relaxed text-ink-primary"
-                      >
-                        <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-bronze" />
-                        <span>{line}</span>
-                      </li>
-                    ))}
-                  </ul>
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+        {filteredPackages.map((pkg) => {
+          const isSelected = pkg.id === activePackage.id;
+          return (
+            <div
+              key={pkg.id}
+              className={`avoid-break flex flex-col justify-between border p-6 transition-colors ${
+                isSelected
+                  ? 'border-bronze bg-surface'
+                  : 'border-hairline bg-surface/60'
+              }`}
+            >
+              <div>
+                <div className="flex items-start justify-between gap-3">
+                  <h3 className="font-serif text-2xl font-normal text-ink-primary">
+                    {pkg.name}
+                  </h3>
+                  <span className="font-mono text-[11px] text-ink-secondary">
+                    {pkg.turnaroundDays}d SLA
+                  </span>
                 </div>
 
-                <div className="mt-6 border-t border-hairline pt-4">
-                  <p className="text-[11px] leading-relaxed text-ink-secondary">
-                    <strong className="font-medium text-ink-primary">Ideal for:</strong>{' '}
-                    {pkg.idealFor}
-                  </p>
-                  <button
-                    type="button"
-                    onClick={() => onSelectPackage(pkg.id)}
-                    aria-pressed={isSelected}
-                    className={`no-print mt-4 w-full rounded-sm border px-3 py-2 text-xs font-medium uppercase tracking-[0.14em] transition-colors ${
-                      isSelected
-                        ? 'border-ink-primary bg-ink-primary text-canvas'
-                        : 'border-hairline bg-canvas text-ink-primary hover:border-ink-primary'
-                    }`}
-                  >
-                    {isSelected ? 'Selected in Estimator' : 'Configure Scope'}
-                  </button>
+                <div className="mt-3 flex items-baseline gap-1.5 border-b border-hairline pb-4">
+                  <span className="text-[11px] uppercase tracking-[0.14em] text-ink-secondary">
+                    Starting at
+                  </span>
+                  <span className="font-mono text-2xl font-medium tabular-nums text-ink-primary">
+                    {pricing.currencySymbol}
+                    {pkg.startingPriceUsd.toLocaleString()}
+                  </span>
                 </div>
+
+                <ul className="mt-4 space-y-2">
+                  {pkg.deliverables.map((line) => (
+                    <li
+                      key={line}
+                      className="flex items-start gap-2 text-xs leading-relaxed text-ink-primary"
+                    >
+                      <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-bronze" />
+                      <span>{line}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
-            );
-          })}
-        </div>
-      )}
+
+              <div className="mt-6 border-t border-hairline pt-4">
+                <p className="text-[11px] leading-relaxed text-ink-secondary">
+                  <strong className="font-medium text-ink-primary">Ideal for:</strong>{' '}
+                  {pkg.idealFor}
+                </p>
+                <button
+                  type="button"
+                  onClick={() => onSelectPackage(pkg.id)}
+                  aria-pressed={isSelected}
+                  className={`no-print mt-4 w-full rounded-sm border px-3 py-2 text-xs font-medium uppercase tracking-[0.14em] transition-colors ${
+                    isSelected
+                      ? 'border-ink-primary bg-ink-primary text-canvas'
+                      : 'border-hairline bg-canvas text-ink-primary hover:border-ink-primary'
+                  }`}
+                >
+                  {isSelected ? 'Selected in Estimator' : 'Configure Scope'}
+                </button>
+              </div>
+            </div>
+          );
+        })}
+      </div>
 
       {/* Interactive Bespoke Scope & Quote Builder */}
       <div className="avoid-break mt-8 border border-hairline bg-surface p-6 sm:p-8">
@@ -285,7 +261,7 @@ export function CollaborationRates({
                     >
                       <div className="flex items-center justify-between">
                         <span className="font-mono text-xs font-medium text-bronze">
-                          {opt.multiplier.toFixed(2).replace(/\.00$/, '.0')}x
+                          {formatMultiplier(opt.multiplier)}
                         </span>
                         {selected && (
                           <Check className="h-3.5 w-3.5 text-bronze" strokeWidth={1.5} />
@@ -324,7 +300,7 @@ export function CollaborationRates({
                     >
                       <div className="flex items-center justify-between">
                         <span className="font-mono text-xs font-medium text-bronze">
-                          {opt.multiplier.toFixed(2).replace(/\.00$/, '.0')}x
+                          {formatMultiplier(opt.multiplier)}
                         </span>
                         {selected && (
                           <Check className="h-3.5 w-3.5 text-bronze" strokeWidth={1.5} />
@@ -353,8 +329,8 @@ export function CollaborationRates({
                 {estimatedTotal.toLocaleString()}
               </p>
               <p className="mt-2 text-xs text-ink-secondary">
-                {activePackage.name} · {activeUsage.multiplier}x usage ·{' '}
-                {activeExclusivity.multiplier}x exclusivity
+                {activePackage.name} · {formatMultiplier(activeUsage.multiplier)} usage ·{' '}
+                {formatMultiplier(activeExclusivity.multiplier)} exclusivity
               </p>
             </div>
 

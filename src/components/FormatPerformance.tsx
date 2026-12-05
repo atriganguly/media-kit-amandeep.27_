@@ -7,8 +7,9 @@ interface FormatPerformanceProps {
 
 export function FormatPerformance({ formats }: FormatPerformanceProps) {
   const getIcon = (format: FormatMetric['format']) => {
-    if (/reel|video|cinema/i.test(format)) return Film;
-    if (/carousel|editorial|lookbook/i.test(format)) return Layers;
+    const normalized = format.toLowerCase();
+    if (normalized.includes('reel') || normalized.includes('video')) return Film;
+    if (normalized.includes('carousel') || normalized.includes('editorial')) return Layers;
     return Smartphone;
   };
 

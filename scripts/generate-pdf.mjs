@@ -10,6 +10,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const distDir = path.join(root, 'dist');
 const pdfPath = path.join(distDir, 'media-kit.pdf');
 const ogPath = path.join(distDir, 'og-image.png');
+const PORT = 4173;
 
 async function main() {
   if (!existsSync(path.join(distDir, 'index.html'))) {
@@ -18,14 +19,8 @@ async function main() {
 
   const server = await preview({
     root,
-    preview: { port: 0, host: '127.0.0.1' },
+    preview: { port: PORT, host: '127.0.0.1', strictPort: true },
   });
-  const baseUrl = server.resolvedUrls?.local[0];
-  if (!baseUrl) {
-    await server.close();
-    throw new Error('Failed to resolve Vite preview server URL.');
-  }
-
   const browser = await chromium.launch();
   try {
     const page = await browser.newPage({ viewport: { width: 1200, height: 630 } });
@@ -39,7 +34,7 @@ async function main() {
       if (res.status() >= 400) problems.push(`HTTP ${res.status()}: ${res.url()}`);
     });
 
-    await page.goto(baseUrl, { waitUntil: 'networkidle' });
+    await page.goto(`http://127.0.0.1:${PORT}/`, { waitUntil: 'networkidle' });
     await page.evaluate(() => document.fonts.ready);
     await page.waitForFunction(
       () => [...document.images].every((img) => img.complete && img.naturalWidth > 0),

@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs';
-import { defineConfig, type Plugin } from 'vite';
+import { defineConfig, loadEnv, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 
 const DATA_FILE = new URL('./src/data/kit.data.json', import.meta.url);
@@ -11,34 +11,18 @@ const esc = (v: string): string =>
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;');
 
-function normalizeSiteUrl(rawUrl: string, fallbackUrl: string): string {
-  for (const candidate of [rawUrl, fallbackUrl]) {
-    const trimmed = candidate.trim();
-    if (!trimmed) continue;
-    try {
-      const parsed = new URL(trimmed);
-      if (parsed.protocol === 'http:' || parsed.protocol === 'https:') {
-        return parsed.href.replace(/\/+$/, '') + '/';
-      }
-    } catch {
-      // Try next candidate
-    }
-  }
-  throw new Error('Invalid VITE_SITE_URL and meta.liveUrl: expected an http(s) URL.');
-}
-
 /**
  * Injects <title>, description, canonical, Open Graph / Twitter tags and a
  * monogram favicon into index.html from src/data/kit.data.json, so the JSON
  * stays the single source of truth.
  */
-function kitHeadMeta(): Plugin {
+function kitHeadMeta(siteUrlOverride?: string): Plugin {
   return {
     name: 'kit-head-meta',
     transformIndexHtml(html) {
       const kit = JSON.parse(readFileSync(DATA_FILE, 'utf-8'));
       const { meta, creator, headlineMetrics } = kit;
-      const site = normalizeSiteUrl(process.env.VITE_SITE_URL || '', meta.liveUrl || '');
+      const site = (siteUrlOverride || process.env.VITE_SITE_URL || meta.liveUrl).replace(/\/+$/, '') + '/';
       const title = `${creator.fullName} (${creator.handle}) — Media Kit`;
       const description = `${meta.editionLabel}. ${creator.tagline}`;
       const ogDescription = headlineMetrics
@@ -91,7 +75,10 @@ function kitHeadMeta(): Plugin {
   };
 }
 
-export default defineConfig({
-  plugins: [react(), kitHeadMeta()],
-  base: './',
+export default defineConfig(({ mode }) => {
+  const env = loadEnv(mode, process.cwd(), '');
+  return {
+    plugins: [react(), kitHeadMeta(env.VITE_SITE_URL)],
+    base: './',
+  };
 });

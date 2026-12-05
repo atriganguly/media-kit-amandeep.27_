@@ -12,18 +12,10 @@ interface BookingFooterProps {
 export function BookingFooter({ contact, meta, creator }: BookingFooterProps) {
   const [copiedEmail, setCopiedEmail] = useState(false);
 
-  const handleCopyEmail = async () => {
-    let success = false;
+  const handleCopyEmail = () => {
     if (navigator.clipboard?.writeText) {
-      try {
-        await navigator.clipboard.writeText(contact.bookingEmail);
-        success = true;
-      } catch {
-        success = false;
-      }
-    }
-    if (!success) {
-      const previousFocus = document.activeElement as HTMLElement | null;
+      navigator.clipboard.writeText(contact.bookingEmail).catch(() => {});
+    } else {
       const textarea = document.createElement('textarea');
       textarea.value = contact.bookingEmail;
       textarea.setAttribute('readonly', '');
@@ -31,18 +23,11 @@ export function BookingFooter({ contact, meta, creator }: BookingFooterProps) {
       textarea.style.opacity = '0';
       document.body.appendChild(textarea);
       textarea.select();
-      try {
-        success = document.execCommand('copy');
-      } catch {
-        success = false;
-      }
+      document.execCommand('copy');
       document.body.removeChild(textarea);
-      previousFocus?.focus();
     }
-    if (success) {
-      setCopiedEmail(true);
-      window.setTimeout(() => setCopiedEmail(false), 2000);
-    }
+    setCopiedEmail(true);
+    window.setTimeout(() => setCopiedEmail(false), 2000);
   };
 
   return (

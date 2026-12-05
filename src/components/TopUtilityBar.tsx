@@ -73,26 +73,15 @@ export function TopUtilityBar({
           </button>
 
           {isCustomView ? (
-            <>
-              <button
-                type="button"
-                onClick={onExportCustomPdf}
-                title="Opens your browser's print dialog — choose 'Save as PDF' as the destination"
-                className="inline-flex items-center gap-1.5 rounded-sm bg-ink-primary px-3.5 py-1.5 text-xs font-medium text-canvas transition-opacity hover:opacity-90"
-              >
-                <FileText className="h-3.5 w-3.5" strokeWidth={1.25} />
-                <span>Export Custom View (PDF)</span>
-              </button>
-              <a
-                href={canonicalPdfPath}
-                download={pdfFileName}
-                title="Download full canonical PDF"
-                aria-label="Download full canonical PDF"
-                className="inline-flex items-center gap-1.5 rounded-sm border border-hairline bg-surface px-2.5 py-1.5 text-xs font-medium text-ink-primary transition-colors hover:border-ink-primary"
-              >
-                <Download className="h-3.5 w-3.5" strokeWidth={1.25} />
-              </a>
-            </>
+            <button
+              type="button"
+              onClick={onExportCustomPdf}
+              title="Opens your browser's print dialog — choose 'Save as PDF' as the destination"
+              className="inline-flex items-center gap-1.5 rounded-sm bg-ink-primary px-3.5 py-1.5 text-xs font-medium text-canvas transition-opacity hover:opacity-90"
+            >
+              <FileText className="h-3.5 w-3.5" strokeWidth={1.25} />
+              <span>Export Custom View (PDF)</span>
+            </button>
           ) : (
             <a
               href={canonicalPdfPath}
