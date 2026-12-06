@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { createGitHubClient, parseRepo, utf8ToBase64, type RepoRef } from './lib/github.ts';
+import { friendlyError, NO_PUSH_MESSAGE } from './lib/friendlyErrors.ts';
 import { IMAGE_DIR } from './lib/images.ts';
 import type { Json } from './lib/jsonTree.ts';
 import type { RemoteImage, StagedImage } from './types.ts';
@@ -45,8 +46,17 @@ function serializeKit(doc: Json): string {
   return `${JSON.stringify(doc, null, 2)}\n`;
 }
 
-function errorMessage(err: unknown): string {
-  return err instanceof Error ? err.message : 'Something went wrong.';
+function countWord(count: number, one: string, many: string): string {
+  return `${count} ${count === 1 ? one : many}`;
+}
+
+/** Plain-language summary of what is waiting to go live. */
+function summarize(kitChanged: boolean, newPhotos: number, removedPhotos: number): string {
+  const parts: string[] = [];
+  if (kitChanged) parts.push('1 text change');
+  if (newPhotos > 0) parts.push(countWord(newPhotos, 'new photo', 'new photos'));
+  if (removedPhotos > 0) parts.push(countWord(removedPhotos, 'photo removed', 'photos removed'));
+  return parts.length > 0 ? parts.join(', ') : 'Nothing new to share yet';
 }
 
 export function PublishPanel({
@@ -65,7 +75,6 @@ export function PublishPanel({
   const [busy, setBusy] = useState<'connect' | 'publish' | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [commitUrl, setCommitUrl] = useState<string | null>(null);
-  const [message, setMessage] = useState(DEFAULT_MESSAGE);
 
   const serialized = serializeKit(doc);
   const kitChanged = session !== null && serialized !== session.remoteText;
@@ -97,9 +106,7 @@ export function PublishPanel({
       const { canPush } = await client.verifyAccess();
       if (!canPush) {
         setSession(null);
-        setError(
-          'This token cannot push to the repository. Use a token with Contents: Read and write.',
-        );
+        setError(NO_PUSH_MESSAGE);
         return;
       }
       const [images, kit] = await Promise.all([
@@ -110,7 +117,7 @@ export function PublishPanel({
       onRemoteImages(images.map((img) => ({ name: img.name, size: img.size })));
     } catch (err) {
       setSession(null);
-      setError(errorMessage(err));
+      setError(friendlyError(err));
     } finally {
       setBusy(null);
     }
@@ -126,11 +133,9 @@ export function PublishPanel({
       })),
     ];
     const deletions = pendingDeletes.map((name) => `${IMAGE_DIR}/${name}`);
-    const commitMessage = message.trim() || DEFAULT_MESSAGE;
 
-    const { owner, repo: repoName, branch: branchName } = session.ref;
     const confirmed = window.confirm(
-      `Commit ${upserts.length} file(s) and delete ${deletions.length} file(s) on branch "${branchName}" of ${owner}/${repoName}?\n\nThe live site redeploys automatically after the commit.`,
+      'Ready to go live? Your changes will show on your site in about 2 minutes.',
     );
     if (!confirmed) return;
 
@@ -139,7 +144,7 @@ export function PublishPanel({
     setCommitUrl(null);
     try {
       const result = await session.client.commit({
-        message: commitMessage,
+        message: DEFAULT_MESSAGE,
         upserts,
         deletions,
       });
@@ -149,8 +154,8 @@ export function PublishPanel({
       try {
         const images = await session.client.listImages();
         onRemoteImages(images.map((img) => ({ name: img.name, size: img.size })));
-      } catch (err) {
-        setError(`Committed, but the image list could not be refreshed: ${errorMessage(err)}`);
+      } catch {
+        setError("You're live! Photos may take a moment to refresh.");
       }
 
       onPublished({
@@ -159,7 +164,7 @@ export function PublishPanel({
         deletedNames: [...pendingDeletes],
       });
     } catch (err) {
-      setError(errorMessage(err));
+      setError(friendlyError(err));
     } finally {
       setBusy(null);
     }
@@ -169,41 +174,49 @@ export function PublishPanel({
     <section aria-labelledby="admin-publish-heading" className="space-y-4 text-sm">
       <div className="space-y-2">
         <h3 id="admin-publish-heading" className="font-serif text-base text-ink-primary">
-          Publish
+          Go live 🚀
         </h3>
         <p className="text-xs text-ink-secondary">
-          Use a fine-grained personal access token limited to this repository only, with
-          Contents: Read and write. The token stays in memory: it is gone when the page
-          reloads and is never written to storage.
+          Ready to share your changes? You'll need your publishing pass (a one-time code from
+          whoever manages your site). Paste it below. It stays only on this page and disappears
+          when you close or refresh it.
         </p>
       </div>
 
-      <label className="block space-y-1">
-        <span className="text-xs font-medium">Repository (owner/repo)</span>
-        <input
-          value={repo}
-          readOnly={REPO_DEFAULT !== ''}
-          onChange={(event) => changeRepo(event.target.value)}
-          placeholder="owner/repo"
-          autoComplete="off"
-          spellCheck={false}
-          className={INPUT}
-        />
-      </label>
+      {REPO_DEFAULT === '' && (
+        <details className="text-xs text-ink-secondary">
+          <summary className="cursor-pointer">
+            Site details (only if someone asked you to fill this in)
+          </summary>
+          <div className="mt-3 space-y-3">
+            <label className="block space-y-1">
+              <span className="text-xs font-medium text-ink-primary">Site name</span>
+              <input
+                value={repo}
+                onChange={(event) => changeRepo(event.target.value)}
+                placeholder="yourname/your-kit"
+                autoComplete="off"
+                spellCheck={false}
+                className={INPUT}
+              />
+            </label>
+
+            <label className="block space-y-1">
+              <span className="text-xs font-medium text-ink-primary">Version</span>
+              <input
+                value={branch}
+                onChange={(event) => changeBranch(event.target.value)}
+                autoComplete="off"
+                spellCheck={false}
+                className={INPUT}
+              />
+            </label>
+          </div>
+        </details>
+      )}
 
       <label className="block space-y-1">
-        <span className="text-xs font-medium">Branch</span>
-        <input
-          value={branch}
-          onChange={(event) => changeBranch(event.target.value)}
-          autoComplete="off"
-          spellCheck={false}
-          className={INPUT}
-        />
-      </label>
-
-      <label className="block space-y-1">
-        <span className="text-xs font-medium">GitHub token</span>
+        <span className="text-xs font-medium">Publishing pass</span>
         <input
           type="password"
           autoComplete="off"
@@ -221,41 +234,29 @@ export function PublishPanel({
           disabled={busy !== null || token.trim() === ''}
           className={BUTTON}
         >
-          {busy === 'connect' ? 'Connecting...' : 'Connect'}
+          {busy === 'connect' ? 'Checking…' : 'Unlock publishing'}
         </button>
         <p className="text-xs text-ink-secondary">
-          {session
-            ? `Connected to ${session.ref.owner}/${session.ref.repo} on ${session.ref.branch}.`
-            : 'Not connected.'}
+          {session ? 'Unlocked ✓' : 'Not unlocked yet'}
         </p>
       </div>
 
       {session && (
         <p className="text-xs text-ink-secondary">
-          Pending: {kitChanged ? 'kit data changed' : 'no content changes'},{' '}
-          {staged.length} image(s) to add, {pendingDeletes.length} to delete.
+          {summarize(
+            kitChanged,
+            staged.length,
+            pendingDeletes.length,
+          )}
         </p>
       )}
 
-      <label className="block space-y-1">
-        <span className="text-xs font-medium">Commit message</span>
-        <input
-          value={message}
-          onChange={(event) => setMessage(event.target.value)}
-          autoComplete="off"
-          className={INPUT}
-        />
-      </label>
-
       <div className="flex flex-wrap items-center gap-3">
         <button type="button" onClick={publish} disabled={!canPublish} className={PRIMARY}>
-          {busy === 'publish' ? 'Publishing...' : 'Publish'}
+          {busy === 'publish' ? 'Going live…' : 'Go live 🚀'}
         </button>
         {session && hasErrors && (
-          <p className="text-xs text-red-700">Fix the problems listed above before publishing.</p>
-        )}
-        {session && !hasErrors && changeCount === 0 && (
-          <p className="text-xs text-ink-secondary">Nothing to publish.</p>
+          <p className="text-xs text-red-700">Fix the items marked “Needs a look” first.</p>
         )}
       </div>
 
@@ -267,16 +268,15 @@ export function PublishPanel({
 
       {commitUrl && (
         <p role="status" className="text-xs text-ink-primary">
-          Committed.{' '}
+          You're live! ✨ Your update will show up in about 2 minutes.{' '}
           <a
             href={commitUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="underline underline-offset-4"
           >
-            View commit
+            See what changed
           </a>
-          . The site redeploys automatically in ~2 minutes.
         </p>
       )}
     </section>

@@ -13,7 +13,7 @@ function formatKb(bytes: number): string {
 }
 
 function formatUsage(count: number): string {
-  return `used ${count}×`;
+  return `Used in ${count} ${count === 1 ? 'spot' : 'spots'}`;
 }
 
 export function ImageManager(props: ImageManagerProps) {
@@ -53,8 +53,8 @@ export function ImageManager(props: ImageManagerProps) {
     const usage = usageCount(image.name);
     const deleteTitle =
       usage > 0
-        ? `Used in ${usage} place${usage === 1 ? '' : 's'}. Remove those references before deleting.`
-        : 'Delete this image when you publish.';
+        ? 'This photo is still used on your kit. Swap it out first.'
+        : 'Delete this photo when you go live.';
     cards.push(
       <li
         key={`remote-${image.name}`}
@@ -76,7 +76,7 @@ export function ImageManager(props: ImageManagerProps) {
             >
               {image.name}
             </span>
-            {pending && <span className={deleteBadgeClass}>will delete</span>}
+            {pending && <span className={deleteBadgeClass}>Will be removed</span>}
           </div>
           <p className="text-xs text-ink-secondary">
             {formatKb(image.size)} · {formatUsage(usage)}
@@ -121,7 +121,7 @@ export function ImageManager(props: ImageManagerProps) {
             <span title={image.name} className="truncate text-xs font-medium text-ink-primary">
               {image.name}
             </span>
-            <span className={badgeClass}>new</span>
+            <span className={badgeClass}>New</span>
           </div>
           <p className="text-xs text-ink-secondary">
             {formatKb(image.size)} · {formatUsage(usageCount(image.name))}
@@ -144,7 +144,7 @@ export function ImageManager(props: ImageManagerProps) {
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div className="space-y-1">
           <label className="flex flex-col gap-1">
-            <span className="text-xs font-medium text-ink-secondary">Upload image</span>
+            <span className="text-xs font-medium text-ink-secondary">Upload photo</span>
             <input
               type="file"
               accept="image/*"
@@ -155,7 +155,7 @@ export function ImageManager(props: ImageManagerProps) {
             />
           </label>
           <p className="text-xs text-ink-secondary">
-            Max 2 MB; jpg, png, webp, avif, gif. Files commit to public/images/ on Publish.
+            Max 2 MB · JPG, PNG, WebP, AVIF or GIF. New photos go live when you press Go live.
           </p>
           {busy && <p className="text-xs text-ink-secondary">Adding images…</p>}
         </div>
@@ -170,7 +170,7 @@ export function ImageManager(props: ImageManagerProps) {
       )}
 
       {cards.length === 0 ? (
-        <p className="text-xs text-ink-secondary">No images yet.</p>
+        <p className="text-xs text-ink-secondary">Your current photos show up here once you unlock publishing. Photos you add now appear straight away.</p>
       ) : (
         <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4">{cards}</ul>
       )}

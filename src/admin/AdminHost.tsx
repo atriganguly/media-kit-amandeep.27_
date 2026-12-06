@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { launchBlocks, launchFindings } from '../../scripts/launch-rules.ts';
 import { validateKit } from '../../scripts/validate-kit.ts';
 import type { MediaKitData } from '../types/mediaKit.ts';
 import { ImageManager } from './ImageManager.tsx';
@@ -6,6 +7,7 @@ import { LoginDialog } from './LoginDialog.tsx';
 import { PublishPanel, type PublishedSnapshot } from './PublishPanel.tsx';
 import { TreeEditor } from './TreeEditor.tsx';
 import { findImageReferences, sanitizeImageName, uniqueImageName, validateImageFile } from './lib/images.ts';
+import { friendlyPath } from './lib/friendly.ts';
 import type { Json } from './lib/jsonTree.ts';
 import type { RemoteImage, StagedImage } from './types.ts';
 
@@ -21,12 +23,11 @@ const REMOTE_BASE = './images/';
 const BUTTON =
   'rounded-sm border border-hairline px-2.5 py-1 text-xs font-medium hover:bg-surface disabled:opacity-50';
 
-type TabId = 'content' | 'images' | 'raw' | 'publish';
+type TabId = 'content' | 'images' | 'publish';
 const TABS: { id: TabId; label: string }[] = [
-  { id: 'content', label: 'Content' },
-  { id: 'images', label: 'Images' },
-  { id: 'raw', label: 'Raw JSON' },
-  { id: 'publish', label: 'Publish' },
+  { id: 'content', label: 'Edit' },
+  { id: 'images', label: 'Photos' },
+  { id: 'publish', label: 'Go live' },
 ];
 
 function cloneJson(value: unknown): Json {
@@ -86,8 +87,6 @@ function AdminDrawer({ committed, onDraftChange, onClose }: AdminHostProps) {
 
   const [tab, setTab] = useState<TabId>('content');
   const [collapsed, setCollapsed] = useState(false);
-  const [rawText, setRawText] = useState('');
-  const [rawError, setRawError] = useState<string | null>(null);
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
   const [remote, setRemote] = useState<RemoteImage[]>([]);
@@ -129,7 +128,12 @@ function AdminDrawer({ committed, onDraftChange, onClose }: AdminHostProps) {
   );
 
   const report = useMemo(() => validateKit(doc, { fileExists }), [doc, fileExists]);
-  const hasErrors = report.errors.length > 0;
+  // Placeholder/demo content: a heads-up while demo mode is on, a blocker once it is off.
+  const launch = useMemo(() => {
+    const findings = launchFindings(JSON.stringify(doc, null, 2), doc);
+    return { findings, blocking: launchBlocks(doc, findings) };
+  }, [doc]);
+  const hasErrors = report.errors.length > 0 || launch.blocking;
 
   // Live preview hand-off. Keep the previous draft while the current one is invalid.
   const onDraftChangeRef = useRef(onDraftChange);
@@ -150,7 +154,7 @@ function AdminDrawer({ committed, onDraftChange, onClose }: AdminHostProps) {
   }, [docJson, baselineJson]);
 
   useEffect(() => {
-    if (hasErrors) return;
+    if (report.errors.length > 0) return;
     // Identical to the bundled kit: pass null so the page uses the committed data.
     // Reparsing gives an untyped value; validateKit above has already checked its shape.
     if (docJson === committedJson) {
@@ -165,38 +169,18 @@ function AdminDrawer({ committed, onDraftChange, onClose }: AdminHostProps) {
         .join(JSON.stringify(img.previewUrl));
     }
     onDraftChangeRef.current(JSON.parse(previewJson) as MediaKitData);
-  }, [doc, docJson, hasErrors, committedJson, staged]);
+  }, [doc, docJson, report.errors.length, committedJson, staged]);
 
   useEffect(() => {
     return () => onDraftChangeRef.current(null);
   }, []);
 
   function selectTab(id: TabId) {
-    if (id === 'raw' && tab !== 'raw') {
-      setRawText(JSON.stringify(doc, null, 2));
-      setRawError(null);
-    }
     setTab(id);
   }
 
-  function applyRaw() {
-    let parsed: Json;
-    try {
-      parsed = JSON.parse(rawText) as Json;
-    } catch (err) {
-      setRawError(`Invalid JSON: ${errorMessage(err)}`);
-      return;
-    }
-    if (parsed === null || typeof parsed !== 'object' || Array.isArray(parsed)) {
-      setRawError('The document must be a JSON object.');
-      return;
-    }
-    setRawError(null);
-    setDoc(parsed);
-  }
-
   function discardDraft() {
-    if (!window.confirm('Discard unsaved edits and go back to the published kit?')) return;
+    if (!window.confirm('Start over? Your unsaved edits will be erased.')) return;
     setDoc(cloneJson(baseline));
     setRestored(false);
   }
@@ -267,24 +251,24 @@ function AdminDrawer({ committed, onDraftChange, onClose }: AdminHostProps) {
         onClick={() => setCollapsed(false)}
         className="no-print fixed bottom-4 right-4 z-50 rounded-sm border border-hairline bg-canvas px-3 py-2 font-mono text-[11px] uppercase tracking-[0.14em] text-ink-primary shadow-md"
       >
-        Media kit editor
+        Edit your kit ✏️
       </button>
     );
   }
 
   return (
     <aside
-      aria-label="Media kit editor"
+      aria-label="Your kit editor"
       className="no-print fixed inset-y-0 right-0 z-50 flex w-full flex-col border-l border-hairline bg-canvas text-ink-primary shadow-xl sm:w-[28rem]"
     >
       <header className="flex items-center justify-between gap-2 border-b border-hairline px-4 py-3">
-        <h2 className="font-serif text-lg">Media kit editor</h2>
+        <h2 className="font-serif text-lg">Your kit editor ✨</h2>
         <div className="flex gap-2">
           <button type="button" onClick={() => setCollapsed(true)} className={BUTTON}>
-            Collapse
+            Hide
           </button>
           <button type="button" onClick={onClose} className={BUTTON}>
-            Close
+            Done
           </button>
         </div>
       </header>
@@ -295,32 +279,45 @@ function AdminDrawer({ committed, onDraftChange, onClose }: AdminHostProps) {
             role="status"
             className="mb-3 flex items-center justify-between gap-2 border border-hairline bg-surface px-3 py-2 text-xs"
           >
-            <span>Restored unsaved draft</span>
+            <span>Welcome back! Your unsaved edits are still here.</span>
             <button type="button" onClick={discardDraft} className={BUTTON}>
-              Discard draft
+              Start over
             </button>
           </div>
         )}
 
         <section
-          aria-label="Problems"
-          className="mb-4 max-h-40 overflow-y-auto border border-hairline bg-surface px-3 py-2 text-xs"
+          aria-label="Needs a look"
+          className="mb-4 max-h-48 overflow-y-auto border border-hairline bg-surface px-3 py-2 text-xs"
         >
-          {report.errors.length === 0 && report.warnings.length === 0 ? (
-            <p className="text-ink-secondary">No problems found.</p>
+          {report.errors.length === 0 && report.warnings.length === 0 && launch.findings.length === 0 ? (
+            <p className="text-ink-secondary">All good ✓ Nothing to fix.</p>
           ) : (
-            <ul className="space-y-1">
-              {report.errors.map((msg, i) => (
-                <li key={`e${i}`} className="text-red-700">
-                  Error: {msg}
-                </li>
-              ))}
-              {report.warnings.map((msg, i) => (
-                <li key={`w${i}`} className="text-amber-700">
-                  Warning: {msg}
-                </li>
-              ))}
-            </ul>
+            <>
+              <p className="mb-1 font-medium text-ink-primary">Needs a look</p>
+              <ul className="space-y-1">
+                {report.errors.map((msg, i) => (
+                  <li key={`e${i}`} className="text-red-700">
+                    {friendlyPath(msg)}
+                  </li>
+                ))}
+                {launch.findings.map((f, i) => (
+                  <li key={`l${i}`} className={launch.blocking ? 'text-red-700' : 'text-amber-700'}>
+                    {f.friendly}
+                  </li>
+                ))}
+                {report.warnings.map((msg, i) => (
+                  <li key={`w${i}`} className="text-amber-700">
+                    {friendlyPath(msg)}
+                  </li>
+                ))}
+              </ul>
+              {launch.blocking && (
+                <p className="mt-2 text-ink-secondary">
+                  Your kit can’t go live until the red items are fixed.
+                </p>
+              )}
+            </>
           )}
         </section>
 
@@ -390,31 +387,6 @@ function AdminDrawer({ committed, onDraftChange, onClose }: AdminHostProps) {
             onUnstage={unstageImage}
             remoteBase={REMOTE_BASE}
           />
-        </div>
-
-        <div
-          id="admin-panel-raw"
-          role="tabpanel"
-          aria-labelledby="admin-tab-raw"
-          hidden={tab !== 'raw'}
-          className="space-y-2"
-        >
-          <textarea
-            aria-label="Raw kit JSON"
-            value={rawText}
-            onChange={(event) => setRawText(event.target.value)}
-            spellCheck={false}
-            rows={24}
-            className="w-full rounded-sm border border-hairline bg-surface p-2 font-mono text-[11px] text-ink-primary focus:outline-none focus:ring-1 focus:ring-bronze"
-          />
-          {rawError && (
-            <p role="alert" className="text-xs text-red-700">
-              {rawError}
-            </p>
-          )}
-          <button type="button" onClick={applyRaw} className={BUTTON}>
-            Apply JSON
-          </button>
         </div>
 
         <div
