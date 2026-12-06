@@ -63,6 +63,7 @@ Optional remote flag: set `pricing.remoteFlagUrl` to the raw URL of a public Git
 src/data/kit.data.json   all content (single source of truth)
 src/types/mediaKit.ts    schema
 src/components/          page sections
+src/templates/           designs (theme, layout, headings, sample kit); see AGENTS.md rule 10
 src/styles/print.css     PDF/print rules
 scripts/generate-pdf.mjs PDF + OG image (Playwright)
 scripts/check-launch.mjs placeholder guard
@@ -72,6 +73,10 @@ tests/                   unit tests (node --test)
 ```
 
 For AI coding agents see [AGENTS.md](AGENTS.md) / [CLAUDE.md](CLAUDE.md).
+
+## Designs
+
+The look of the kit is a selectable **design** (`meta.template`: `editorial`, `bold`, `clean`). Creators pick one in the editor's **Design** tab and see it live. With demo mode off, changing the design never touches your content; with demo mode on, it swaps in the new design's sample content. `npm run generate:previews` renders each design's sample kit to `dist/previews/` for print review (CI uploads them on pull requests). To add a design see AGENTS.md rule 10.
 
 ## Admin editor
 

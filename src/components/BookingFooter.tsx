@@ -3,6 +3,7 @@ import { QRCodeSVG } from 'qrcode.react';
 import { useState } from 'react';
 import type { MediaKitData } from '../types/mediaKit';
 import { copyText } from '../utils/clipboard';
+import { useTemplate } from '../templates/context';
 
 interface BookingFooterProps {
   contact: MediaKitData['contact'];
@@ -12,6 +13,7 @@ interface BookingFooterProps {
 
 export function BookingFooter({ contact, meta, creator }: BookingFooterProps) {
   const [copiedEmail, setCopiedEmail] = useState(false);
+  const { copy, qr } = useTemplate();
 
   const handleCopyEmail = async () => {
     if (await copyText(contact.bookingEmail)) {
@@ -65,7 +67,7 @@ export function BookingFooter({ contact, meta, creator }: BookingFooterProps) {
           </div>
 
           <p className="mt-4 text-xs text-ink-secondary">
-            Press Inquiries:{' '}
+            {copy.footer.pressLabel}{' '}
             <a
               href={`mailto:${contact.pressEmail}`}
               className="font-mono text-ink-primary underline decoration-hairline underline-offset-4"
@@ -79,24 +81,24 @@ export function BookingFooter({ contact, meta, creator }: BookingFooterProps) {
         </div>
 
         <div className="flex items-center gap-4 border-t border-hairline pt-6 lg:col-span-4 lg:justify-end lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
-          <div className="border border-hairline bg-white p-2">
+          <div className="border border-hairline p-2" style={{ backgroundColor: qr.bg }}>
             <QRCodeSVG
               value={meta.liveUrl}
               size={84}
-              bgColor="#FFFFFF"
-              fgColor="#141413"
+              bgColor={qr.bg}
+              fgColor={qr.fg}
               level="M"
             />
           </div>
           <div className="text-xs">
             <p className="font-medium uppercase tracking-[0.14em] text-ink-primary">
-              Live Dossier
+              {copy.footer.qrTitle}
             </p>
             <p className="mt-1 font-mono text-[11px] text-ink-secondary">
               {creator.handle}
             </p>
             <p className="mt-1 text-[11px] text-ink-secondary">
-              Scan for real-time rates &amp; video reels
+              {copy.footer.qrHint}
             </p>
           </div>
         </div>

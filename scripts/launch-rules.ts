@@ -2,6 +2,9 @@
 // admin editor, so both flag exactly the same things. `message` is for CI logs; `friendly`
 // is plain-language copy for the editor.
 
+import { TEMPLATE_METAS } from '../src/templates/meta.ts';
+import type { LaunchMarker } from '../src/templates/types.ts';
+
 export interface LaunchFinding {
   message: string;
   friendly: string;
@@ -9,51 +12,57 @@ export interface LaunchFinding {
 
 type Json = any;
 
-const MARKERS: [RegExp, LaunchFinding][] = [
-  [
-    /unsplash\.com/i,
-    {
-      message: 'Stock photos from Unsplash are still used (replace with real photos in public/images/).',
-      friendly: 'Some photos are still stock samples. Swap in your own photos.',
-    },
-  ],
-  [
-    /elena[-_\s]?vance/i,
-    {
-      message: 'The demo persona name/handle/filename "Elena Vance" is still present.',
-      friendly: 'The sample name “Elena Vance” is still in your kit. Replace it with yours.',
-    },
-  ],
-  [
-    /\+44 ?20 ?7946/,
-    {
-      message: 'The fictional UK phone number (+44 20 7946 xxxx) is still present.',
-      friendly: 'The sample phone number is still there. Add your real contact number.',
-    },
-  ],
-  [
-    /placeholder-owner/i,
-    {
-      message: 'pricing.remoteFlagUrl still points at the placeholder Gist.',
-      friendly: 'A sample setting still needs your real details. Ask whoever manages your site.',
-    },
-  ],
-  [
-    /Maison Vance Studio|Camille Laurent/i,
-    {
-      message: 'The demo representative "Camille Laurent / Maison Vance Studio" is still present.',
-      friendly: 'The sample agent “Camille Laurent / Maison Vance Studio” is still listed. Use your real contact.',
-    },
-  ],
-  [
-    /Maison Lumi[eè]re Paris|Atelier Gen[eè]ve Horlogerie|Palazzo Belvedere/i,
-    {
-      message:
-        'Fictional demo case studies (Maison Lumière / Atelier Genève / Palazzo Belvedere) are still present.',
-      friendly: 'The sample campaigns are still there. Replace them with your real work.',
-    },
-  ],
+// Markers that apply to every design. Sample content that belongs to one design lives in that
+// design's meta (src/templates/<id>/meta.ts), and every design's demo data is also scanned.
+const MARKERS: LaunchMarker[] = [
+  {
+    pattern: /unsplash\.com/i,
+    message: 'Stock photos from Unsplash are still used (replace with real photos in public/images/).',
+    friendly: 'Some photos are still stock samples. Swap in your own photos.',
+  },
+  {
+    pattern: /placeholder-owner/i,
+    message: 'pricing.remoteFlagUrl still points at the placeholder Gist.',
+    friendly: 'A sample setting still needs your real details. Ask whoever manages your site.',
+  },
 ];
+
+const escapeRe = (value: string): RegExp =>
+  new RegExp(value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i');
+
+/** Distinctive strings from a design's sample kit: if they survive, the sample content does. */
+function demoStrings(demo: Json): string[] {
+  const values = [
+    demo?.creator?.fullName,
+    demo?.creator?.handle,
+    demo?.creator?.instagramUrl,
+    demo?.contact?.managerName,
+    demo?.contact?.phoneDisplay,
+    demo?.contact?.bookingEmail,
+    demo?.contact?.pressEmail,
+    ...(Array.isArray(demo?.caseStudies) ? demo.caseStudies.map((c: Json) => c?.brandName) : []),
+  ];
+  return values.filter((v): v is string => typeof v === 'string' && v.trim().length >= 4);
+}
+
+function templateFindings(raw: string): LaunchFinding[] {
+  const out: LaunchFinding[] = [];
+  for (const t of TEMPLATE_METAS) {
+    const specific = t.markers.filter((m) => m.pattern.test(raw));
+    if (specific.length > 0) {
+      out.push(...specific.map((m) => ({ message: m.message, friendly: m.friendly })));
+      continue;
+    }
+    const hit = demoStrings(t.demo).find((v) => escapeRe(v).test(raw));
+    if (hit) {
+      out.push({
+        message: `Sample content from the "${t.label}" design is still present ("${hit}").`,
+        friendly: `Some sample text from the “${t.label}” design is still in your kit. Replace it with yours.`,
+      });
+    }
+  }
+  return out;
+}
 
 // The demo partner roster names real brands; publishing it unchanged would claim partnerships.
 const DEMO_PARTNERS = [
@@ -70,7 +79,10 @@ const DEMO_PARTNERS = [
 
 /** Findings for `data` (parsed) and `raw` (its JSON text). Demo-mode notice comes first. */
 export function launchFindings(raw: string, data: Json): LaunchFinding[] {
-  const findings = MARKERS.filter(([re]) => re.test(raw)).map(([, f]) => f);
+  const findings: LaunchFinding[] = [
+    ...MARKERS.filter((m) => m.pattern.test(raw)).map((m) => ({ message: m.message, friendly: m.friendly })),
+    ...templateFindings(raw),
+  ];
 
   const partners = Array.isArray(data?.brandPartners) ? data.brandPartners : [];
   const names = new Set(partners.map((p: Json) => String(p?.name ?? '').trim().toUpperCase()));

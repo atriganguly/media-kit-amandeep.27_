@@ -2,12 +2,14 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { launchBlocks, launchFindings } from '../../scripts/launch-rules.ts';
 import { validateKit } from '../../scripts/validate-kit.ts';
 import type { MediaKitData } from '../types/mediaKit.ts';
+import { DesignPicker } from './DesignPicker.tsx';
 import { ImageManager } from './ImageManager.tsx';
 import { LoginDialog } from './LoginDialog.tsx';
 import { PublishPanel, type PublishedSnapshot } from './PublishPanel.tsx';
 import { TreeEditor } from './TreeEditor.tsx';
 import { findImageReferences, sanitizeImageName, uniqueImageName, validateImageFile } from './lib/images.ts';
 import { friendlyPath } from './lib/friendly.ts';
+import { activeTemplateId, isDemoMode, isHiddenPath, switchTemplate } from './lib/templates.ts';
 import type { Json } from './lib/jsonTree.ts';
 import type { RemoteImage, StagedImage } from './types.ts';
 
@@ -23,9 +25,10 @@ const REMOTE_BASE = './images/';
 const BUTTON =
   'rounded-sm border border-hairline px-2.5 py-1 text-xs font-medium hover:bg-surface disabled:opacity-50';
 
-type TabId = 'content' | 'images' | 'publish';
+type TabId = 'content' | 'design' | 'images' | 'publish';
 const TABS: { id: TabId; label: string }[] = [
   { id: 'content', label: 'Edit' },
+  { id: 'design', label: 'Design' },
   { id: 'images', label: 'Photos' },
   { id: 'publish', label: 'Go live' },
 ];
@@ -177,6 +180,26 @@ function AdminDrawer({ committed, onDraftChange, onClose }: AdminHostProps) {
 
   function selectTab(id: TabId) {
     setTab(id);
+  }
+
+  const activeDesign = useMemo(() => activeTemplateId(doc), [doc]);
+  const demoOn = useMemo(() => isDemoMode(doc), [doc]);
+
+  function chooseDesign(id: string) {
+    if (id === activeDesign) return;
+    if (
+      demoOn &&
+      !window.confirm(
+        'Switching designs replaces your sample content with the new design’s sample content. Continue?',
+      )
+    ) {
+      return;
+    }
+    try {
+      setDoc(switchTemplate(doc, id));
+    } catch (err) {
+      window.alert(errorMessage(err));
+    }
   }
 
   function discardDraft() {
@@ -367,7 +390,21 @@ function AdminDrawer({ committed, onDraftChange, onClose }: AdminHostProps) {
           aria-labelledby="admin-tab-content"
           hidden={tab !== 'content'}
         >
-          <TreeEditor doc={doc} onChange={setDoc} imageChoices={imageChoices} />
+          <TreeEditor
+            doc={doc}
+            onChange={setDoc}
+            imageChoices={imageChoices}
+            isHidden={(path) => isHiddenPath(path, activeDesign)}
+          />
+        </div>
+
+        <div
+          id="admin-panel-design"
+          role="tabpanel"
+          aria-labelledby="admin-tab-design"
+          hidden={tab !== 'design'}
+        >
+          <DesignPicker activeId={activeDesign} demoMode={demoOn} onChoose={chooseDesign} />
         </div>
 
         <div

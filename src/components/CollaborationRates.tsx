@@ -3,6 +3,7 @@ import { useState } from 'react';
 import type { NicheVerticalId, PricingConfig } from '../types/mediaKit';
 import { copyText } from '../utils/clipboard';
 import { estimateTotal, formatMultiplier, packagesForVertical } from '../utils/pricing';
+import { useTemplateCopy } from '../templates/context';
 
 interface CollaborationRatesProps {
   pricing: PricingConfig;
@@ -36,6 +37,7 @@ export function CollaborationRates({
   onSelectExclusivity,
 }: CollaborationRatesProps) {
   const [copiedBrief, setCopiedBrief] = useState(false);
+  const copy = useTemplateCopy();
 
   // Avoid flashing rates (or the private card) while the remote flag resolves.
   if (isLoading) {
@@ -52,10 +54,10 @@ export function CollaborationRates({
         <div className="avoid-break border border-hairline bg-surface p-8 sm:p-10">
           <div className="flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.2em] text-bronze">
             <Lock className="h-3.5 w-3.5" strokeWidth={1.25} />
-            <span>05 / Private Rate Card &amp; Bespoke Commissioning</span>
+            <span>{copy.rates.privateEyebrow}</span>
           </div>
           <h2 className="mt-3 font-serif text-3xl font-normal text-ink-primary sm:text-4xl">
-            Bespoke Commercial Commissioning
+            {copy.rates.privateTitle}
           </h2>
           <p className="mt-4 max-w-2xl text-sm leading-relaxed text-ink-secondary">
             {pricing.privateInquiryMessage}
@@ -68,7 +70,7 @@ export function CollaborationRates({
               className="inline-flex items-center gap-2 rounded-sm bg-ink-primary px-5 py-2.5 text-xs font-medium uppercase tracking-[0.14em] text-canvas transition-opacity hover:opacity-90"
             >
               <Mail className="h-3.5 w-3.5" strokeWidth={1.25} />
-              <span>Request Private Rate Sheet</span>
+              <span>{copy.rates.requestButton}</span>
             </a>
           </div>
         </div>
@@ -128,15 +130,15 @@ export function CollaborationRates({
       <div className="section-head mb-8 flex flex-wrap items-end justify-between gap-4">
         <div>
           <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-bronze">
-            05 / Baseline Rate Card &amp; Scope Estimator
+            {copy.rates.eyebrow}
           </p>
           <h2 className="mt-1 font-serif text-3xl font-normal text-ink-primary sm:text-4xl">
-            Commercial Investment &amp; Licensing
+            {copy.rates.title}
           </h2>
         </div>
         {visibilitySource === 'url-override' && (
           <span className="no-print rounded-full border border-bronze/40 bg-bronze/10 px-3 py-1 font-mono text-[11px] text-bronze">
-            Private Agency Link Unlocked
+            {copy.rates.unlockedBadge}
           </span>
         )}
       </div>

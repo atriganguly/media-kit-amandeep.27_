@@ -1,18 +1,12 @@
-import { lazy, Suspense, useState } from 'react';
-import { AudienceIntelligence } from './components/AudienceIntelligence';
-import { BookingFooter } from './components/BookingFooter';
-import { BrandPartnersGrid } from './components/BrandPartnersGrid';
-import { CollaborationRates } from './components/CollaborationRates';
-import { EditorialHero } from './components/EditorialHero';
-import { FormatPerformance } from './components/FormatPerformance';
-import { TopUtilityBar } from './components/TopUtilityBar';
-import { VerticalShowcase } from './components/VerticalShowcase';
+import { lazy, Suspense, useLayoutEffect, useState } from 'react';
 import rawData from './data/kit.data.json';
 import { useRateVisibility } from './hooks/useRateVisibility';
+import { TemplateProvider } from './templates/context';
+import { getTemplateMeta, hasTemplate } from './templates/meta';
+import { getTemplateRuntime } from './templates/registry';
 import { ALL_VERTICALS, type MediaKitData, type NicheVerticalId } from './types/mediaKit';
 import { defaultPackageId, packageIdAfterVerticalChange } from './utils/pricing';
 import { resolveSiteUrl } from './utils/siteUrl';
-import { downloadVCard } from './utils/vcard';
 
 // Typed assignment (not a cast) so tsc validates kit.data.json against MediaKitData.
 const committedData: MediaKitData = rawData;
@@ -23,10 +17,17 @@ const adminEnabled = __ADMIN_KEY_HASH__ !== '';
 const adminRequested = () =>
   adminEnabled && /^#\/?admin$/i.test(window.location.hash);
 
+// `?preview=<design id>` shows that design's sample kit (used to review each design's PDF).
+const previewData = (): MediaKitData | null => {
+  const id = new URLSearchParams(window.location.search).get('preview');
+  return hasTemplate(id) ? getTemplateMeta(id).demo : null;
+};
+
 export function App() {
   const [draft, setDraft] = useState<MediaKitData | null>(null);
   const [adminOpen, setAdminOpen] = useState(adminRequested);
-  const data = draft ?? committedData;
+  const [preview] = useState(previewData);
+  const data = draft ?? preview ?? committedData;
   return (
     <>
       <KitView kitData={data} onAdmin={adminEnabled ? () => setAdminOpen(true) : undefined} />
@@ -52,15 +53,29 @@ function KitView({ kitData, onAdmin }: { kitData: MediaKitData; onAdmin?: () => 
   const siteUrl = resolveSiteUrl(kitData.meta.liveUrl);
   const liveMeta: MediaKitData['meta'] = { ...kitData.meta, liveUrl: siteUrl };
   const [activeVertical, setActiveVertical] = useState<NicheVerticalId>(ALL_VERTICALS);
-  const [selectedPackageId, setSelectedPackageId] = useState<string>(() =>
+  const [pickedPackageId, setSelectedPackageId] = useState<string>(() =>
     defaultPackageId(kitData.pricing.packages, ALL_VERTICALS)
   );
-  const [selectedUsageId, setSelectedUsageId] = useState<string>(
+  const [pickedUsageId, setSelectedUsageId] = useState<string>(
     kitData.pricing.usageRightsMultipliers[0]?.id ?? ''
   );
-  const [selectedExclusivityId, setSelectedExclusivityId] = useState<string>(
+  const [pickedExclusivityId, setSelectedExclusivityId] = useState<string>(
     kitData.pricing.exclusivityMultipliers[0]?.id ?? ''
   );
+
+  // Ids can disappear when the content changes under us (editor preview, switching designs).
+  // Fall back to the defaults instead of holding on to an id that no longer exists.
+  const selectedPackageId = kitData.pricing.packages.some((p) => p.id === pickedPackageId)
+    ? pickedPackageId
+    : defaultPackageId(kitData.pricing.packages, activeVertical);
+  const selectedUsageId = kitData.pricing.usageRightsMultipliers.some((o) => o.id === pickedUsageId)
+    ? pickedUsageId
+    : (kitData.pricing.usageRightsMultipliers[0]?.id ?? '');
+  const selectedExclusivityId = kitData.pricing.exclusivityMultipliers.some(
+    (o) => o.id === pickedExclusivityId
+  )
+    ? pickedExclusivityId
+    : (kitData.pricing.exclusivityMultipliers[0]?.id ?? '');
 
   const handleSelectVertical = (verticalId: NicheVerticalId) => {
     if (verticalId === activeVertical) return;
@@ -90,91 +105,36 @@ function KitView({ kitData, onAdmin }: { kitData: MediaKitData; onAdmin?: () => 
     kitData.verticals.find((v) => v.id === activeVertical) ??
     kitData.verticals.find((v) => v.id === ALL_VERTICALS);
 
+  const templateId = getTemplateMeta(kitData.meta.template).id;
+  const { Layout, copy } = getTemplateRuntime(templateId);
+  const qr = getTemplateMeta(templateId).qr;
+
+  // Theme tokens are scoped to <html data-template>. The build stamps it for first paint
+  // and the PDF; this keeps it in step with live edits.
+  useLayoutEffect(() => {
+    document.documentElement.dataset.template = templateId;
+  }, [templateId]);
+
   return (
-    <div className="min-h-screen bg-canvas text-ink-primary">
-      <a
-        href="#main-content"
-        className="no-print sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-sm focus:bg-ink-primary focus:px-3 focus:py-2 focus:text-xs focus:font-medium focus:text-canvas"
-      >
-        Skip to content
-      </a>
-      {kitData.meta.demoMode && (
-        <div className="bg-bronze px-4 py-1.5 text-center text-[11px] font-medium uppercase tracking-[0.18em] text-white">
-          Demo content &mdash; sample data, not a real creator
-        </div>
-      )}
-      <TopUtilityBar
-        creatorHandle={kitData.creator.handle}
-        verticals={kitData.verticals}
+    <TemplateProvider value={{ copy, qr }}>
+      <Layout
+        kitData={kitData}
+        liveMeta={liveMeta}
+        siteUrl={siteUrl}
         activeVertical={activeVertical}
+        activeVerticalInfo={activeVerticalInfo}
         onSelectVertical={handleSelectVertical}
-        onDownloadVCard={() => downloadVCard({ ...kitData, meta: liveMeta })}
         isCustomView={isCustomView}
-        canonicalPdfPath={kitData.meta.canonicalPdfPath}
-        pdfFileName={kitData.meta.pdfFileName}
-        onExportCustomPdf={() => window.print()}
+        rateVisibility={rateVisibility}
+        selectedPackageId={selectedPackageId}
+        selectedUsageId={selectedUsageId}
+        selectedExclusivityId={selectedExclusivityId}
+        onSelectPackage={setSelectedPackageId}
+        onSelectUsage={setSelectedUsageId}
+        onSelectExclusivity={setSelectedExclusivityId}
+        onAdmin={onAdmin}
       />
-
-      <main id="main-content" tabIndex={-1} className="focus:outline-none mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <EditorialHero
-          meta={kitData.meta}
-          creator={kitData.creator}
-          headlineMetrics={kitData.headlineMetrics}
-          activeVerticalInfo={activeVerticalInfo}
-        />
-
-        <AudienceIntelligence audience={kitData.audience} />
-
-        <FormatPerformance formats={kitData.formatPerformance} />
-
-        <VerticalShowcase
-          caseStudies={kitData.caseStudies}
-          activeVertical={activeVertical}
-        />
-
-        <BrandPartnersGrid
-          partners={kitData.brandPartners}
-          activeVertical={activeVertical}
-        />
-
-        <CollaborationRates
-          pricing={kitData.pricing}
-          isVisible={rateVisibility.isVisible}
-          isLoading={rateVisibility.isLoading}
-          visibilitySource={rateVisibility.source}
-          activeVertical={activeVertical}
-          bookingEmail={kitData.contact.bookingEmail}
-          creatorName={kitData.creator.fullName}
-          selectedPackageId={selectedPackageId}
-          selectedUsageId={selectedUsageId}
-          selectedExclusivityId={selectedExclusivityId}
-          onSelectPackage={setSelectedPackageId}
-          onSelectUsage={setSelectedUsageId}
-          onSelectExclusivity={setSelectedExclusivityId}
-        />
-
-        <BookingFooter
-          contact={kitData.contact}
-          meta={liveMeta}
-          creator={kitData.creator}
-        />
-
-        <p className="print-only border-t border-hairline pt-3 text-center font-mono text-[9pt] text-ink-secondary">
-          {siteUrl} &middot; Updated {kitData.meta.lastUpdated}
-        </p>
-        {onAdmin && (
-          <p className="no-print pb-6 text-center">
-            <button
-              type="button"
-              onClick={onAdmin}
-              className="font-mono text-[10px] uppercase tracking-[0.18em] text-ink-secondary underline-offset-4 hover:underline"
-            >
-              Admin login
-            </button>
-          </p>
-        )}
-      </main>
-    </div>
+    </TemplateProvider>
   );
 }
 

@@ -1,0 +1,448 @@
+{
+  "meta": {
+    "demoMode": true,
+    "template": "bold",
+    "lastUpdated": "December 2026",
+    "liveUrl": "https://atriganguly.github.io/media-kit-builder-plus/",
+    "canonicalPdfPath": "./media-kit.pdf",
+    "pdfFileName": "Zara-Okafor-Media-Kit.pdf",
+    "editionLabel": "Creator Performance Brief"
+  },
+  "creator": {
+    "fullName": "Zara Okafor",
+    "initials": "ZO",
+    "handle": "@zara.okafor.go",
+    "instagramUrl": "https://instagram.com/zara.okafor.go",
+    "tiktokHandle": "@zaraokafor",
+    "tagline": "Fast Trips, Smart Gadgets, Sharp Grooming",
+    "editorialBio": "Zara Okafor makes quick, high-energy videos for travelers, gadget fans and grooming lovers. She tests wearables on real trips, shows hotel stays in under 60 seconds, and turns routines into clear, shoppable steps. Her audience is young, mobile and ready to buy, with most of her viewers split between Lagos, London and Toronto.",
+    "pillarsList": [
+      "Hotel & Stay Reviews in Under 60 Seconds",
+      "Wearable Tech Tests on Real Trips",
+      "Fast Grooming Routines & Skincare Swaps",
+      "Packing Lists, Travel Hacks & Gadget Picks"
+    ],
+    "locations": [
+      "Lagos",
+      "London",
+      "Toronto"
+    ],
+    "heroPortraitUrl": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1200&q=85",
+    "heroPortraitAlt": "Portrait of Zara Okafor"
+  },
+  "verticals": [
+    {
+      "id": "all",
+      "label": "All Work",
+      "shortLabel": "All",
+      "description": "Full performance across travel, wearables and grooming."
+    },
+    {
+      "id": "travel-stays",
+      "label": "Travel & Hotel Stays",
+      "shortLabel": "Travel",
+      "description": "Hotel tours, resort check-ins, and fast city-trip guides."
+    },
+    {
+      "id": "wearables",
+      "label": "Wearables & Gadgets",
+      "shortLabel": "Wearables",
+      "description": "Smartwatches, fitness rings and travel tech tested on the road."
+    },
+    {
+      "id": "grooming",
+      "label": "Grooming & Skincare",
+      "shortLabel": "Grooming",
+      "description": "Quick morning routines, shave and skin care, and product swaps."
+    }
+  ],
+  "headlineMetrics": [
+    {
+      "id": "reach",
+      "label": "30-Day Accounts Reached",
+      "value": "1.9M",
+      "sublabel": "+41% Growth in 90 Days",
+      "benchmarkNote": "310K Core Community"
+    },
+    {
+      "id": "reel-views",
+      "label": "Avg. Short Video Views",
+      "value": "228K",
+      "sublabel": "61% Watch Past 3 Seconds",
+      "benchmarkNote": "Top 4% Travel Creators"
+    },
+    {
+      "id": "save-rate",
+      "label": "Save-to-Reach Ratio",
+      "value": "5.1%",
+      "sublabel": "Strong Buying Intent",
+      "benchmarkNote": "2.4x Creator Avg."
+    },
+    {
+      "id": "tier1-geo",
+      "label": "Top-Tier Market Reach",
+      "value": "71%",
+      "sublabel": "US, UK, CA, NG",
+      "benchmarkNote": "68% Aged 18–34"
+    }
+  ],
+  "formatPerformance": [
+    {
+      "format": "Short Vertical Videos (9:16)",
+      "avgViewsOrReach": "228,000 Avg. Plays",
+      "primaryKpiLabel": "Avg. Watch Completion",
+      "primaryKpiValue": "39.2%",
+      "secondaryKpiLabel": "Avg. Shares + Saves",
+      "secondaryKpiValue": "11,600",
+      "editorialNote": "Fast room tours, gadget tests, and 3-step grooming routines."
+    },
+    {
+      "format": "Photo Carousels (4:5)",
+      "avgViewsOrReach": "96,000 Avg. Reach",
+      "primaryKpiLabel": "Engagement Rate",
+      "primaryKpiValue": "6.8%",
+      "secondaryKpiLabel": "Avg. Bookmarks / Saves",
+      "secondaryKpiValue": "7,300",
+      "editorialNote": "Packing checklists, product side-by-sides, and city stay guides."
+    },
+    {
+      "format": "24h Story Takeovers",
+      "avgViewsOrReach": "52,000 Avg. Views",
+      "primaryKpiLabel": "Link Click Rate",
+      "primaryKpiValue": "4.1%",
+      "secondaryKpiLabel": "Poll & Sticker Taps",
+      "secondaryKpiValue": "84%",
+      "editorialNote": "Live airport and hotel check-ins, quick polls, and discount-code drops."
+    }
+  ],
+  "audience": {
+    "genderSplit": {
+      "female": 62,
+      "male": 36,
+      "other": 2
+    },
+    "ageBrackets": [
+      {
+        "range": "18–24",
+        "percentage": 22
+      },
+      {
+        "range": "25–34",
+        "percentage": 41
+      },
+      {
+        "range": "35–44",
+        "percentage": 24
+      },
+      {
+        "range": "45+",
+        "percentage": 9
+      }
+    ],
+    "topCountries": [
+      {
+        "country": "United States",
+        "code": "US",
+        "percentage": 29
+      },
+      {
+        "country": "Nigeria",
+        "code": "NG",
+        "percentage": 17
+      },
+      {
+        "country": "United Kingdom",
+        "code": "GB",
+        "percentage": 16
+      },
+      {
+        "country": "Canada",
+        "code": "CA",
+        "percentage": 9
+      },
+      {
+        "country": "Australia",
+        "code": "AU",
+        "percentage": 6
+      }
+    ],
+    "topCities": [
+      "Lagos",
+      "London",
+      "Toronto",
+      "New York",
+      "Atlanta",
+      "Accra"
+    ],
+    "purchasingPowerSignals": [
+      {
+        "label": "Frequent Air Travelers (4+ trips/yr)",
+        "value": "47%"
+      },
+      {
+        "label": "Bought a Wearable in the Last 12 Months",
+        "value": "38%"
+      },
+      {
+        "label": "Monthly Grooming Product Buyers",
+        "value": "63%"
+      }
+    ]
+  },
+  "caseStudies": [
+    {
+      "id": "cs-travel-01",
+      "vertical": "travel-stays",
+      "verticalBadge": "Travel & Hotel Stays",
+      "brandName": "Harbor Mile Hotels",
+      "campaignTitle": "48 Hours at the Harbor Mile Pool Terrace",
+      "deliverablesSummary": "2x 30s Hotel Tour Reels + 5-Slide City Stay Carousel + 3-Frame Booking Story Sequence",
+      "heroImage": "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=900&q=80",
+      "imageAlt": "Lakeside hotel terrace with a pool",
+      "summary": "Filmed a fast check-in, pool-side breakfast and sunset terrace tour in one weekend, with a direct booking link in every story frame.",
+      "metrics": [
+        {
+          "label": "Reel Plays",
+          "value": "540K"
+        },
+        {
+          "label": "Booking Link Clicks",
+          "value": "12,800"
+        },
+        {
+          "label": "Booked Nights Tracked",
+          "value": "310"
+        }
+      ],
+      "clientQuote": "Zara's reel sent more bookings in one weekend than our last three paid campaigns combined."
+    },
+    {
+      "id": "cs-wearables-01",
+      "vertical": "wearables",
+      "verticalBadge": "Wearables & Gadgets",
+      "brandName": "Pulsewear Labs",
+      "campaignTitle": "One Week on a Flight Route With a Smart Watch",
+      "deliverablesSummary": "1x 60s Travel Test Reel + 4-Slide Battery Test Carousel + 6-Frame Story Demo",
+      "heroImage": "https://images.unsplash.com/photo-1524592094714-0f0654e20314?auto=format&fit=crop&w=900&q=80",
+      "imageAlt": "Wristwatch styled with knitwear",
+      "summary": "Wore the watch through airports, hotel gyms and long-haul flights, showing sleep, heart-rate and battery results in plain numbers.",
+      "metrics": [
+        {
+          "label": "Reel Views",
+          "value": "418K"
+        },
+        {
+          "label": "Product Page Clicks",
+          "value": "9,600"
+        },
+        {
+          "label": "Units Sold (Tracked Code)",
+          "value": "1,140"
+        }
+      ]
+    },
+    {
+      "id": "cs-grooming-01",
+      "vertical": "grooming",
+      "verticalBadge": "Grooming & Skincare",
+      "brandName": "Velvet Fern Skincare",
+      "campaignTitle": "The 3-Minute Travel Shave & Skin Routine",
+      "deliverablesSummary": "1x 45s Routine Reel + 6-Slide Product Swap Carousel + 3-Frame Discount Story",
+      "heroImage": "https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=900&q=80",
+      "imageAlt": "Vanity with skincare and makeup brushes",
+      "summary": "Showed a fast morning routine for hotel bathrooms and carry-on kits, with each step tagged to a product and a discount code.",
+      "metrics": [
+        {
+          "label": "Routine Reel Plays",
+          "value": "380K"
+        },
+        {
+          "label": "Discount Code Uses",
+          "value": "4,250"
+        },
+        {
+          "label": "ROAS (Whitelisted)",
+          "value": "3.6x"
+        }
+      ]
+    }
+  ],
+  "brandPartners": [
+    {
+      "name": "HARBOR MILE HOTELS",
+      "vertical": "travel-stays",
+      "tier": "Prestige"
+    },
+    {
+      "name": "DUNE & PINE STAYS",
+      "vertical": "travel-stays",
+      "tier": "Core"
+    },
+    {
+      "name": "KESTREL LODGE CO",
+      "vertical": "travel-stays",
+      "tier": "Hospitality"
+    },
+    {
+      "name": "PULSEWEAR LABS",
+      "vertical": "wearables",
+      "tier": "Prestige"
+    },
+    {
+      "name": "HALCYON WATCH CO",
+      "vertical": "wearables",
+      "tier": "Core"
+    },
+    {
+      "name": "STRIDE RING TECH",
+      "vertical": "wearables",
+      "tier": "Core"
+    },
+    {
+      "name": "VELVET FERN SKINCARE",
+      "vertical": "grooming",
+      "tier": "Prestige"
+    },
+    {
+      "name": "BLACKWICK GROOMING",
+      "vertical": "grooming",
+      "tier": "Core"
+    },
+    {
+      "name": "IRONLEAF SHAVE CO",
+      "vertical": "grooming",
+      "tier": "Core"
+    }
+  ],
+  "pricing": {
+    "defaultPublicVisible": true,
+    "remoteFlagUrl": "",
+    "currencySymbol": "$",
+    "packages": [
+      {
+        "id": "pkg-quick-reel",
+        "name": "The Quick Reel",
+        "verticalFit": [
+          "all",
+          "travel-stays",
+          "wearables",
+          "grooming"
+        ],
+        "startingPriceUsd": 3200,
+        "turnaroundDays": 5,
+        "deliverables": [
+          "1x 30–45s 9:16 Reel (captioned and sound-edited)",
+          "Cross-post to TikTok included",
+          "3-Frame Story with tracked link",
+          "14-day results summary"
+        ],
+        "idealFor": "Product launches, quick tests, and single-feature demos."
+      },
+      {
+        "id": "pkg-trip-series",
+        "name": "The Trip Series",
+        "verticalFit": [
+          "all",
+          "travel-stays",
+          "wearables"
+        ],
+        "startingPriceUsd": 7800,
+        "turnaroundDays": 10,
+        "deliverables": [
+          "3x 30–60s Reels shot across one trip",
+          "1x 6-Slide Carousel with specs and tips",
+          "8-Frame Story takeover over 48 hours",
+          "Raw clips and 6 edited stills for your own channels"
+        ],
+        "idealFor": "Hotel openings, gadget launches, and multi-city travel stories."
+      },
+      {
+        "id": "pkg-full-takeover",
+        "name": "The Full Takeover",
+        "verticalFit": [
+          "all",
+          "grooming",
+          "travel-stays"
+        ],
+        "startingPriceUsd": 13500,
+        "turnaroundDays": 14,
+        "deliverables": [
+          "2x Reels + 1x 8-Slide Carousel",
+          "12-Frame Story takeover across 3 days",
+          "15 edited vertical and horizontal stills",
+          "30-Day Paid Partnership / Whitelisting access included"
+        ],
+        "idealFor": "Full product rollouts, seasonal grooming launches, and brand ambassador runs."
+      }
+    ],
+    "usageRightsMultipliers": [
+      {
+        "id": "usage-organic",
+        "label": "Organic Posts & Brand Reposts Only",
+        "multiplier": 1,
+        "description": "Standard organic posting plus brand reposts."
+      },
+      {
+        "id": "usage-30d",
+        "label": "30-Day Paid Ads",
+        "multiplier": 1.35,
+        "description": "Partnership ad use on paid social for 30 days."
+      },
+      {
+        "id": "usage-90d",
+        "label": "90-Day Global Paid Licensing",
+        "multiplier": 1.75,
+        "description": "Paid social plus brand website use for 90 days."
+      }
+    ],
+    "exclusivityMultipliers": [
+      {
+        "id": "excl-none",
+        "label": "No Category Exclusivity",
+        "multiplier": 1,
+        "description": "Standard non-exclusive posting schedule."
+      },
+      {
+        "id": "excl-30d",
+        "label": "30-Day Category Lock",
+        "multiplier": 1.25,
+        "description": "No competing brands in your category for 30 days."
+      },
+      {
+        "id": "excl-90d",
+        "label": "90-Day Category Exclusivity",
+        "multiplier": 1.5,
+        "description": "Full category protection across all channels for 90 days."
+      }
+    ],
+    "privateInquiryMessage": "Multi-video campaigns, paid usage and category exclusivity are priced per brief. Send your product, your timeline and your goal, and we will reply with a rate sheet."
+  },
+  "contact": {
+    "representationLabel": "Represented by",
+    "managerName": "Northbeam Talent Group",
+    "bookingEmail": "bookings@northbeam.example",
+    "pressEmail": "press@northbeam.example",
+    "phoneDisplay": "+1 (555) 010-0142",
+    "giftingCityNote": "Gifting hubs: Lagos (Victoria Island) • London (Shoreditch) • Toronto (King West)"
+  },
+  "templateData": {
+    "bold": {
+      "heroKicker": "Travel · Wearables · Grooming",
+      "bannerText": "Booking partnerships for the next quarter",
+      "highlights": [
+        {
+          "title": "Fast turnaround",
+          "text": "Concepts in 48 hours, final edits within a week."
+        },
+        {
+          "title": "Clear reporting",
+          "text": "A results summary after every campaign."
+        },
+        {
+          "title": "Easy to work with",
+          "text": "One point of contact from brief to delivery."
+        }
+      ]
+    }
+  }
+}

@@ -23,6 +23,8 @@ export interface TreeEditorProps {
   onChange: (next: Json) => void;
   /** File names (remote + staged, minus pending deletes) selectable for image fields. */
   imageChoices: string[];
+  /** Paths to leave out of the editor (e.g. the design id and other designs' extra fields). */
+  isHidden?: (path: (string | number)[]) => boolean;
 }
 
 /** Props of the image manager (ImageManager.tsx). */

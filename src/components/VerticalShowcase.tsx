@@ -1,6 +1,7 @@
 import { Quote } from 'lucide-react';
 import type { CaseStudy, NicheVerticalId } from '../types/mediaKit';
 import { filterByVertical } from '../utils/pricing';
+import { useTemplateCopy } from '../templates/context';
 
 interface VerticalShowcaseProps {
   caseStudies: CaseStudy[];
@@ -12,27 +13,28 @@ export function VerticalShowcase({
   activeVertical,
 }: VerticalShowcaseProps) {
   const filtered = filterByVertical(caseStudies, activeVertical);
+  const copy = useTemplateCopy();
 
   return (
     <section className="page-break-before border-b border-hairline py-12">
       <div className="section-head mb-8 flex flex-wrap items-end justify-between gap-4">
         <div>
           <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-bronze">
-            03 / Selected Campaign Dossiers
+            {copy.showcase.eyebrow}
           </p>
           <h2 className="mt-1 font-serif text-3xl font-normal text-ink-primary sm:text-4xl">
-            Editorial Case Studies &amp; Commercial Attribution
+            {copy.showcase.title}
           </h2>
         </div>
         <p className="font-mono text-xs text-ink-secondary">
-          Showing {filtered.length} of {caseStudies.length} Dossiers
+          Showing {filtered.length} of {caseStudies.length} {copy.showcase.countNoun}
         </p>
       </div>
 
       <div className="space-y-8">
         {filtered.length === 0 && (
           <p className="border border-hairline bg-surface px-6 py-8 text-center text-xs text-ink-secondary">
-            No campaign dossiers available for this vertical yet.
+            {copy.showcase.empty}
           </p>
         )}
         {filtered.map((study) => (

@@ -33,6 +33,8 @@ jobs:
 
       - run: npx playwright install --with-deps chromium
       - run: npm run generate:pdf
+      - name: Render every design for review
+        run: npm run generate:previews
 
       - name: Upload PDF preview for review
         uses: actions/upload-artifact@v7
@@ -41,4 +43,5 @@ jobs:
           path: |
             dist/media-kit.pdf
             dist/og-image.png
+            dist/previews/*.pdf
           retention-days: 7

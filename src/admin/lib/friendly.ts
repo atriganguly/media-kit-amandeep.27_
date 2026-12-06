@@ -1,6 +1,8 @@
 // Plain-language labels for the in-page editor. The editor is used by influencers,
 // so nothing returned here should sound like code.
 
+import { TEMPLATE_METAS } from '../../templates/meta.ts';
+
 const KEY_LABELS: Record<string, string> = {
   // Page-level sections
   meta: 'Page settings',
@@ -45,6 +47,8 @@ const KEY_LABELS: Record<string, string> = {
 
   // Page settings
   demoMode: 'Demo mode (shows a "sample" banner)',
+  template: 'Design',
+  templateData: 'Design-specific details',
   lastUpdated: 'Last updated',
   defaultPublicVisible: 'Show rates publicly',
   canonicalPdfPath: 'Download file location',
@@ -151,9 +155,23 @@ function fallbackLabel(key: string): string {
   return sentence.charAt(0).toUpperCase() + sentence.slice(1);
 }
 
+// Labels contributed by designs for their own extra fields, either `key` or `parent.key`.
+const EXTENSION_LABELS: Record<string, string> = Object.assign(
+  {},
+  ...TEMPLATE_METAS.map((t) => t.extensionLabels ?? {}),
+);
+
 /** Friendly label for a data key (or a list position, shown as `#n`). */
 export function friendlyKey(key: string | number, parentKey?: string): string {
   if (typeof key === 'number') return `#${key + 1}`;
+  if (parentKey === 'templateData') {
+    const t = TEMPLATE_METAS.find((m) => m.id === key);
+    if (t) return `${t.label} design details`;
+  }
+  if (parentKey !== undefined && hasOwn(EXTENSION_LABELS, `${parentKey}.${key}`)) {
+    return EXTENSION_LABELS[`${parentKey}.${key}`];
+  }
+  if (hasOwn(EXTENSION_LABELS, key) && !hasOwn(KEY_LABELS, key)) return EXTENSION_LABELS[key];
   if (parentKey !== undefined && hasOwn(PARENT_OVERRIDES, `${parentKey}.${key}`)) {
     return PARENT_OVERRIDES[`${parentKey}.${key}`];
   }

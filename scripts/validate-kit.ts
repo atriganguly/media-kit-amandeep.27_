@@ -6,6 +6,8 @@
 // tsc already checks the *shape* of the JSON; this module stays defensive anyway so the
 // CLI gives readable output even on data that would not typecheck.
 
+import { getTemplateMeta, hasTemplate, TEMPLATE_METAS } from '../src/templates/meta.ts';
+
 export interface ValidationResult {
   errors: string[];
   warnings: string[];
@@ -21,6 +23,31 @@ const ALL = 'all';
 const EMAIL_RE = /^[^\s@<>()[\]\\,;:"]+@[^\s@<>()[\]\\,;:"]+\.[^\s@<>()[\]\\,;:"]+$/;
 
 type Json = any;
+
+/** Keys whose string value is an image reference. Keep in sync with src/admin/lib/jsonTree.ts (a test checks it). */
+export const IMAGE_KEYS = [
+  'heroImage',
+  'heroPortraitUrl',
+  'ogImage',
+  'logo',
+  'logoUrl',
+  'image',
+  'imageUrl',
+];
+
+/** Every [path, value] under `node` whose key is an image key and whose value is a string. */
+function imageRefs(node: Json, path: string, out: Array<[string, string]> = []): Array<[string, string]> {
+  if (Array.isArray(node)) {
+    node.forEach((item, i) => imageRefs(item, `${path}[${i}]`, out));
+  } else if (node !== null && typeof node === 'object') {
+    for (const [key, value] of Object.entries(node)) {
+      const where = `${path}.${key}`;
+      if (typeof value === 'string' && IMAGE_KEYS.includes(key)) out.push([where, value]);
+      else imageRefs(value, where, out);
+    }
+  }
+  return out;
+}
 
 const list = (v: Json): Json[] => (Array.isArray(v) ? v : []);
 const isStr = (v: Json): v is string => typeof v === 'string';
@@ -215,6 +242,36 @@ export function validateKit(data: Json, { fileExists }: ValidateOptions): Valida
 
   if (!nonEmpty(meta.pdfFileName) || /[\\/:*?"<>|]/.test(meta.pdfFileName) || !/\.pdf$/i.test(meta.pdfFileName)) {
     errors.push('meta.pdfFileName must be a plain file name ending in .pdf.');
+  }
+
+  // --- Design (template) -------------------------------------------------------
+  const templateData =
+    data.templateData !== null && typeof data.templateData === 'object' && !Array.isArray(data.templateData)
+      ? data.templateData
+      : {};
+  if (meta.template !== undefined && !hasTemplate(meta.template)) {
+    errors.push(`meta.template "${String(meta.template)}" is not a known design.`);
+  }
+  const activeTemplate = getTemplateMeta(meta.template);
+  for (const id of Object.keys(templateData)) {
+    if (!TEMPLATE_METAS.some((t) => t.id === id)) {
+      warnings.push(`templateData.${id} belongs to a design that no longer exists.`);
+    }
+  }
+  // Images inside any design's extra fields must exist, whether or not that design is active.
+  for (const [where, value] of imageRefs(templateData, 'templateData')) {
+    checkAsset(value, where, { optional: true });
+  }
+  if (activeTemplate.validateExtension) {
+    const ext = templateData[activeTemplate.id];
+    if (ext === undefined) {
+      errors.push(`templateData.${activeTemplate.id} is missing.`);
+    } else {
+      activeTemplate.validateExtension(ext, {
+        error: (m) => errors.push(`templateData.${activeTemplate.id}: ${m}`),
+        warn: (m) => warnings.push(`templateData.${activeTemplate.id}: ${m}`),
+      });
+    }
   }
 
   // --- Required text & contact ------------------------------------------------

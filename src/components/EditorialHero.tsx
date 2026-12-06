@@ -1,6 +1,7 @@
 import { ArrowUpRight, MapPin } from 'lucide-react';
 import { ALL_VERTICALS, type HeadlineMetric, type MediaKitData, type NicheVertical } from '../types/mediaKit';
 import { safeHref } from '../utils/url';
+import { useTemplateCopy } from '../templates/context';
 
 interface EditorialHeroProps {
   meta: MediaKitData['meta'];
@@ -16,12 +17,13 @@ export function EditorialHero({
   activeVerticalInfo,
 }: EditorialHeroProps) {
   const isFilteredVertical = Boolean(activeVerticalInfo && activeVerticalInfo.id !== ALL_VERTICALS);
+  const copy = useTemplateCopy();
 
   return (
     <section className="border-b border-hairline pb-12 pt-8 sm:pt-12">
       <div className="mb-8 flex flex-wrap items-center justify-between gap-2 border-b border-hairline pb-4 text-xs uppercase tracking-[0.2em] text-ink-secondary">
         <span>{meta.editionLabel}</span>
-        <span>Updated {meta.lastUpdated}</span>
+        <span>{copy.hero.updatedPrefix} {meta.lastUpdated}</span>
       </div>
 
       <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-12">
@@ -67,7 +69,7 @@ export function EditorialHero({
 
           <div className="mt-8 border-t border-hairline pt-6">
             <p className="mb-3 text-[11px] font-medium uppercase tracking-[0.2em] text-ink-secondary">
-              Core Editorial Pillars
+              {copy.hero.pillarsHeading}
             </p>
             <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2">
               {creator.pillarsList.map((pillar, index) => (
@@ -93,7 +95,7 @@ export function EditorialHero({
               />
             </div>
             <div className="flex items-center justify-between px-1 pb-1 pt-3 text-[11px] uppercase tracking-[0.16em] text-ink-secondary">
-              <span>Editorial Dossier</span>
+              <span>{copy.hero.portraitCaption}</span>
               <span className="font-mono">{creator.handle}</span>
             </div>
           </div>
@@ -102,7 +104,7 @@ export function EditorialHero({
 
       {isFilteredVertical && (
         <p className="mt-10 text-[11px] uppercase tracking-[0.16em] text-ink-secondary">
-          Account-Wide Performance Snapshot
+          {copy.hero.snapshotLabel}
         </p>
       )}
 

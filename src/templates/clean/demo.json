@@ -1,0 +1,445 @@
+{
+  "meta": {
+    "demoMode": true,
+    "template": "clean",
+    "lastUpdated": "December 2026",
+    "liveUrl": "https://atriganguly.github.io/media-kit-builder-plus/",
+    "canonicalPdfPath": "./media-kit.pdf",
+    "pdfFileName": "Priya-Nair-Media-Kit.pdf",
+    "editionLabel": "Partnership Overview"
+  },
+  "creator": {
+    "fullName": "Priya Nair",
+    "initials": "PN",
+    "handle": "@priya.makes",
+    "instagramUrl": "https://instagram.com/priya.makes",
+    "tiktokHandle": "@priyamakes",
+    "tagline": "Slow Mornings, Mindful Travel & Everyday Style",
+    "editorialBio": "Priya Nair makes calm, practical content about slowing down. She shares simple self-care rituals, thoughtful trips that leave room to rest, and everyday outfits that feel easy to wear. Her warm, honest voice has built a friendly community of readers who save her routines and try them at home.",
+    "pillarsList": [
+      "Simple Self-Care Rituals",
+      "Mindful Travel & Slow Itineraries",
+      "Everyday Style & Easy Outfits"
+    ],
+    "locations": [
+      "Toronto",
+      "Vancouver",
+      "Austin"
+    ],
+    "heroPortraitUrl": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1200&q=85",
+    "heroPortraitAlt": "Portrait of Priya Nair"
+  },
+  "verticals": [
+    {
+      "id": "all",
+      "label": "Everything",
+      "shortLabel": "All",
+      "description": "A full view of Priya's self-care, travel, and everyday style content."
+    },
+    {
+      "id": "self-care",
+      "label": "Self-Care Rituals",
+      "shortLabel": "Self-Care",
+      "description": "Easy skincare routines, bath rituals, and calm evening habits."
+    },
+    {
+      "id": "mindful-travel",
+      "label": "Mindful Travel",
+      "shortLabel": "Travel",
+      "description": "Slow trips, rest-first itineraries, and stays that feel restorative."
+    },
+    {
+      "id": "everyday-style",
+      "label": "Everyday Style",
+      "shortLabel": "Style",
+      "description": "Simple outfits, knitwear, and accessories that work for real life."
+    }
+  ],
+  "headlineMetrics": [
+    {
+      "id": "reach",
+      "label": "30-Day Accounts Reached",
+      "value": "1.2M",
+      "sublabel": "+28% Year over Year",
+      "benchmarkNote": "210K Core Community"
+    },
+    {
+      "id": "reel-views",
+      "label": "Avg. Reel Views",
+      "value": "96K",
+      "sublabel": "61% Watched to the End",
+      "benchmarkNote": "Top 5% Lifestyle Creators"
+    },
+    {
+      "id": "save-rate",
+      "label": "Save-to-Reach Ratio",
+      "value": "5.1%",
+      "sublabel": "Readers Save to Try Later",
+      "benchmarkNote": "2.4x Lifestyle Average"
+    },
+    {
+      "id": "community",
+      "label": "Community Replies",
+      "value": "18K",
+      "sublabel": "Average Monthly Comments",
+      "benchmarkNote": "Warm, Engaged Audience"
+    }
+  ],
+  "formatPerformance": [
+    {
+      "format": "Reels (9:16)",
+      "avgViewsOrReach": "96,000 Avg. Plays",
+      "primaryKpiLabel": "Avg. Watch Completion",
+      "primaryKpiValue": "41.2%",
+      "secondaryKpiLabel": "Avg. Shares + Saves",
+      "secondaryKpiValue": "7,850",
+      "editorialNote": "Step-by-step routines, slow travel walkthroughs, and quick outfit ideas."
+    },
+    {
+      "format": "Carousels (4:5)",
+      "avgViewsOrReach": "52,000 Avg. Reach",
+      "primaryKpiLabel": "Engagement Rate",
+      "primaryKpiValue": "6.3%",
+      "secondaryKpiLabel": "Avg. Bookmarks / Saves",
+      "secondaryKpiValue": "4,200",
+      "editorialNote": "Printable checklists, packing lists, and simple outfit formulas."
+    },
+    {
+      "format": "Story Check-Ins",
+      "avgViewsOrReach": "21,300 Avg. Views",
+      "primaryKpiLabel": "Link Tap Rate",
+      "primaryKpiValue": "3.8%",
+      "secondaryKpiLabel": "Poll & Question Replies",
+      "secondaryKpiValue": "74%",
+      "editorialNote": "Daily check-ins, quick rituals, and friendly Q&A about products she uses."
+    }
+  ],
+  "audience": {
+    "genderSplit": {
+      "female": 84,
+      "male": 14,
+      "other": 2
+    },
+    "ageBrackets": [
+      {
+        "range": "18–24",
+        "percentage": 12
+      },
+      {
+        "range": "25–34",
+        "percentage": 38
+      },
+      {
+        "range": "35–44",
+        "percentage": 31
+      },
+      {
+        "range": "45+",
+        "percentage": 14
+      }
+    ],
+    "topCountries": [
+      {
+        "country": "United States",
+        "code": "US",
+        "percentage": 41
+      },
+      {
+        "country": "Canada",
+        "code": "CA",
+        "percentage": 22
+      },
+      {
+        "country": "United Kingdom",
+        "code": "GB",
+        "percentage": 11
+      },
+      {
+        "country": "Australia",
+        "code": "AU",
+        "percentage": 8
+      },
+      {
+        "country": "New Zealand",
+        "code": "NZ",
+        "percentage": 4
+      }
+    ],
+    "topCities": [
+      "Toronto",
+      "Vancouver",
+      "Austin",
+      "Portland",
+      "Melbourne",
+      "Auckland"
+    ],
+    "purchasingPowerSignals": [
+      {
+        "label": "Household Income Over $90K",
+        "value": "58%"
+      },
+      {
+        "label": "Bought a Skincare or Wellness Product (12m)",
+        "value": "71%"
+      },
+      {
+        "label": "Planned a Trip in the Past Year",
+        "value": "64%"
+      }
+    ]
+  },
+  "caseStudies": [
+    {
+      "id": "cs-self-care-01",
+      "vertical": "self-care",
+      "verticalBadge": "Self-Care",
+      "brandName": "Willow & Sprig Tea Co.",
+      "campaignTitle": "A Slow Evening Routine with Calming Tea",
+      "deliverablesSummary": "1x 45s Reel + 4-Frame Story Sequence + 30-Day Partnership Post Boost",
+      "heroImage": "https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=900&q=80",
+      "imageAlt": "Vanity table with skincare bottles and makeup brushes",
+      "summary": "Shared an unhurried evening routine, from skincare to a warm cup of tea, filmed in soft natural light. Readers asked for the full routine in the comments.",
+      "metrics": [
+        {
+          "label": "Reel Plays",
+          "value": "280K"
+        },
+        {
+          "label": "Link Clicks",
+          "value": "6,300"
+        },
+        {
+          "label": "Saves",
+          "value": "9,100"
+        }
+      ],
+      "clientQuote": "Priya's routine video brought in more new customers than any post we had run before. The comments felt genuinely warm."
+    },
+    {
+      "id": "cs-everyday-style-01",
+      "vertical": "everyday-style",
+      "verticalBadge": "Everyday Style",
+      "brandName": "Harbor Lane Timepieces",
+      "campaignTitle": "Easy Days in Knitwear and a Simple Watch",
+      "deliverablesSummary": "1x Reel + 5-Slide Outfit Carousel + Dual-Use Product Stills",
+      "heroImage": "https://images.unsplash.com/photo-1524592094714-0f0654e20314?auto=format&fit=crop&w=900&q=80",
+      "imageAlt": "Wristwatch styled with a knitted sweater",
+      "summary": "Paired a simple everyday watch with soft knitwear and relaxed trousers, showing how one accessory can turn a basic outfit into a complete look.",
+      "metrics": [
+        {
+          "label": "Carousel Saves",
+          "value": "5,400"
+        },
+        {
+          "label": "Store Visits Tracked",
+          "value": "310"
+        },
+        {
+          "label": "Campaign Reach",
+          "value": "142K"
+        }
+      ]
+    },
+    {
+      "id": "cs-mindful-travel-01",
+      "vertical": "mindful-travel",
+      "verticalBadge": "Mindful Travel",
+      "brandName": "Lantern Hill Retreats",
+      "campaignTitle": "Two Slow Days by the Water",
+      "deliverablesSummary": "2x Travel Reels + 1x Slow Itinerary Carousel + 12-Frame Story Diary",
+      "heroImage": "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=900&q=80",
+      "imageAlt": "Hotel terrace with a pool overlooking the water",
+      "summary": "Documented a slow weekend of morning walks, quiet breakfasts, and an afternoon by the pool, with a simple itinerary readers could copy for their own trip.",
+      "metrics": [
+        {
+          "label": "Total Campaign Reach",
+          "value": "430K"
+        },
+        {
+          "label": "Booking Enquiries",
+          "value": "88"
+        },
+        {
+          "label": "Story Completion Rate",
+          "value": "87%"
+        }
+      ]
+    }
+  ],
+  "brandPartners": [
+    {
+      "name": "WILLOW & SPRIG TEA CO.",
+      "vertical": "self-care",
+      "tier": "Core"
+    },
+    {
+      "name": "MOSS LANE SKINCARE",
+      "vertical": "self-care",
+      "tier": "Growth"
+    },
+    {
+      "name": "BRIGHTWATER BATH CO.",
+      "vertical": "self-care",
+      "tier": "Select"
+    },
+    {
+      "name": "NORTHBROOK TRAVEL KITS",
+      "vertical": "mindful-travel",
+      "tier": "Core"
+    },
+    {
+      "name": "LANTERN HILL RETREATS",
+      "vertical": "mindful-travel",
+      "tier": "Growth"
+    },
+    {
+      "name": "DRIFTWOOD JOURNAL CO.",
+      "vertical": "mindful-travel",
+      "tier": "Select"
+    },
+    {
+      "name": "HARBOR LANE TIMEPIECES",
+      "vertical": "everyday-style",
+      "tier": "Core"
+    },
+    {
+      "name": "SUNNYSIDE KNITWEAR",
+      "vertical": "everyday-style",
+      "tier": "Growth"
+    },
+    {
+      "name": "TALLOW & THREAD LINENS",
+      "vertical": "everyday-style",
+      "tier": "Select"
+    }
+  ],
+  "pricing": {
+    "defaultPublicVisible": true,
+    "remoteFlagUrl": "",
+    "currencySymbol": "$",
+    "packages": [
+      {
+        "id": "pkg-reel",
+        "name": "The Everyday Reel",
+        "verticalFit": [
+          "all",
+          "self-care",
+          "mindful-travel",
+          "everyday-style"
+        ],
+        "startingPriceUsd": 3500,
+        "turnaroundDays": 7,
+        "deliverables": [
+          "1x 30–45s vertical Reel (filmed and edited)",
+          "Cross-post to TikTok included upon request",
+          "3-Frame Story mention with a tracked link",
+          "14-day post-campaign summary report"
+        ],
+        "idealFor": "Product launches, routine demos, and quick travel or outfit ideas."
+      },
+      {
+        "id": "pkg-story-series",
+        "name": "The Slow Story Series",
+        "verticalFit": [
+          "all",
+          "self-care",
+          "everyday-style"
+        ],
+        "startingPriceUsd": 2400,
+        "turnaroundDays": 5,
+        "deliverables": [
+          "Up to 5x photos in a 4:5 carousel",
+          "Detailed caption with product details and how-to steps",
+          "2-Frame Story spotlight with product tags",
+          "3 photos licensed for brand social use"
+        ],
+        "idealFor": "Everyday styling, skincare routines, and seasonal wardrobe edits."
+      },
+      {
+        "id": "pkg-travel-feature",
+        "name": "The Travel & Ritual Feature",
+        "verticalFit": [
+          "all",
+          "mindful-travel"
+        ],
+        "startingPriceUsd": 7800,
+        "turnaroundDays": 10,
+        "deliverables": [
+          "2x travel Reels + 1x slow itinerary carousel",
+          "10-Frame Story diary across a two-day stay",
+          "12 photos for your own website and brochures",
+          "30-Day Partnership Post boost included"
+        ],
+        "idealFor": "Hotel stays, retreat weekends, and destination features."
+      }
+    ],
+    "usageRightsMultipliers": [
+      {
+        "id": "usage-organic",
+        "label": "Organic Posts & Reposts Only",
+        "multiplier": 1,
+        "description": "Standard organic posting plus reposts on the brand's social accounts."
+      },
+      {
+        "id": "usage-30d",
+        "label": "30-Day Partnership Ads",
+        "multiplier": 1.3,
+        "description": "Brand can run the post as a partnership ad for 30 days."
+      },
+      {
+        "id": "usage-90d",
+        "label": "90-Day Paid Social Licensing",
+        "multiplier": 1.7,
+        "description": "Use of the content in paid social and on the brand's website for 90 days."
+      }
+    ],
+    "exclusivityMultipliers": [
+      {
+        "id": "excl-none",
+        "label": "No Category Exclusivity",
+        "multiplier": 1,
+        "description": "Standard calendar with no restrictions on other brands."
+      },
+      {
+        "id": "excl-30d",
+        "label": "30-Day Category Lock",
+        "multiplier": 1.2,
+        "description": "No competing brands in the same category for 30 days."
+      },
+      {
+        "id": "excl-90d",
+        "label": "90-Day Category Exclusivity",
+        "multiplier": 1.45,
+        "description": "Category protection across all channels for 90 days."
+      }
+    ],
+    "privateInquiryMessage": "Multi-post campaigns, longer partnerships, and custom packages are planned around each brand's goals. Reach out with a short note about your product and timing, and we'll put a plan together."
+  },
+  "contact": {
+    "representationLabel": "Booking & partnerships",
+    "managerName": "Fieldnote Creative Management",
+    "bookingEmail": "hello@fieldnote.example",
+    "pressEmail": "press@fieldnote.example",
+    "phoneDisplay": "+1 (555) 010-0177",
+    "giftingCityNote": "Gifting & PR mail: Toronto • Vancouver • Austin"
+  },
+  "templateData": {
+    "clean": {
+      "availability": "Currently booking collaborations",
+      "values": [
+        {
+          "title": "Honest reviews",
+          "text": "I only share what I would use myself."
+        },
+        {
+          "title": "Calm, clear content",
+          "text": "Simple storytelling with plenty of white space."
+        },
+        {
+          "title": "Reliable delivery",
+          "text": "On time, every time, with a short recap."
+        }
+      ]
+    }
+  }
+}

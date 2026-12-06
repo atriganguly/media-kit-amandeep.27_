@@ -1,6 +1,7 @@
 import { Download, FileText, UserPlus } from 'lucide-react';
 import type { NicheVertical, NicheVerticalId } from '../types/mediaKit';
 import { safeHref } from '../utils/url';
+import { useTemplateCopy } from '../templates/context';
 
 interface TopUtilityBarProps {
   creatorHandle: string;
@@ -26,6 +27,7 @@ export function TopUtilityBar({
   onExportCustomPdf,
 }: TopUtilityBarProps) {
   const pdfHref = safeHref(canonicalPdfPath);
+  const copy = useTemplateCopy();
 
   return (
     <header className="no-print z-40 sm:sticky sm:top-0 border-b border-hairline bg-canvas/95 backdrop-blur-sm">
@@ -36,7 +38,7 @@ export function TopUtilityBar({
           </span>
           <span className="hidden h-4 w-px bg-hairline sm:inline-block" />
           <span className="hidden text-xs uppercase tracking-[0.18em] text-ink-secondary sm:inline-block">
-            Editorial Media Kit
+            {copy.utilityLabel}
           </span>
         </div>
 
@@ -54,7 +56,7 @@ export function TopUtilityBar({
                 aria-pressed={isActive}
                 className={`shrink-0 rounded-full border px-3 py-1.5 text-xs font-medium transition-colors ${
                   isActive
-                    ? 'border-bronze bg-bronze text-white'
+                    ? 'border-bronze bg-bronze text-contrast'
                     : 'border-hairline bg-canvas text-ink-secondary hover:border-ink-primary hover:text-ink-primary'
                 }`}
               >
