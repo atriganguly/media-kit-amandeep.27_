@@ -42,6 +42,9 @@ jobs:
         run: npm run build
         env:
           VITE_SITE_URL: ${{ steps.pages.outputs.base_url }}
+          ADMIN_KEY: ${{ secrets.ADMIN_KEY }}
+          VITE_GH_REPO: ${{ github.repository }}
+          VITE_GH_BRANCH: ${{ github.event.repository.default_branch }}
 
       - name: Cache Playwright browsers
         uses: actions/cache@v6

@@ -72,3 +72,13 @@ tests/                   unit tests (node --test)
 ```
 
 For AI coding agents see [AGENTS.md](AGENTS.md) / [CLAUDE.md](CLAUDE.md).
+
+## Admin editor
+
+An optional in-page editor (footer "Admin login") edits `src/data/kit.data.json` and `public/images/` live and publishes them as a single GitHub commit, which redeploys the site.
+
+1. Set a long random passphrase as the `ADMIN_KEY` repository secret (Settings -> Secrets and variables -> Actions) and, for local use, in `.env.local`. Without it the editor is not shown.
+2. Open the site, click **Admin login**, enter the key (or open `#admin`).
+3. Edit content/images, review the problems panel, then in **Publish** paste a fine-grained GitHub token (this repo only, Contents: Read and write), **Connect**, and **Publish**.
+
+Security notes: the key is shipped only as a salted hash, so it gates the UI but is not access control (use a long random key). The token stays in memory and is never stored. Drafts are kept in your browser's localStorage until published or discarded.

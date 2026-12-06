@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { lazy, Suspense, useState } from 'react';
 import { AudienceIntelligence } from './components/AudienceIntelligence';
 import { BookingFooter } from './components/BookingFooter';
 import { BrandPartnersGrid } from './components/BrandPartnersGrid';
@@ -15,11 +15,42 @@ import { resolveSiteUrl } from './utils/siteUrl';
 import { downloadVCard } from './utils/vcard';
 
 // Typed assignment (not a cast) so tsc validates kit.data.json against MediaKitData.
-const kitData: MediaKitData = rawData;
-const siteUrl = resolveSiteUrl(kitData.meta.liveUrl);
-const liveMeta: MediaKitData['meta'] = { ...kitData.meta, liveUrl: siteUrl };
+const committedData: MediaKitData = rawData;
+
+// Admin editor is a separate lazy chunk: visitors never download it.
+const AdminHost = lazy(() => import('./admin/AdminHost'));
+const adminEnabled = __ADMIN_KEY_HASH__ !== '';
+const adminRequested = () =>
+  adminEnabled && /^#\/?admin$/i.test(window.location.hash);
 
 export function App() {
+  const [draft, setDraft] = useState<MediaKitData | null>(null);
+  const [adminOpen, setAdminOpen] = useState(adminRequested);
+  const data = draft ?? committedData;
+  return (
+    <>
+      <KitView kitData={data} onAdmin={adminEnabled ? () => setAdminOpen(true) : undefined} />
+      {adminOpen && (
+        <Suspense fallback={null}>
+          <AdminHost
+            committed={committedData}
+            onDraftChange={setDraft}
+            onClose={() => {
+              setAdminOpen(false);
+              if (window.location.hash.toLowerCase().includes('admin')) {
+                history.replaceState(null, '', window.location.pathname + window.location.search);
+              }
+            }}
+          />
+        </Suspense>
+      )}
+    </>
+  );
+}
+
+function KitView({ kitData, onAdmin }: { kitData: MediaKitData; onAdmin?: () => void }) {
+  const siteUrl = resolveSiteUrl(kitData.meta.liveUrl);
+  const liveMeta: MediaKitData['meta'] = { ...kitData.meta, liveUrl: siteUrl };
   const [activeVertical, setActiveVertical] = useState<NicheVerticalId>(ALL_VERTICALS);
   const [selectedPackageId, setSelectedPackageId] = useState<string>(() =>
     defaultPackageId(kitData.pricing.packages, ALL_VERTICALS)
@@ -131,6 +162,17 @@ export function App() {
         <p className="print-only border-t border-hairline pt-3 text-center font-mono text-[9pt] text-ink-secondary">
           {siteUrl} &middot; Updated {kitData.meta.lastUpdated}
         </p>
+        {onAdmin && (
+          <p className="no-print pb-6 text-center">
+            <button
+              type="button"
+              onClick={onAdmin}
+              className="font-mono text-[10px] uppercase tracking-[0.18em] text-ink-secondary underline-offset-4 hover:underline"
+            >
+              Admin login
+            </button>
+          </p>
+        )}
       </main>
     </div>
   );
