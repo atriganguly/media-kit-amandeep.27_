@@ -9,6 +9,10 @@
   --ink-secondary: #57534E;
   --border-hairline: #E5E0D8;
   --accent-bronze: #9A7B4F;
+  --accent-contrast: #FFFFFF;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
 }
 
 @layer base {

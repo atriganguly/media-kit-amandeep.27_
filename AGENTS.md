@@ -13,6 +13,7 @@ A static, single-page influencer media kit. React 19 + TypeScript + Vite + Tailw
 | `npm run typecheck` | `tsc -b`, which also validates `kit.data.json` against `MediaKitData` |
 | `npm run build` | Typecheck + production build into `dist/` |
 | `npm run generate:pdf` | Needs `dist/` and `npx playwright install chromium`. Writes `dist/media-kit.pdf` and `dist/og-image.png` |
+| `npm run generate:previews` | Needs `dist/`. Renders every design's sample kit (`?preview=<id>`) to `dist/previews/<id>.pdf` for print review |
 | `npm run build:full` | build + PDF |
 | `npm run check:launch` | Detects demo/placeholder content (see below) |
 | `npm run check:data` | Validates `kit.data.json`: unique ids, references, ranges, local images |
@@ -21,7 +22,7 @@ A static, single-page influencer media kit. React 19 + TypeScript + Vite + Tailw
 Verify changes with `npm run build`, then `npm run generate:pdf` and look at the PDF.
 
 ## Rules
-1. **All content lives in `src/data/kit.data.json`.** Never hardcode creator names, numbers, URLs or copy in components or `index.html`. `<head>` tags (title, OG, favicon, noindex) are injected from the JSON by the `kit-head-meta` plugin in `vite.config.ts`.
+1. **All content lives in `src/data/kit.data.json`.** Never hardcode creator names, numbers, URLs or copy in components or `index.html`. Section headings and small labels belong to the design and live in `src/templates/<id>/copy.ts`. `<head>` tags (title, OG, favicon, theme-color, `<html data-template>`, noindex) are injected from the JSON and the active design's meta by the `kit-head-meta` plugin in `vite.config.ts`.
 2. **Types:** `src/types/mediaKit.ts` mirrors the JSON. `App.tsx` uses a typed assignment, not `as`. Keep it that way so a typo in the JSON fails the build. Vertical ids and tiers are plain strings; `'all'` is reserved (`ALL_VERTICALS`).
 3. **Print/PDF is a first-class output.**
    - `tailwind.config.js` maps `sm`/`md`/`lg` to `(min-width) , print`, so the PDF gets the desktop layout. Do not undo this.
@@ -33,6 +34,11 @@ Verify changes with `npm run build`, then `npm run generate:pdf` and look at the
 7. **Demo mode:** `meta.demoMode: true` shows a ribbon, adds `noindex`, and makes `check:launch` warn. When set to `false`, CI fails if placeholder content (Unsplash images, `elenavance`, fictional phone, placeholder Gist) remains. Follow `LAUNCH_CHECKLIST.md`.
 8. Keep dependencies minimal. Tailwind stays on v3.4 unless a migration is requested.
 9. **Admin editor (`src/admin/`)** is a lazy-loaded, `no-print` in-page editor that commits `src/data/kit.data.json` and `public/images/` to GitHub from the browser (Git Data API). `ADMIN_KEY` (build-time env / repo secret, **not** `VITE_`-prefixed) is embedded only as a salted PBKDF2 hash and is a UI gate, not access control; real write protection is the fine-grained GitHub token (Contents: read/write) the admin pastes, kept in memory only. Never persist the token, never add a backend, and keep the UI out of print/PDF. The editor only commits paths `src/data/kit.data.json` and `public/images/*` (enforced in `src/admin/lib/github.ts`). Without `ADMIN_KEY` the UI is not shown. The editor is for non-technical creators: all visible copy stays plain-language (no JSON, token, commit, branch, repo, GitHub), field labels come from `src/admin/lib/friendly.ts`, and placeholder rules live in `scripts/launch-rules.ts`, shared by `check:launch` and the editor, which blocks Go live while demo content remains and demo mode is off.
+10. **Templates (designs)** live in `src/templates/`. A design = theme tokens (`theme.css`, scoped to `html[data-template="<id>"]`, with the print block repeating the selector) + `Layout.tsx` (composition and section order; state stays in `KitView`) + `copy.ts` (headings) + `demo.json` (complete sample kit) + `meta.ts` (pure data: label, colours, QR colours, markers, optional extension defaults/validation/labels). Register it in `src/templates/meta.ts` and `registry.tsx`, and import its CSS in `main.tsx`.
+    - The chosen design is `meta.template` in `kit.data.json`; the editor's commit allowlist is unchanged. All designs share the core `MediaKitData`; extra fields go under `templateData.<id>` (typed in `src/templates/schemas.ts`), must be fully populated (non-empty arrays, existing image key names), and default to empty so switching never invents claims.
+    - `meta.ts` files must stay importable from Node (use `import type`, `.ts` extensions, JSON with `with { type: 'json' }`).
+    - Switching (`src/admin/lib/templates.ts`): demo mode off changes only the design and keeps all creator data and other designs' blocks; demo mode on replaces content with the new design's demo (keeping `liveUrl`, `pdfFileName`, `canonicalPdfPath`). Demo images stay remote URLs; never ship demo files in `public/`.
+    - Each design's demo persona is detected by `scripts/launch-rules.ts` automatically (derived from `demo.json`); add `markers` only for extra patterns. QR colours must pass the 7:1 contrast test. New designs need the registry tests green plus a reviewed `generate:previews` PDF.
 
 ## Deploy flow
 Push to `main` -> `.github/workflows/deploy.yml`: `npm ci` -> `check:data` -> `npm test` -> `check:launch` -> `build` (with `VITE_SITE_URL` from `configure-pages`) -> Chromium PDF + OG image -> upload `dist/` -> deploy to Pages. Pull requests run `.github/workflows/ci.yml` (same checks, build + PDF, uploaded as a downloadable artifact). Pages must be set to Settings -> Pages -> Source: **GitHub Actions**.

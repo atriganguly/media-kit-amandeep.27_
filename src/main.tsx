@@ -14,6 +14,8 @@ import { createRoot } from 'react-dom/client';
 import App from './App';
 import './styles/index.css';
 import './styles/print.css';
+import './templates/bold/theme.css';
+import './templates/clean/theme.css';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

@@ -7,7 +7,7 @@ export type Json = null | boolean | number | string | Json[] | { [k: string]: Js
 
 type Container = Json[] | { [k: string]: Json };
 
-const IMAGE_FIELD_KEYS = [
+export const IMAGE_FIELD_KEYS = [
   'heroImage',
   'heroPortraitUrl',
   'ogImage',

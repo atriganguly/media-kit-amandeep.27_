@@ -1,15 +1,19 @@
 // Builds dist/media-kit.pdf (vector, A4) and dist/og-image.png (1200x630 link preview)
 // from the already-built site in dist/. Run `npm run build` first.
-import { existsSync } from 'node:fs';
+import { existsSync, mkdirSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 import { preview } from 'vite';
+import { TEMPLATE_METAS } from '../src/templates/meta.ts';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const distDir = path.join(root, 'dist');
 const pdfPath = path.join(distDir, 'media-kit.pdf');
 const ogPath = path.join(distDir, 'og-image.png');
+// `--previews` renders every design's sample kit (?preview=<id>) to dist/previews/<id>.pdf so each
+// design's print layout can be reviewed. The canonical PDF and OG image are not touched.
+const previewMode = process.argv.includes('--previews');
 
 const NAV_TIMEOUT_MS = 60_000;
 const ASSET_TIMEOUT_MS = 30_000;
@@ -65,7 +69,14 @@ async function main() {
       (isOwn(res.url()) ? problems : notices).push(msg);
     });
 
-    await page.goto(baseUrl, { waitUntil: 'networkidle' });
+    const targets = previewMode
+      ? TEMPLATE_METAS.map((t) => ({ url: `${baseUrl}?preview=${t.id}`, pdf: path.join(distDir, 'previews', `${t.id}.pdf`), og: null }))
+      : [{ url: baseUrl, pdf: pdfPath, og: ogPath }];
+    if (previewMode) mkdirSync(path.join(distDir, 'previews'), { recursive: true });
+
+    for (const target of targets) {
+    problems.length = 0;
+    await page.goto(target.url, { waitUntil: 'networkidle' });
     await page.waitForSelector('#root main', { state: 'attached' });
     await page.evaluate(() => document.fonts.ready);
     // The rate card shows a placeholder while an optional remote flag resolves.
@@ -88,21 +99,25 @@ async function main() {
     }
 
     // 1) Link-preview image: top of the page, without the sticky utility bar.
-    await page.addStyleTag({ content: 'header{display:none!important}' });
-    await page.evaluate(() => window.scrollTo(0, 0));
-    await page.screenshot({ path: ogPath, type: 'png' });
-    console.log(`OG image written to ${ogPath}`);
+    if (target.og) {
+      await page.addStyleTag({ content: 'header{display:none!important}' });
+      await page.evaluate(() => window.scrollTo(0, 0));
+      await page.screenshot({ path: target.og, type: 'png' });
+      console.log(`OG image written to ${target.og}`);
+    }
 
     // 2) Canonical vector PDF using the print stylesheet.
     await page.emulateMedia({ media: 'print' });
     await page.pdf({
-      path: pdfPath,
+      path: target.pdf,
       format: 'A4',
       printBackground: true,
       preferCSSPageSize: true,
       displayHeaderFooter: false,
     });
-    console.log(`Vector PDF written to ${pdfPath}`);
+    console.log(`Vector PDF written to ${target.pdf}`);
+    await page.emulateMedia({ media: 'screen' });
+    }
 
     if (problems.length > 0) {
       throw new Error(`Page reported problems while rendering:\n - ${problems.join('\n - ')}`);

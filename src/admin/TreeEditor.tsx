@@ -20,6 +20,7 @@ interface Ctx {
   onChange: (next: Json) => void;
   imageChoices: string[];
   idPrefix: string;
+  isHidden?: (path: Path) => boolean;
 }
 
 const LONG_TEXT_LENGTH = 80;
@@ -59,6 +60,7 @@ export function TreeEditor(props: TreeEditorProps) {
     onChange: props.onChange,
     imageChoices: props.imageChoices,
     idPrefix,
+    isHidden: props.isHidden,
   };
   return (
     <div className="space-y-4">
@@ -73,7 +75,9 @@ function renderObjectBody(ctx: Ctx, obj: JsonObject, path: Path, label: string):
   return (
     <fieldset className="space-y-3">
       <legend className="sr-only">{label}</legend>
-      {Object.keys(obj).map((key) => (
+      {Object.keys(obj)
+        .filter((key) => !ctx.isHidden?.([...path, key]))
+        .map((key) => (
         <div key={key}>
           {renderNode(ctx, friendlyKey(key, parentKeyOf(path)), obj[key], [...path, key])}
         </div>

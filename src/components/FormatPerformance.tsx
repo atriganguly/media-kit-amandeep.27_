@@ -1,11 +1,13 @@
 import { Film, Layers, Smartphone } from 'lucide-react';
 import type { FormatMetric } from '../types/mediaKit';
+import { useTemplateCopy } from '../templates/context';
 
 interface FormatPerformanceProps {
   formats: FormatMetric[];
 }
 
 export function FormatPerformance({ formats }: FormatPerformanceProps) {
+  const copy = useTemplateCopy();
   const getIcon = (format: FormatMetric['format']) => {
     const normalized = format.toLowerCase();
     if (normalized.includes('reel') || normalized.includes('video')) return Film;
@@ -18,14 +20,14 @@ export function FormatPerformance({ formats }: FormatPerformanceProps) {
       <div className="section-head mb-8 flex flex-wrap items-end justify-between gap-4">
         <div>
           <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-bronze">
-            02 / Format-Specific Attention Depth
+            {copy.formats.eyebrow}
           </p>
           <h2 className="mt-1 font-serif text-3xl font-normal text-ink-primary sm:text-4xl">
-            Channel &amp; Deliverable Benchmarks
+            {copy.formats.title}
           </h2>
         </div>
         <p className="max-w-md text-xs leading-relaxed text-ink-secondary">
-          Evaluated by hook retention, editorial bookmark intent, and outbound Story click-through rate.
+          {copy.formats.blurb}
         </p>
       </div>
 

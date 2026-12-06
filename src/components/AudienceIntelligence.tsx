@@ -1,11 +1,13 @@
 import type { DemographicBreakdown } from '../types/mediaKit';
 import { clampPercent, stackSegments } from '../utils/percent';
+import { useTemplateCopy } from '../templates/context';
 
 interface AudienceIntelligenceProps {
   audience: DemographicBreakdown;
 }
 
 export function AudienceIntelligence({ audience }: AudienceIntelligenceProps) {
+  const copy = useTemplateCopy();
   const [femaleBar, maleBar, otherBar] = stackSegments([
     audience.genderSplit.female,
     audience.genderSplit.male,
@@ -17,14 +19,14 @@ export function AudienceIntelligence({ audience }: AudienceIntelligenceProps) {
       <div className="section-head mb-8 flex flex-wrap items-end justify-between gap-4">
         <div>
           <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-bronze">
-            01 / Audience Intelligence
+            {copy.audience.eyebrow}
           </p>
           <h2 className="mt-1 font-serif text-3xl font-normal text-ink-primary sm:text-4xl">
-            Verified Demographics &amp; Purchasing Power
+            {copy.audience.title}
           </h2>
         </div>
         <p className="max-w-md text-xs leading-relaxed text-ink-secondary">
-          Concentration in Tier-1 luxury capitals and prime 25–44 wealth-accumulation brackets.
+          {copy.audience.blurb}
         </p>
       </div>
 
@@ -32,7 +34,7 @@ export function AudienceIntelligence({ audience }: AudienceIntelligenceProps) {
         {/* Gender & Age */}
         <div className="avoid-break border border-hairline bg-surface p-6 lg:col-span-4">
           <h3 className="text-xs font-medium uppercase tracking-[0.18em] text-ink-secondary">
-            Gender Composition
+            {copy.audience.genderHeading}
           </h3>
 
           <div className="mt-4">
@@ -54,7 +56,7 @@ export function AudienceIntelligence({ audience }: AudienceIntelligenceProps) {
           </div>
 
           <h3 className="mt-8 text-xs font-medium uppercase tracking-[0.18em] text-ink-secondary">
-            Age Distribution
+            {copy.audience.ageHeading}
           </h3>
           <div className="mt-4 space-y-3">
             {audience.ageBrackets.map((bracket, index) => (
@@ -79,7 +81,7 @@ export function AudienceIntelligence({ audience }: AudienceIntelligenceProps) {
         {/* Tier-1 Geo Split */}
         <div className="avoid-break border border-hairline bg-surface p-6 lg:col-span-4">
           <h3 className="text-xs font-medium uppercase tracking-[0.18em] text-ink-secondary">
-            Tier-1 Geographic Markets
+            {copy.audience.geoHeading}
           </h3>
           <div className="mt-4 space-y-3.5">
             {audience.topCountries.map((item, index) => (
@@ -107,7 +109,7 @@ export function AudienceIntelligence({ audience }: AudienceIntelligenceProps) {
 
           <div className="mt-6 border-t border-hairline pt-4">
             <p className="text-[11px] uppercase tracking-[0.16em] text-ink-secondary">
-              Key Luxury Capitals
+              {copy.audience.citiesLabel}
             </p>
             <p className="mt-1.5 text-xs leading-relaxed text-ink-primary">
               {audience.topCities.join(' · ')}
@@ -118,7 +120,7 @@ export function AudienceIntelligence({ audience }: AudienceIntelligenceProps) {
         {/* Purchasing Power Signals */}
         <div className="avoid-break border border-hairline bg-surface p-6 lg:col-span-4">
           <h3 className="text-xs font-medium uppercase tracking-[0.18em] text-ink-secondary">
-            Affluence &amp; Intent Signals
+            {copy.audience.signalsHeading}
           </h3>
           <div className="mt-4 divide-y divide-hairline">
             {audience.purchasingPowerSignals.map((signal, index) => (

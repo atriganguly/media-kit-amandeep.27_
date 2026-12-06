@@ -1,3 +1,5 @@
+import type { TemplateDataMap } from '../templates/schemas.ts';
+
 /** Vertical ids are defined in kit.data.json (`verticals[].id`). 'all' is reserved for the unfiltered view. */
 export type NicheVerticalId = string;
 export const ALL_VERTICALS = 'all';
@@ -89,6 +91,8 @@ export interface MediaKitData {
   meta: {
     /** While true: shows a "demo content" ribbon, adds noindex, and warns in CI. */
     demoMode: boolean;
+    /** Design id (see src/templates). Missing or unknown falls back to the default design. */
+    template?: string;
     lastUpdated: string;
     liveUrl: string;
     canonicalPdfPath: string;
@@ -125,4 +129,6 @@ export interface MediaKitData {
     phoneDisplay: string;
     giftingCityNote: string;
   };
+  /** Extra fields owned by individual designs, keyed by design id. Optional. */
+  templateData?: TemplateDataMap;
 }
