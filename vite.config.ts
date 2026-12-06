@@ -1,3 +1,4 @@
+import { pbkdf2Sync, randomBytes } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { defineConfig, loadEnv, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
@@ -81,10 +82,30 @@ function kitHeadMeta(siteUrlOverride?: string): Plugin {
   };
 }
 
+/**
+ * Admin gate constants. ADMIN_KEY (no VITE_ prefix) is read from .env / CI secrets and only
+ * its salted PBKDF2 hash is embedded, never the plaintext. This is a UI gate, not access
+ * control: real write protection is the GitHub token the admin pastes after unlocking.
+ * Without ADMIN_KEY the admin UI is not shown at all.
+ */
+function adminDefines(env: Record<string, string>) {
+  const key = (env.ADMIN_KEY ?? '').trim();
+  const salt = randomBytes(16).toString('hex');
+  // Must match hashAdminKey() in src/admin/lib/auth.ts.
+  const hash = key ? pbkdf2Sync(key, salt, 210000, 32, 'sha256').toString('hex') : '';
+  return {
+    __ADMIN_KEY_HASH__: JSON.stringify(hash),
+    __ADMIN_SALT__: JSON.stringify(key ? salt : ''),
+    __ADMIN_REPO__: JSON.stringify((env.VITE_GH_REPO ?? '').trim()),
+    __ADMIN_BRANCH__: JSON.stringify((env.VITE_GH_BRANCH ?? 'main').trim() || 'main'),
+  };
+}
+
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '');
   return {
     plugins: [react(), kitHeadMeta(env.VITE_SITE_URL)],
     base: './',
+    define: adminDefines(env),
   };
 });
