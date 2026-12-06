@@ -1,9 +1,8 @@
 // Pre-launch guard: detects demo/placeholder content in src/data/kit.data.json.
 //   node scripts/check-launch.mjs            -> warn while meta.demoMode is true, fail once it is false
 //   node scripts/check-launch.mjs --strict   -> always fail when markers are found
-import { existsSync, readFileSync } from 'node:fs';
-import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+// Data integrity (ids, references, local images) is checked separately by `npm run check:data`.
+import { readFileSync } from 'node:fs';
 
 const file = new URL('../src/data/kit.data.json', import.meta.url);
 const raw = readFileSync(file, 'utf-8');
@@ -12,26 +11,27 @@ const strict = process.argv.includes('--strict');
 const inCi = process.env.GITHUB_ACTIONS === 'true';
 
 const markers = [
-  [/images\.unsplash\.com/i, 'Stock photos from Unsplash are still used (replace with real photos in public/images/).'],
+  [/unsplash\.com/i, 'Stock photos from Unsplash are still used (replace with real photos in public/images/).'],
   [/elena[-_\s]?vance/i, 'The demo persona name/handle/filename "Elena Vance" is still present.'],
   [/\+44 ?20 ?7946/, 'The fictional UK phone number (+44 20 7946 xxxx) is still present.'],
   [/placeholder-owner/i, 'pricing.remoteFlagUrl still points at the placeholder Gist.'],
   [/Maison Vance Studio|Camille Laurent/i, 'The demo representative "Camille Laurent / Maison Vance Studio" is still present.'],
+  [
+    /Maison Lumi[eè]re Paris|Atelier Gen[eè]ve Horlogerie|Palazzo Belvedere/i,
+    'Fictional demo case studies (Maison Lumière / Atelier Genève / Palazzo Belvedere) are still present.',
+  ],
 ];
 
 const findings = markers.filter(([re]) => re.test(raw)).map(([, msg]) => msg);
 
-const publicDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../public');
-const localImages = [
-  data.creator?.heroPortraitUrl,
-  ...(Array.isArray(data.caseStudies) ? data.caseStudies.map((cs) => cs?.heroImage) : []),
-].filter((src) => typeof src === 'string' && src.startsWith('./'));
-
-for (const imgPath of localImages) {
-  const resolved = path.resolve(publicDir, imgPath.slice(2));
-  if (!existsSync(resolved)) {
-    findings.push(`Missing local image in public/: ${imgPath}`);
-  }
+// The demo partner roster names real brands; publishing it unchanged would claim partnerships.
+const demoPartners = ['LA MER', 'KÉRASTASE PARIS', 'GUERLAIN', 'CARTIER', 'BOTTEGA VENETA', 'OMEGA', 'AMAN RESORTS', 'FOUR SEASONS', 'ALO YOGA'];
+const partnerNames = new Set(
+  (Array.isArray(data.brandPartners) ? data.brandPartners : []).map((p) => String(p?.name ?? '').trim().toUpperCase())
+);
+const demoPartnerHits = demoPartners.filter((name) => partnerNames.has(name));
+if (demoPartnerHits.length >= 3) {
+  findings.push(`The demo brand-partner roster is still present (${demoPartnerHits.join(', ')}). List only real collaborations.`);
 }
 if (data.meta?.demoMode === true) findings.unshift('meta.demoMode is true (shows a demo ribbon and adds noindex).');
 

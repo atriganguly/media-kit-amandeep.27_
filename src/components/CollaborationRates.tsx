@@ -1,6 +1,8 @@
 import { Check, Copy, Lock, Mail, Sparkles } from 'lucide-react';
 import { useState } from 'react';
 import type { NicheVerticalId, PricingConfig } from '../types/mediaKit';
+import { copyText } from '../utils/clipboard';
+import { estimateTotal, formatMultiplier, packagesForVertical } from '../utils/pricing';
 
 interface CollaborationRatesProps {
   pricing: PricingConfig;
@@ -74,10 +76,7 @@ export function CollaborationRates({
     );
   }
 
-  const filteredPackages =
-    activeVertical === 'all'
-      ? pricing.packages
-      : pricing.packages.filter((pkg) => pkg.verticalFit.includes(activeVertical));
+  const filteredPackages = packagesForVertical(pricing.packages, activeVertical);
 
   const activePackage =
     filteredPackages.find((p) => p.id === selectedPackageId) ?? filteredPackages[0];
@@ -102,12 +101,10 @@ export function CollaborationRates({
     );
   }
 
-  const formatMultiplier = (m: number) => `${Number(m.toFixed(2))}x`;
-
-  const estimatedTotal = Math.round(
-    activePackage.startingPriceUsd *
-      activeUsage.multiplier *
-      activeExclusivity.multiplier
+  const estimatedTotal = estimateTotal(
+    activePackage.startingPriceUsd,
+    activeUsage.multiplier,
+    activeExclusivity.multiplier
   );
 
   const proposalBrief = [
@@ -119,22 +116,11 @@ export function CollaborationRates({
     `Turnaround: ${activePackage.turnaroundDays} business days from brief & product receipt`,
   ].join('\n');
 
-  const handleCopyBrief = () => {
-    if (navigator.clipboard?.writeText) {
-      navigator.clipboard.writeText(proposalBrief).catch(() => {});
-    } else {
-      const textarea = document.createElement('textarea');
-      textarea.value = proposalBrief;
-      textarea.setAttribute('readonly', '');
-      textarea.style.position = 'fixed';
-      textarea.style.opacity = '0';
-      document.body.appendChild(textarea);
-      textarea.select();
-      document.execCommand('copy');
-      document.body.removeChild(textarea);
+  const handleCopyBrief = async () => {
+    if (await copyText(proposalBrief)) {
+      setCopiedBrief(true);
+      window.setTimeout(() => setCopiedBrief(false), 2200);
     }
-    setCopiedBrief(true);
-    window.setTimeout(() => setCopiedBrief(false), 2200);
   };
 
   return (
@@ -189,9 +175,9 @@ export function CollaborationRates({
                 </div>
 
                 <ul className="mt-4 space-y-2">
-                  {pkg.deliverables.map((line) => (
+                  {pkg.deliverables.map((line, index) => (
                     <li
-                      key={line}
+                      key={`${index}-${line}`}
                       className="flex items-start gap-2 text-xs leading-relaxed text-ink-primary"
                     >
                       <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-bronze" />

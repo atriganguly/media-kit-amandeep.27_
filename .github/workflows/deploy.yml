@@ -29,6 +29,12 @@ jobs:
 
       - run: npm ci
 
+      - name: Data integrity check
+        run: npm run check:data
+
+      - name: Unit tests
+        run: npm test
+
       - name: Launch guard (warns in demo mode, fails if placeholders remain once demoMode is false)
         run: npm run check:launch
 

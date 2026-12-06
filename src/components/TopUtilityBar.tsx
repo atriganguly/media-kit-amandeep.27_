@@ -1,5 +1,6 @@
 import { Download, FileText, UserPlus } from 'lucide-react';
 import type { NicheVertical, NicheVerticalId } from '../types/mediaKit';
+import { safeHref } from '../utils/url';
 
 interface TopUtilityBarProps {
   creatorHandle: string;
@@ -24,6 +25,8 @@ export function TopUtilityBar({
   pdfFileName,
   onExportCustomPdf,
 }: TopUtilityBarProps) {
+  const pdfHref = safeHref(canonicalPdfPath);
+
   return (
     <header className="no-print z-40 sm:sticky sm:top-0 border-b border-hairline bg-canvas/95 backdrop-blur-sm">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
@@ -73,18 +76,29 @@ export function TopUtilityBar({
           </button>
 
           {isCustomView ? (
-            <button
-              type="button"
-              onClick={onExportCustomPdf}
-              title="Opens your browser's print dialog — choose 'Save as PDF' as the destination"
-              className="inline-flex items-center gap-1.5 rounded-sm bg-ink-primary px-3.5 py-1.5 text-xs font-medium text-canvas transition-opacity hover:opacity-90"
-            >
-              <FileText className="h-3.5 w-3.5" strokeWidth={1.25} />
-              <span>Export Custom View (PDF)</span>
-            </button>
+            <>
+              <button
+                type="button"
+                onClick={onExportCustomPdf}
+                title="Opens your browser's print dialog — choose 'Save as PDF' as the destination"
+                className="inline-flex items-center gap-1.5 rounded-sm bg-ink-primary px-3.5 py-1.5 text-xs font-medium text-canvas transition-opacity hover:opacity-90"
+              >
+                <FileText className="h-3.5 w-3.5" strokeWidth={1.25} />
+                <span>Export Custom View (PDF)</span>
+              </button>
+              <a
+                href={pdfHref}
+                download={pdfFileName}
+                title="Download the full media kit (PDF)"
+                aria-label="Download the full media kit (PDF)"
+                className="inline-flex items-center gap-1.5 rounded-sm border border-hairline bg-surface px-2.5 py-1.5 text-xs font-medium text-ink-primary transition-colors hover:border-ink-primary"
+              >
+                <Download className="h-3.5 w-3.5" strokeWidth={1.25} />
+              </a>
+            </>
           ) : (
             <a
-              href={canonicalPdfPath}
+              href={pdfHref}
               download={pdfFileName}
               className="inline-flex items-center gap-1.5 rounded-sm bg-ink-primary px-3.5 py-1.5 text-xs font-medium text-canvas transition-opacity hover:opacity-90"
             >

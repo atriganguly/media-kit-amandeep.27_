@@ -30,11 +30,11 @@ export function FormatPerformance({ formats }: FormatPerformanceProps) {
       </div>
 
       <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-        {formats.map((item) => {
+        {formats.map((item, index) => {
           const Icon = getIcon(item.format);
           return (
             <article
-              key={item.format}
+              key={`${index}-${item.format}`}
               className="avoid-break flex flex-col justify-between border border-hairline bg-surface p-6"
             >
               <div>

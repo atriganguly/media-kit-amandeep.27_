@@ -1,4 +1,5 @@
 import type { BrandPartner, NicheVerticalId } from '../types/mediaKit';
+import { filterByVertical } from '../utils/pricing';
 
 interface BrandPartnersGridProps {
   partners: BrandPartner[];
@@ -9,10 +10,7 @@ export function BrandPartnersGrid({
   partners,
   activeVertical,
 }: BrandPartnersGridProps) {
-  const visiblePartners =
-    activeVertical === 'all'
-      ? partners
-      : partners.filter((p) => p.vertical === activeVertical);
+  const visiblePartners = filterByVertical(partners, activeVertical);
 
   return (
     <section className="border-b border-hairline py-12">
@@ -36,9 +34,9 @@ export function BrandPartnersGrid({
         </p>
       ) : (
         <div className="grid grid-cols-1 gap-px border border-hairline bg-hairline sm:grid-cols-3">
-          {visiblePartners.map((partner) => (
+          {visiblePartners.map((partner, index) => (
             <div
-              key={`${partner.name}-${partner.vertical}`}
+              key={`${index}-${partner.name}`}
               className="avoid-break flex items-center justify-between bg-canvas px-6 py-5"
             >
               <span className="font-serif text-xl tracking-[0.14em] text-ink-primary">

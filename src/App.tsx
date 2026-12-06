@@ -10,6 +10,7 @@ import { VerticalShowcase } from './components/VerticalShowcase';
 import rawData from './data/kit.data.json';
 import { useRateVisibility } from './hooks/useRateVisibility';
 import { ALL_VERTICALS, type MediaKitData, type NicheVerticalId } from './types/mediaKit';
+import { defaultPackageId, packageIdAfterVerticalChange } from './utils/pricing';
 import { resolveSiteUrl } from './utils/siteUrl';
 import { downloadVCard } from './utils/vcard';
 
@@ -20,8 +21,8 @@ const liveMeta: MediaKitData['meta'] = { ...kitData.meta, liveUrl: siteUrl };
 
 export function App() {
   const [activeVertical, setActiveVertical] = useState<NicheVerticalId>(ALL_VERTICALS);
-  const [selectedPackageId, setSelectedPackageId] = useState<string>(
-    kitData.pricing.packages[0]?.id ?? ''
+  const [selectedPackageId, setSelectedPackageId] = useState<string>(() =>
+    defaultPackageId(kitData.pricing.packages, ALL_VERTICALS)
   );
   const [selectedUsageId, setSelectedUsageId] = useState<string>(
     kitData.pricing.usageRightsMultipliers[0]?.id ?? ''
@@ -30,13 +31,21 @@ export function App() {
     kitData.pricing.exclusivityMultipliers[0]?.id ?? ''
   );
 
+  const handleSelectVertical = (verticalId: NicheVerticalId) => {
+    if (verticalId === activeVertical) return;
+    setSelectedPackageId((current) =>
+      packageIdAfterVerticalChange(kitData.pricing.packages, current, activeVertical, verticalId)
+    );
+    setActiveVertical(verticalId);
+  };
+
   const rateVisibility = useRateVisibility(
     kitData.pricing.defaultPublicVisible,
     kitData.pricing.remoteFlagUrl
   );
 
   const hasQuoteCustomization =
-    selectedPackageId !== (kitData.pricing.packages[0]?.id ?? '') ||
+    selectedPackageId !== defaultPackageId(kitData.pricing.packages, activeVertical) ||
     selectedUsageId !== (kitData.pricing.usageRightsMultipliers[0]?.id ?? '') ||
     selectedExclusivityId !== (kitData.pricing.exclusivityMultipliers[0]?.id ?? '');
 
@@ -45,11 +54,19 @@ export function App() {
     rateVisibility.hasUrlOverride ||
     hasQuoteCustomization;
 
+  // Undefined when kit.data.json defines no matching vertical (e.g. an empty verticals list).
   const activeVerticalInfo =
-    kitData.verticals.find((v) => v.id === activeVertical) ?? kitData.verticals[0];
+    kitData.verticals.find((v) => v.id === activeVertical) ??
+    kitData.verticals.find((v) => v.id === ALL_VERTICALS);
 
   return (
     <div className="min-h-screen bg-canvas text-ink-primary">
+      <a
+        href="#main-content"
+        className="no-print sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-sm focus:bg-ink-primary focus:px-3 focus:py-2 focus:text-xs focus:font-medium focus:text-canvas"
+      >
+        Skip to content
+      </a>
       {kitData.meta.demoMode && (
         <div className="bg-bronze px-4 py-1.5 text-center text-[11px] font-medium uppercase tracking-[0.18em] text-white">
           Demo content &mdash; sample data, not a real creator
@@ -59,7 +76,7 @@ export function App() {
         creatorHandle={kitData.creator.handle}
         verticals={kitData.verticals}
         activeVertical={activeVertical}
-        onSelectVertical={setActiveVertical}
+        onSelectVertical={handleSelectVertical}
         onDownloadVCard={() => downloadVCard({ ...kitData, meta: liveMeta })}
         isCustomView={isCustomView}
         canonicalPdfPath={kitData.meta.canonicalPdfPath}
@@ -67,7 +84,7 @@ export function App() {
         onExportCustomPdf={() => window.print()}
       />
 
-      <main className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <main id="main-content" tabIndex={-1} className="focus:outline-none mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <EditorialHero
           meta={kitData.meta}
           creator={kitData.creator}

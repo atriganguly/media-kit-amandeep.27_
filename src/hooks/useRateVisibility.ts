@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { isUsableRemoteFlagUrl, parseRatesParam, parseRemoteFlag } from '../utils/rateFlags.ts';
 
 export type RateVisibilitySource = 'url-override' | 'remote-flag' | 'static-default';
 
@@ -9,35 +10,28 @@ export interface RateVisibilityState {
   hasUrlOverride: boolean;
 }
 
+const REMOTE_FLAG_TIMEOUT_MS = 1500;
+
+const getUrlOverride = (): boolean | null =>
+  typeof window === 'undefined' ? null : parseRatesParam(window.location.search);
+
+/**
+ * Presentation toggle for the rate card (NOT access control: rates are in the public bundle).
+ * Precedence: ?rates=true|false, then the remote JSON flag, then pricing.defaultPublicVisible.
+ */
 export function useRateVisibility(
   defaultPublicVisible: boolean,
   remoteFlagUrl: string
 ): RateVisibilityState {
-  const getUrlOverride = (): boolean | null => {
-    if (typeof window === 'undefined') return null;
-    const param = new URLSearchParams(window.location.search).get('rates');
-    if (param === 'true') return true;
-    if (param === 'false') return false;
-    return null;
-  };
-
-  const initialOverride = getUrlOverride();
-  const hasRemoteFlag =
-    Boolean(remoteFlagUrl.trim()) && !remoteFlagUrl.includes('placeholder-owner');
-
   const [state, setState] = useState<RateVisibilityState>(() => {
-    if (initialOverride !== null) {
-      return {
-        isVisible: initialOverride,
-        source: 'url-override',
-        isLoading: false,
-        hasUrlOverride: true,
-      };
+    const override = getUrlOverride();
+    if (override !== null) {
+      return { isVisible: override, source: 'url-override', isLoading: false, hasUrlOverride: true };
     }
     return {
       isVisible: defaultPublicVisible,
       source: 'static-default',
-      isLoading: hasRemoteFlag,
+      isLoading: isUsableRemoteFlagUrl(remoteFlagUrl),
       hasUrlOverride: false,
     };
   });
@@ -45,56 +39,47 @@ export function useRateVisibility(
   useEffect(() => {
     const override = getUrlOverride();
     if (override !== null) {
-      setState({
-        isVisible: override,
-        source: 'url-override',
-        isLoading: false,
-        hasUrlOverride: true,
-      });
+      setState({ isVisible: override, source: 'url-override', isLoading: false, hasUrlOverride: true });
       return;
     }
 
-    if (!remoteFlagUrl.trim() || remoteFlagUrl.includes('placeholder-owner')) {
-      setState((prev) => ({ ...prev, isLoading: false }));
+    const staticDefault: RateVisibilityState = {
+      isVisible: defaultPublicVisible,
+      source: 'static-default',
+      isLoading: false,
+      hasUrlOverride: false,
+    };
+
+    if (!isUsableRemoteFlagUrl(remoteFlagUrl)) {
+      setState(staticDefault);
       return;
     }
 
+    setState({ ...staticDefault, isLoading: true });
+    // `cancelled` distinguishes an unmount/re-run (ignore the result) from the timeout (fall back).
+    let cancelled = false;
     const controller = new AbortController();
-    const timeoutId = window.setTimeout(() => controller.abort(), 1500);
+    const timeoutId = window.setTimeout(() => controller.abort(), REMOTE_FLAG_TIMEOUT_MS);
 
-    fetch(remoteFlagUrl, {
-      cache: 'no-store',
-      signal: controller.signal,
-    })
+    fetch(remoteFlagUrl.trim(), { cache: 'no-store', signal: controller.signal })
       .then((res) => {
-        if (!res.ok) throw new Error('Remote flag fetch failed');
-        return res.json();
+        if (!res.ok) throw new Error(`Remote flag responded ${res.status}`);
+        return res.json() as Promise<unknown>;
       })
-      .then((data: unknown) => {
-        if (
-          typeof data === 'object' &&
-          data !== null &&
-          'publicRatesEnabled' in data &&
-          typeof (data as { publicRatesEnabled: unknown }).publicRatesEnabled === 'boolean'
-        ) {
-          setState({
-            isVisible: (data as { publicRatesEnabled: boolean }).publicRatesEnabled,
-            source: 'remote-flag',
-            isLoading: false,
-            hasUrlOverride: false,
-          });
-        } else {
-          setState((prev) => ({ ...prev, isLoading: false }));
-        }
+      .then((data) => {
+        if (cancelled) return;
+        const flag = parseRemoteFlag(data);
+        setState(
+          flag === null ? staticDefault : { ...staticDefault, isVisible: flag, source: 'remote-flag' }
+        );
       })
       .catch(() => {
-        setState((prev) => ({ ...prev, isLoading: false }));
+        if (!cancelled) setState(staticDefault);
       })
-      .finally(() => {
-        window.clearTimeout(timeoutId);
-      });
+      .finally(() => window.clearTimeout(timeoutId));
 
     return () => {
+      cancelled = true;
       window.clearTimeout(timeoutId);
       controller.abort();
     };

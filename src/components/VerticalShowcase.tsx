@@ -1,5 +1,6 @@
 import { Quote } from 'lucide-react';
 import type { CaseStudy, NicheVerticalId } from '../types/mediaKit';
+import { filterByVertical } from '../utils/pricing';
 
 interface VerticalShowcaseProps {
   caseStudies: CaseStudy[];
@@ -10,10 +11,7 @@ export function VerticalShowcase({
   caseStudies,
   activeVertical,
 }: VerticalShowcaseProps) {
-  const filtered =
-    activeVertical === 'all'
-      ? caseStudies
-      : caseStudies.filter((cs) => cs.vertical === activeVertical);
+  const filtered = filterByVertical(caseStudies, activeVertical);
 
   return (
     <section className="page-break-before border-b border-hairline py-12">
@@ -76,8 +74,8 @@ export function VerticalShowcase({
 
               <div className="mt-6">
                 <div className="grid grid-cols-3 gap-4 border-t border-hairline pt-5">
-                  {study.metrics.map((m) => (
-                    <div key={m.label}>
+                  {study.metrics.map((m, index) => (
+                    <div key={`${index}-${m.label}`}>
                       <p className="text-[11px] text-ink-secondary">{m.label}</p>
                       <p className="mt-1 font-mono text-lg font-medium tabular-nums text-ink-primary sm:text-xl">
                         {m.value}

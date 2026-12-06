@@ -1,11 +1,12 @@
 import { ArrowUpRight, MapPin } from 'lucide-react';
-import type { HeadlineMetric, MediaKitData, NicheVertical } from '../types/mediaKit';
+import { ALL_VERTICALS, type HeadlineMetric, type MediaKitData, type NicheVertical } from '../types/mediaKit';
+import { safeHref } from '../utils/url';
 
 interface EditorialHeroProps {
   meta: MediaKitData['meta'];
   creator: MediaKitData['creator'];
   headlineMetrics: HeadlineMetric[];
-  activeVerticalInfo: NicheVertical;
+  activeVerticalInfo?: NicheVertical;
 }
 
 export function EditorialHero({
@@ -14,6 +15,8 @@ export function EditorialHero({
   headlineMetrics,
   activeVerticalInfo,
 }: EditorialHeroProps) {
+  const isFilteredVertical = Boolean(activeVerticalInfo && activeVerticalInfo.id !== ALL_VERTICALS);
+
   return (
     <section className="border-b border-hairline pb-12 pt-8 sm:pt-12">
       <div className="mb-8 flex flex-wrap items-center justify-between gap-2 border-b border-hairline pb-4 text-xs uppercase tracking-[0.2em] text-ink-secondary">
@@ -23,9 +26,11 @@ export function EditorialHero({
 
       <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-12">
         <div className="lg:col-span-7">
-          <div className="mb-4 flex flex-wrap items-center gap-3 text-xs uppercase tracking-[0.16em] text-bronze">
-            <span>{activeVerticalInfo.label}</span>
-          </div>
+          {activeVerticalInfo && (
+            <div className="mb-4 flex flex-wrap items-center gap-3 text-xs uppercase tracking-[0.16em] text-bronze">
+              <span>{activeVerticalInfo.label}</span>
+            </div>
+          )}
 
           <h1 className="font-serif text-5xl font-normal leading-[1.02] tracking-tight text-ink-primary sm:text-6xl lg:text-7xl">
             {creator.fullName}
@@ -33,7 +38,7 @@ export function EditorialHero({
 
           <div className="mt-4 flex flex-wrap items-center gap-4 text-sm text-ink-secondary">
             <a
-              href={creator.instagramUrl}
+              href={safeHref(creator.instagramUrl)}
               target="_blank"
               rel="noreferrer"
               className="inline-flex items-center gap-1 font-mono text-xs font-medium text-ink-primary underline decoration-hairline underline-offset-4 hover:decoration-bronze"
@@ -65,9 +70,9 @@ export function EditorialHero({
               Core Editorial Pillars
             </p>
             <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-              {creator.pillarsList.map((pillar) => (
+              {creator.pillarsList.map((pillar, index) => (
                 <li
-                  key={pillar}
+                  key={`${index}-${pillar}`}
                   className="flex items-start gap-2 text-xs leading-relaxed text-ink-primary"
                 >
                   <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-bronze" />
@@ -95,10 +100,18 @@ export function EditorialHero({
         </div>
       </div>
 
-      <div className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {headlineMetrics.map((metric) => (
+      {isFilteredVertical && (
+        <p className="mt-10 text-[11px] uppercase tracking-[0.16em] text-ink-secondary">
+          Account-Wide Performance Snapshot
+        </p>
+      )}
+
+      <div
+        className={`${isFilteredVertical ? 'mt-3' : 'mt-12'} grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4`}
+      >
+        {headlineMetrics.map((metric, index) => (
           <div
-            key={metric.id}
+            key={`${index}-${metric.id}`}
             className="avoid-break border border-hairline bg-surface p-5"
           >
             <p className="text-[11px] uppercase tracking-[0.16em] text-ink-secondary">

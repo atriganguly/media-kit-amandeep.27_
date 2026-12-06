@@ -1,8 +1,8 @@
-# Influencer Media Kit
+# Media Kit Builder Plus
 
 A fast, static media kit website with a one-click **PDF export**, hosted entirely on free GitHub services (GitHub Pages + GitHub Actions). No servers, no database, no paid tools.
 
-- **Live site:** `https://<github-username>.github.io/<repo-name>/`
+- **Live site:** `https://<github-username>.github.io/<repo-name>/` (e.g. `https://atriganguly.github.io/media-kit-builder-plus/`)
 - **Canonical PDF:** `.../media-kit.pdf` (rebuilt automatically on every push)
 - **Custom PDF:** the "Export Custom View (PDF)" button prints the filtered view (a chosen vertical, rates shown/hidden, a selected package) through the browser's "Save as PDF".
 
@@ -12,11 +12,13 @@ Stack: React 19, TypeScript, Vite, Tailwind CSS 3.4. Content comes from one JSON
 
 ## Quick start
 
-Requires Node 22 or newer (`.nvmrc` pins 24).
+Requires Node 22.18 or newer (`.nvmrc` pins 24).
 
 ```bash
 npm install
 npm run dev          # http://localhost:5173
+npm test             # dependency-free node --test suite (CI runs it too)
+npm run check:data   # validates ids, references and local images in kit.data.json
 ```
 
 ## Editing content (no coding needed)
@@ -29,7 +31,7 @@ Images: put files in `public/images/` and reference them as `"./images/photo.jpg
 
 1. Create a **public** repository and push this code to `main`. (Free GitHub accounts can only use Pages on public repos, so everything in the repo, including rates, is publicly readable.)
 2. **Settings -> Pages -> Build and deployment -> Source: GitHub Actions.**
-3. Push (or **Actions -> Build & Deploy Media Kit -> Run workflow**). The workflow installs, type-checks, builds, renders `media-kit.pdf` and `og-image.png` with headless Chromium, and publishes `dist/`.
+3. Push (or **Actions -> Build & Deploy Media Kit -> Run workflow**). The workflow installs, validates the data, runs the tests and launch guard, type-checks, builds, renders `media-kit.pdf` and `og-image.png` with headless Chromium, and publishes `dist/`.
 
 Pull requests run a build + PDF check and attach the PDF as a downloadable artifact.
 
@@ -64,6 +66,8 @@ src/components/          page sections
 src/styles/print.css     PDF/print rules
 scripts/generate-pdf.mjs PDF + OG image (Playwright)
 scripts/check-launch.mjs placeholder guard
+scripts/check-data.ts    data integrity check
+tests/                   unit tests (node --test)
 .github/workflows/       deploy (Pages) and CI (PRs)
 ```
 

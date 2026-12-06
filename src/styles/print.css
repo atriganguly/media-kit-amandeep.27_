@@ -37,6 +37,9 @@
 
   .section-head {
     margin-bottom: 5mm !important;
+    /* Keep the eyebrow and its h2 together, and the heading with what follows. */
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
     break-after: avoid !important;
     page-break-after: avoid !important;
   }
