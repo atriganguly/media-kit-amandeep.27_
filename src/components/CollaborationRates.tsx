@@ -1,6 +1,8 @@
 import { Check, Copy, Lock, Mail, Sparkles } from 'lucide-react';
 import { useState } from 'react';
 import type { NicheVerticalId, PricingConfig } from '../types/mediaKit';
+import { copyText } from '../utils/clipboard';
+import { estimateTotal, formatMultiplier, packagesForVertical } from '../utils/pricing';
 
 interface CollaborationRatesProps {
   pricing: PricingConfig;
@@ -74,13 +76,10 @@ export function CollaborationRates({
     );
   }
 
-  const filteredPackages =
-    activeVertical === 'all'
-      ? pricing.packages
-      : pricing.packages.filter((pkg) => pkg.verticalFit.includes(activeVertical));
+  const filteredPackages = packagesForVertical(pricing.packages, activeVertical);
 
   const activePackage =
-    pricing.packages.find((p) => p.id === selectedPackageId) ?? pricing.packages[0];
+    filteredPackages.find((p) => p.id === selectedPackageId) ?? filteredPackages[0];
   const activeUsage =
     pricing.usageRightsMultipliers.find((u) => u.id === selectedUsageId) ??
     pricing.usageRightsMultipliers[0];
@@ -88,34 +87,40 @@ export function CollaborationRates({
     pricing.exclusivityMultipliers.find((e) => e.id === selectedExclusivityId) ??
     pricing.exclusivityMultipliers[0];
 
-  const estimatedTotal = Math.round(
-    activePackage.startingPriceUsd *
-      activeUsage.multiplier *
-      activeExclusivity.multiplier
+  if (!activePackage || !activeUsage || !activeExclusivity) {
+    return (
+      <section className="border-b border-hairline py-12">
+        <p className="border border-hairline bg-surface px-6 py-8 text-center text-xs text-ink-secondary">
+          No rate packages configured for this vertical yet. Contact{' '}
+          <a href={`mailto:${bookingEmail}`} className="underline">
+            {bookingEmail}
+          </a>{' '}
+          for a bespoke quote.
+        </p>
+      </section>
+    );
+  }
+
+  const estimatedTotal = estimateTotal(
+    activePackage.startingPriceUsd,
+    activeUsage.multiplier,
+    activeExclusivity.multiplier
   );
 
   const proposalBrief = [
     `Partnership Brief — ${creatorName}`,
     `Deliverable Package: ${activePackage.name} (${pricing.currencySymbol}${activePackage.startingPriceUsd.toLocaleString()})`,
-    `Usage Rights: ${activeUsage.label} (${activeUsage.multiplier}x)`,
-    `Category Exclusivity: ${activeExclusivity.label} (${activeExclusivity.multiplier}x)`,
+    `Usage Rights: ${activeUsage.label} (${formatMultiplier(activeUsage.multiplier)})`,
+    `Category Exclusivity: ${activeExclusivity.label} (${formatMultiplier(activeExclusivity.multiplier)})`,
     `Estimated Investment: ${pricing.currencySymbol}${estimatedTotal.toLocaleString()}`,
     `Turnaround: ${activePackage.turnaroundDays} business days from brief & product receipt`,
   ].join('\n');
 
-  const handleCopyBrief = () => {
-    if (navigator.clipboard?.writeText) {
-      navigator.clipboard.writeText(proposalBrief).catch(() => {});
-    } else {
-      const textarea = document.createElement('textarea');
-      textarea.value = proposalBrief;
-      document.body.appendChild(textarea);
-      textarea.select();
-      document.execCommand('copy');
-      document.body.removeChild(textarea);
+  const handleCopyBrief = async () => {
+    if (await copyText(proposalBrief)) {
+      setCopiedBrief(true);
+      window.setTimeout(() => setCopiedBrief(false), 2200);
     }
-    setCopiedBrief(true);
-    window.setTimeout(() => setCopiedBrief(false), 2200);
   };
 
   return (
@@ -170,9 +175,9 @@ export function CollaborationRates({
                 </div>
 
                 <ul className="mt-4 space-y-2">
-                  {pkg.deliverables.map((line) => (
+                  {pkg.deliverables.map((line, index) => (
                     <li
-                      key={line}
+                      key={`${index}-${line}`}
                       className="flex items-start gap-2 text-xs leading-relaxed text-ink-primary"
                     >
                       <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-bronze" />
@@ -242,7 +247,7 @@ export function CollaborationRates({
                     >
                       <div className="flex items-center justify-between">
                         <span className="font-mono text-xs font-medium text-bronze">
-                          {opt.multiplier.toFixed(2).replace(/\.00$/, '.0')}x
+                          {formatMultiplier(opt.multiplier)}
                         </span>
                         {selected && (
                           <Check className="h-3.5 w-3.5 text-bronze" strokeWidth={1.5} />
@@ -281,7 +286,7 @@ export function CollaborationRates({
                     >
                       <div className="flex items-center justify-between">
                         <span className="font-mono text-xs font-medium text-bronze">
-                          {opt.multiplier.toFixed(2).replace(/\.00$/, '.0')}x
+                          {formatMultiplier(opt.multiplier)}
                         </span>
                         {selected && (
                           <Check className="h-3.5 w-3.5 text-bronze" strokeWidth={1.5} />
@@ -310,8 +315,8 @@ export function CollaborationRates({
                 {estimatedTotal.toLocaleString()}
               </p>
               <p className="mt-2 text-xs text-ink-secondary">
-                {activePackage.name} · {activeUsage.multiplier}x usage ·{' '}
-                {activeExclusivity.multiplier}x exclusivity
+                {activePackage.name} · {formatMultiplier(activeUsage.multiplier)} usage ·{' '}
+                {formatMultiplier(activeExclusivity.multiplier)} exclusivity
               </p>
             </div>
 

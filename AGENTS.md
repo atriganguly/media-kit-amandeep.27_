@@ -8,15 +8,17 @@ A static, single-page influencer media kit. React 19 + TypeScript + Vite + Tailw
 ## Commands
 | Command | Purpose |
 |---|---|
-| `npm ci` / `npm install` | Install deps (Node >= 22, see `.nvmrc`) |
+| `npm ci` / `npm install` | Install deps (Node >= 22.18, see `.nvmrc`) |
 | `npm run dev` | Dev server |
 | `npm run typecheck` | `tsc -b`, which also validates `kit.data.json` against `MediaKitData` |
 | `npm run build` | Typecheck + production build into `dist/` |
 | `npm run generate:pdf` | Needs `dist/` and `npx playwright install chromium`. Writes `dist/media-kit.pdf` and `dist/og-image.png` |
 | `npm run build:full` | build + PDF |
 | `npm run check:launch` | Detects demo/placeholder content (see below) |
+| `npm run check:data` | Validates `kit.data.json`: unique ids, references, ranges, local images |
+| `npm test` | Dependency-free `node --test` suite (CI runs it too) |
 
-There is no test suite. Verify changes with `npm run build`, then `npm run generate:pdf` and look at the PDF.
+Verify changes with `npm run build`, then `npm run generate:pdf` and look at the PDF.
 
 ## Rules
 1. **All content lives in `src/data/kit.data.json`.** Never hardcode creator names, numbers, URLs or copy in components or `index.html`. `<head>` tags (title, OG, favicon, noindex) are injected from the JSON by the `kit-head-meta` plugin in `vite.config.ts`.
@@ -32,4 +34,4 @@ There is no test suite. Verify changes with `npm run build`, then `npm run gener
 8. Keep dependencies minimal. Tailwind stays on v3.4 unless a migration is requested.
 
 ## Deploy flow
-Push to `main` -> `.github/workflows/deploy.yml`: `npm ci` -> `check:launch` -> `build` (with `VITE_SITE_URL` from `configure-pages`) -> Chromium PDF + OG image -> upload `dist/` -> deploy to Pages. Pull requests run `.github/workflows/ci.yml` (build + PDF, uploaded as a downloadable artifact). Pages must be set to Settings -> Pages -> Source: **GitHub Actions**.
+Push to `main` -> `.github/workflows/deploy.yml`: `npm ci` -> `check:data` -> `npm test` -> `check:launch` -> `build` (with `VITE_SITE_URL` from `configure-pages`) -> Chromium PDF + OG image -> upload `dist/` -> deploy to Pages. Pull requests run `.github/workflows/ci.yml` (same checks, build + PDF, uploaded as a downloadable artifact). Pages must be set to Settings -> Pages -> Source: **GitHub Actions**.

@@ -2,6 +2,7 @@ import { Check, Copy, Mail, Phone } from 'lucide-react';
 import { QRCodeSVG } from 'qrcode.react';
 import { useState } from 'react';
 import type { MediaKitData } from '../types/mediaKit';
+import { copyText } from '../utils/clipboard';
 
 interface BookingFooterProps {
   contact: MediaKitData['contact'];
@@ -12,19 +13,11 @@ interface BookingFooterProps {
 export function BookingFooter({ contact, meta, creator }: BookingFooterProps) {
   const [copiedEmail, setCopiedEmail] = useState(false);
 
-  const handleCopyEmail = () => {
-    if (navigator.clipboard?.writeText) {
-      navigator.clipboard.writeText(contact.bookingEmail).catch(() => {});
-    } else {
-      const textarea = document.createElement('textarea');
-      textarea.value = contact.bookingEmail;
-      document.body.appendChild(textarea);
-      textarea.select();
-      document.execCommand('copy');
-      document.body.removeChild(textarea);
+  const handleCopyEmail = async () => {
+    if (await copyText(contact.bookingEmail)) {
+      setCopiedEmail(true);
+      window.setTimeout(() => setCopiedEmail(false), 2000);
     }
-    setCopiedEmail(true);
-    window.setTimeout(() => setCopiedEmail(false), 2000);
   };
 
   return (

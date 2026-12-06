@@ -1,12 +1,19 @@
 import type { DemographicBreakdown } from '../types/mediaKit';
+import { clampPercent, stackSegments } from '../utils/percent';
 
 interface AudienceIntelligenceProps {
   audience: DemographicBreakdown;
 }
 
 export function AudienceIntelligence({ audience }: AudienceIntelligenceProps) {
+  const [femaleBar, maleBar, otherBar] = stackSegments([
+    audience.genderSplit.female,
+    audience.genderSplit.male,
+    audience.genderSplit.other,
+  ]);
+
   return (
-    <section className="avoid-break border-b border-hairline py-12">
+    <section className="border-b border-hairline py-12">
       <div className="section-head mb-8 flex flex-wrap items-end justify-between gap-4">
         <div>
           <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-bronze">
@@ -35,21 +42,9 @@ export function AudienceIntelligence({ audience }: AudienceIntelligenceProps) {
               role="img"
               aria-label={`Female ${audience.genderSplit.female}%, Male ${audience.genderSplit.male}%, Other ${audience.genderSplit.other}%`}
             >
-              <rect x="0" y="0" width={audience.genderSplit.female} height="6" fill="#141413" />
-              <rect
-                x={audience.genderSplit.female}
-                y="0"
-                width={audience.genderSplit.male}
-                height="6"
-                fill="#9A7B4F"
-              />
-              <rect
-                x={audience.genderSplit.female + audience.genderSplit.male}
-                y="0"
-                width={audience.genderSplit.other}
-                height="6"
-                fill="#D4CEC3"
-              />
+              <rect x={femaleBar.x} y="0" width={femaleBar.width} height="6" className="fill-ink-primary" />
+              <rect x={maleBar.x} y="0" width={maleBar.width} height="6" className="fill-bronze" />
+              <rect x={otherBar.x} y="0" width={otherBar.width} height="6" className="fill-hairline" />
             </svg>
             <div className="mt-3 flex items-center justify-between gap-2 font-mono text-xs tabular-nums">
               <span>Female {audience.genderSplit.female}%</span>
@@ -62,8 +57,8 @@ export function AudienceIntelligence({ audience }: AudienceIntelligenceProps) {
             Age Distribution
           </h3>
           <div className="mt-4 space-y-3">
-            {audience.ageBrackets.map((bracket) => (
-              <div key={bracket.range}>
+            {audience.ageBrackets.map((bracket, index) => (
+              <div key={`${index}-${bracket.range}`}>
                 <div className="mb-1 flex justify-between text-xs">
                   <span className="text-ink-primary">{bracket.range}</span>
                   <span className="font-mono tabular-nums text-ink-primary">
@@ -73,7 +68,7 @@ export function AudienceIntelligence({ audience }: AudienceIntelligenceProps) {
                 <div className="h-1.5 w-full bg-hairline">
                   <div
                     className="h-full bg-ink-primary"
-                    style={{ width: `${bracket.percentage}%` }}
+                    style={{ width: `${clampPercent(bracket.percentage)}%` }}
                   />
                 </div>
               </div>
@@ -87,8 +82,8 @@ export function AudienceIntelligence({ audience }: AudienceIntelligenceProps) {
             Tier-1 Geographic Markets
           </h3>
           <div className="mt-4 space-y-3.5">
-            {audience.topCountries.map((item) => (
-              <div key={item.code}>
+            {audience.topCountries.map((item, index) => (
+              <div key={`${index}-${item.code}`}>
                 <div className="mb-1 flex items-center justify-between text-xs">
                   <span className="text-ink-primary">
                     {item.country}{' '}
@@ -103,7 +98,7 @@ export function AudienceIntelligence({ audience }: AudienceIntelligenceProps) {
                 <div className="h-1.5 w-full bg-hairline">
                   <div
                     className="h-full bg-bronze"
-                    style={{ width: `${Math.min(item.percentage * 2.2, 100)}%` }}
+                    style={{ width: `${clampPercent(item.percentage)}%` }}
                   />
                 </div>
               </div>
@@ -126,9 +121,9 @@ export function AudienceIntelligence({ audience }: AudienceIntelligenceProps) {
             Affluence &amp; Intent Signals
           </h3>
           <div className="mt-4 divide-y divide-hairline">
-            {audience.purchasingPowerSignals.map((signal) => (
+            {audience.purchasingPowerSignals.map((signal, index) => (
               <div
-                key={signal.label}
+                key={`${index}-${signal.label}`}
                 className="flex items-center justify-between gap-4 py-3.5 first:pt-0 last:pb-0"
               >
                 <span className="text-xs leading-snug text-ink-primary">

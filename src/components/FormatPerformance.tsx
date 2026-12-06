@@ -7,13 +7,14 @@ interface FormatPerformanceProps {
 
 export function FormatPerformance({ formats }: FormatPerformanceProps) {
   const getIcon = (format: FormatMetric['format']) => {
-    if (format.startsWith('Reels')) return Film;
-    if (format.startsWith('Editorial')) return Layers;
+    const normalized = format.toLowerCase();
+    if (normalized.includes('reel') || normalized.includes('video')) return Film;
+    if (normalized.includes('carousel') || normalized.includes('editorial')) return Layers;
     return Smartphone;
   };
 
   return (
-    <section className="avoid-break border-b border-hairline py-12">
+    <section className="border-b border-hairline py-12">
       <div className="section-head mb-8 flex flex-wrap items-end justify-between gap-4">
         <div>
           <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-bronze">
@@ -29,11 +30,11 @@ export function FormatPerformance({ formats }: FormatPerformanceProps) {
       </div>
 
       <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-        {formats.map((item) => {
+        {formats.map((item, index) => {
           const Icon = getIcon(item.format);
           return (
             <article
-              key={item.format}
+              key={`${index}-${item.format}`}
               className="avoid-break flex flex-col justify-between border border-hairline bg-surface p-6"
             >
               <div>

@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
-import { defineConfig, type Plugin } from 'vite';
+import { defineConfig, loadEnv, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
+import { normalizeSiteUrl } from './src/utils/siteUrl.ts';
 
 const DATA_FILE = new URL('./src/data/kit.data.json', import.meta.url);
 
@@ -16,13 +17,18 @@ const esc = (v: string): string =>
  * monogram favicon into index.html from src/data/kit.data.json, so the JSON
  * stays the single source of truth.
  */
-function kitHeadMeta(): Plugin {
+function kitHeadMeta(siteUrlOverride?: string): Plugin {
   return {
     name: 'kit-head-meta',
     transformIndexHtml(html) {
       const kit = JSON.parse(readFileSync(DATA_FILE, 'utf-8'));
       const { meta, creator, headlineMetrics } = kit;
-      const site = (process.env.VITE_SITE_URL || meta.liveUrl).replace(/\/+$/, '') + '/';
+      const site = normalizeSiteUrl(siteUrlOverride, process.env.VITE_SITE_URL, meta.liveUrl);
+      if (!site) {
+        throw new Error(
+          'kit-head-meta: neither VITE_SITE_URL nor meta.liveUrl in src/data/kit.data.json is a valid absolute http(s) URL.'
+        );
+      }
       const title = `${creator.fullName} (${creator.handle}) — Media Kit`;
       const description = `${meta.editionLabel}. ${creator.tagline}`;
       const ogDescription = headlineMetrics
@@ -75,7 +81,10 @@ function kitHeadMeta(): Plugin {
   };
 }
 
-export default defineConfig({
-  plugins: [react(), kitHeadMeta()],
-  base: './',
+export default defineConfig(({ mode }) => {
+  const env = loadEnv(mode, process.cwd(), '');
+  return {
+    plugins: [react(), kitHeadMeta(env.VITE_SITE_URL)],
+    base: './',
+  };
 });
