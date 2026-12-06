@@ -4,7 +4,6 @@ import {
   appendTo,
   cloneTemplate,
   isImageField,
-  labelFor,
   moveItem,
   removeAt,
   setAt,
@@ -12,6 +11,7 @@ import {
   type Path,
 } from './lib/jsonTree.ts';
 import { imageFileFromRef, imageRefFor } from './lib/images.ts';
+import { friendlyKey } from './lib/friendly.ts';
 
 type JsonObject = { [k: string]: Json };
 
@@ -43,6 +43,15 @@ function commit(ctx: Ctx, path: Path, value: Json): void {
   ctx.onChange(setAt(ctx.doc, path, value));
 }
 
+// Nearest named (non-list) key above a path, used to pick the right friendly label.
+function parentKeyOf(path: Path): string | undefined {
+  for (let i = path.length - 1; i >= 0; i--) {
+    const p = path[i];
+    if (typeof p === 'string') return p;
+  }
+  return undefined;
+}
+
 export function TreeEditor(props: TreeEditorProps) {
   const idPrefix = useId();
   const ctx: Ctx = {
@@ -54,8 +63,8 @@ export function TreeEditor(props: TreeEditorProps) {
   return (
     <div className="space-y-4">
       {isObject(props.doc)
-        ? renderObjectBody(ctx, props.doc, [], 'Document')
-        : renderNode(ctx, 'Document', props.doc, [])}
+        ? renderObjectBody(ctx, props.doc, [], 'Your kit')
+        : renderNode(ctx, 'Your kit', props.doc, [])}
     </div>
   );
 }
@@ -65,7 +74,9 @@ function renderObjectBody(ctx: Ctx, obj: JsonObject, path: Path, label: string):
     <fieldset className="space-y-3">
       <legend className="sr-only">{label}</legend>
       {Object.keys(obj).map((key) => (
-        <div key={key}>{renderNode(ctx, labelFor(key), obj[key], [...path, key])}</div>
+        <div key={key}>
+          {renderNode(ctx, friendlyKey(key, parentKeyOf(path)), obj[key], [...path, key])}
+        </div>
       ))}
     </fieldset>
   );
@@ -75,7 +86,7 @@ function renderNode(ctx: Ctx, label: string, value: Json, path: Path): ReactNode
   if (Array.isArray(value)) return renderArray(ctx, label, value, path);
   if (isObject(value)) {
     const count = Object.keys(value).length;
-    return renderCollapsible(label, `${count} ${count === 1 ? 'field' : 'fields'}`, renderObjectBody(ctx, value, path, label));
+    return renderCollapsible(label, `${count} ${count === 1 ? 'item' : 'items'}`, renderObjectBody(ctx, value, path, label));
   }
   return renderScalar(ctx, label, value, path);
 }
@@ -94,7 +105,7 @@ function renderCollapsible(label: string, meta: string, body: ReactNode): ReactN
 function renderArray(ctx: Ctx, label: string, arr: Json[], path: Path): ReactNode {
   const body = (
     <div className="space-y-3">
-      {arr.length === 0 && <p className="text-xs text-ink-secondary">No items yet.</p>}
+      {arr.length === 0 && <p className="text-xs text-ink-secondary">Nothing here yet.</p>}
       <ol className="space-y-3">
         {arr.map((item, i) => (
           <li key={i} className="avoid-break space-y-2 rounded border border-hairline bg-canvas p-2">
@@ -103,7 +114,7 @@ function renderArray(ctx: Ctx, label: string, arr: Json[], path: Path): ReactNod
                 type="button"
                 className={buttonClass}
                 disabled={i === 0}
-                aria-label={`Move ${labelFor(i)} of ${label} up`}
+                aria-label={`Move ${friendlyKey(i)} of ${label} up`}
                 onClick={() => ctx.onChange(moveItem(ctx.doc, path, i, i - 1))}
               >
                 Move up
@@ -112,7 +123,7 @@ function renderArray(ctx: Ctx, label: string, arr: Json[], path: Path): ReactNod
                 type="button"
                 className={buttonClass}
                 disabled={i === arr.length - 1}
-                aria-label={`Move ${labelFor(i)} of ${label} down`}
+                aria-label={`Move ${friendlyKey(i)} of ${label} down`}
                 onClick={() => ctx.onChange(moveItem(ctx.doc, path, i, i + 1))}
               >
                 Move down
@@ -120,17 +131,17 @@ function renderArray(ctx: Ctx, label: string, arr: Json[], path: Path): ReactNod
               <button
                 type="button"
                 className={buttonClass}
-                aria-label={`Remove ${labelFor(i)} of ${label}`}
+                aria-label={`Delete ${friendlyKey(i)} of ${label}`}
                 onClick={() => {
-                  if (window.confirm(`Remove ${labelFor(i)} from ${label}? This cannot be undone.`)) {
+                  if (window.confirm("Delete this? This can't be undone (but you can reset all edits any time).")) {
                     ctx.onChange(removeAt(ctx.doc, [...path, i]));
                   }
                 }}
               >
-                Remove
+                Delete
               </button>
             </div>
-            {renderNode(ctx, labelFor(i), item, [...path, i])}
+            {renderNode(ctx, friendlyKey(i), item, [...path, i])}
           </li>
         ))}
       </ol>
@@ -139,7 +150,7 @@ function renderArray(ctx: Ctx, label: string, arr: Json[], path: Path): ReactNod
         className={buttonClass}
         onClick={() => ctx.onChange(appendTo(ctx.doc, path, arr.length > 0 ? cloneTemplate(arr[0]) : ''))}
       >
-        Add item
+        Add another
       </button>
     </div>
   );
@@ -190,7 +201,7 @@ function renderScalar(ctx: Ctx, label: string, value: Json, path: Path): ReactNo
   }
 
   if (typeof value === 'string') {
-    if (isImageField(path)) return renderImageField(ctx, label, value, path, id);
+    if (isImageField(path)) return renderImageField(ctx, value, path, id);
 
     if (value.length > LONG_TEXT_LENGTH || value.includes('\n')) {
       return (
@@ -224,14 +235,14 @@ function renderScalar(ctx: Ctx, label: string, value: Json, path: Path): ReactNo
   return null;
 }
 
-function renderImageField(ctx: Ctx, label: string, value: string, path: Path, id: string): ReactNode {
+function renderImageField(ctx: Ctx, value: string, path: Path, id: string): ReactNode {
   const selectId = `${id}-select`;
   const file = imageFileFromRef(value);
   const selected = file !== null && ctx.imageChoices.includes(file) ? imageRefFor(file) : '';
 
   return (
     <div className="grid gap-1">
-      <label htmlFor={selectId} className={labelClass}>{label}</label>
+      <label htmlFor={selectId} className={labelClass}>Photo</label>
       <select
         id={selectId}
         className={inputClass}
@@ -242,17 +253,17 @@ function renderImageField(ctx: Ctx, label: string, value: string, path: Path, id
           else if (file !== null) commit(ctx, path, '');
         }}
       >
-        <option value="">— external URL / custom —</option>
+        <option value="">Pick a photo…</option>
         {ctx.imageChoices.map((name) => (
           <option key={name} value={imageRefFor(name)}>
             {name}
           </option>
         ))}
       </select>
+      <label htmlFor={id} className="text-xs text-ink-secondary">or paste a link</label>
       <input
         id={id}
         type="text"
-        aria-label={`${label} URL or path`}
         className={inputClass}
         value={value}
         onChange={(e) => commit(ctx, path, e.currentTarget.value)}

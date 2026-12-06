@@ -67,7 +67,7 @@ export function LoginDialog({ onUnlock, onCancel }: LoginDialogProps) {
     setNow(failedAt);
     setKey('');
     setBusy(false);
-    setError('Incorrect key');
+    setError("Hmm, that's not it. Try again?");
     inputRef.current?.focus();
   }
 
@@ -81,15 +81,15 @@ export function LoginDialog({ onUnlock, onCancel }: LoginDialogProps) {
         className="w-full max-w-sm border border-hairline bg-canvas p-5 shadow-xl"
       >
         <h2 id="admin-login-title" className="font-serif text-lg text-ink-primary">
-          Editor sign-in
+          Welcome back ✨
         </h2>
         <p id="admin-login-help" className="mt-2 text-xs text-ink-secondary">
-          This only unlocks the editor. Saving needs a GitHub token with Contents: write.
+          Enter your editor password to start editing your kit.
         </p>
 
         <form onSubmit={handleSubmit} className="mt-4 space-y-3">
           <label className="block space-y-1">
-            <span className="text-xs font-medium text-ink-primary">Admin key</span>
+            <span className="text-xs font-medium text-ink-primary">Editor password</span>
             <input
               ref={inputRef}
               type="password"
@@ -109,16 +109,16 @@ export function LoginDialog({ onUnlock, onCancel }: LoginDialogProps) {
           )}
           {locked && (
             <p role="status" aria-live="polite" className="text-xs text-ink-secondary">
-              Too many attempts. Try again in {Math.ceil(lockMs / 1000)}s.
+              {`Too many tries. Try again in ${Math.ceil(lockMs / 1000)}s.`}
             </p>
           )}
 
           <div className="flex justify-end gap-2 pt-1">
             <button type="button" onClick={onCancel} className={BUTTON}>
-              Cancel
+              Not now
             </button>
             <button type="submit" disabled={busy || locked || key === ''} className={BUTTON}>
-              {busy ? 'Checking...' : 'Unlock'}
+              {busy ? 'Checking…' : "Let's go"}
             </button>
           </div>
         </form>
