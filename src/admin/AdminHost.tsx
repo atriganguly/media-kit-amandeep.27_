@@ -9,7 +9,9 @@ import { ImageManager } from './ImageManager.tsx';
 import { LoginDialog } from './LoginDialog.tsx';
 import { PublishPanel, type PublishedSnapshot } from './PublishPanel.tsx';
 import { TreeEditor } from './TreeEditor.tsx';
-import { findImageReferences, sanitizeImageName, uniqueImageName, validateImageFile } from './lib/images.ts';
+import { findImageReferences, publishedImageName, uniqueImageName, validateImageFile } from './lib/images.ts';
+import { contentTag, preparePhoto } from './lib/photo.ts';
+import { parseDraft, type Draft } from './lib/publishGuard.ts';
 import { friendlyPath } from './lib/friendly.ts';
 import {
   activePaletteId,
@@ -31,8 +33,8 @@ export interface AdminHostProps {
 
 // Versioned: bump when the kit's shape changes. Older drafts are read once, brought up to the
 // current shape (normalizeKit) and moved to the new key.
-const DRAFT_KEY = 'mkbp-admin-draft-v2';
-const LEGACY_DRAFT_KEYS = ['mkbp-admin-draft'];
+const DRAFT_KEY = 'mkbp-admin-draft-v3';
+const LEGACY_DRAFT_KEYS = ['mkbp-admin-draft-v2', 'mkbp-admin-draft'];
 const IMAGE_PREFIX = 'images/';
 const REMOTE_BASE = './images/';
 const BUTTON =
@@ -54,16 +56,13 @@ function errorMessage(err: unknown): string {
   return err instanceof Error ? err.message : 'Something went wrong.';
 }
 
-function readDraft(): Json | null {
+function readDraft(): Draft | null {
   try {
-    let raw = localStorage.getItem(DRAFT_KEY);
-    for (const key of LEGACY_DRAFT_KEYS) {
-      raw ??= localStorage.getItem(key);
-      localStorage.removeItem(key);
+    for (const key of [DRAFT_KEY, ...LEGACY_DRAFT_KEYS]) {
+      const raw = localStorage.getItem(key);
+      if (raw !== null) return parseDraft(raw);
     }
-    if (raw === null) return null;
-    const parsed = JSON.parse(raw) as Json;
-    return parsed !== null && typeof parsed === 'object' && !Array.isArray(parsed) ? normalizeKit(parsed) : null;
+    return null;
   } catch {
     return null;
   }
@@ -75,7 +74,7 @@ const SAMPLE_KITS: Json[] = [
   ...TEMPLATE_METAS.map((t) => cloneJson(t.demo)),
 ];
 
-function readAsBase64(file: File): Promise<string> {
+function readAsBase64(file: Blob): Promise<string> {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
     reader.onload = () => {
@@ -102,13 +101,15 @@ function AdminDrawer({ committed, onDraftChange, onClose }: AdminHostProps) {
   // Starting point: a saved draft if one exists, otherwise the committed kit.
   const [initial] = useState(() => {
     const draft = readDraft();
-    return draft
-      ? { doc: draft, restored: true }
-      : { doc: normalizeKit(cloneJson(committed)), restored: false };
+    if (draft) return { ...draft, restored: true };
+    const doc = normalizeKit(cloneJson(committed));
+    return { doc, base: doc, restored: false };
   });
   // Last published document: the committed prop only changes after a redeploy.
   const [baseline, setBaseline] = useState<Json>(() => normalizeKit(cloneJson(committed)));
   const [doc, setDoc] = useState<Json>(initial.doc);
+  // The published kit the current edits started from (see publishGuard).
+  const [base, setBase] = useState<Json | null>(initial.base);
   const [restored, setRestored] = useState(initial.restored);
 
   const [tab, setTab] = useState<TabId>('content');
@@ -173,11 +174,12 @@ function AdminDrawer({ committed, onDraftChange, onClose }: AdminHostProps) {
   useEffect(() => {
     try {
       if (docJson === baselineJson) localStorage.removeItem(DRAFT_KEY);
-      else localStorage.setItem(DRAFT_KEY, docJson);
+      else localStorage.setItem(DRAFT_KEY, JSON.stringify({ doc: JSON.parse(docJson), base }));
+      for (const key of LEGACY_DRAFT_KEYS) localStorage.removeItem(key);
     } catch {
       // Storage unavailable or full: the draft just is not kept across reloads.
     }
-  }, [docJson, baselineJson]);
+  }, [docJson, baselineJson, base]);
 
   useEffect(() => {
     if (report.errors.length > 0) return;
@@ -241,34 +243,43 @@ function AdminDrawer({ committed, onDraftChange, onClose }: AdminHostProps) {
   function discardDraft() {
     if (!window.confirm('Start over? Your unsaved edits will be erased.')) return;
     setDoc(cloneJson(baseline));
+    setBase(baseline);
+    setRestored(false);
+  }
+
+  /** Drops the draft in favour of the kit as it is on the site right now. */
+  function loadLive(live: Json) {
+    const next = normalizeKit(live);
+    setDoc(next);
+    setBaseline(next);
+    setBase(next);
+    setPendingDeletes([]);
     setRestored(false);
   }
 
   async function addImage(file: File): Promise<string | null> {
     const problem = validateImageFile(file);
     if (problem) return problem;
-    let base: string;
-    try {
-      base = sanitizeImageName(file.name);
-    } catch (err) {
-      return errorMessage(err);
-    }
+    let photo: Blob;
     let contentBase64: string;
+    let fileName: string;
     try {
-      contentBase64 = await readAsBase64(file);
+      photo = await preparePhoto(file);
+      contentBase64 = await readAsBase64(photo);
+      fileName = publishedImageName(file.name, photo.type, await contentTag(photo));
     } catch (err) {
       return errorMessage(err);
     }
     // Names are checked after the await, against the latest staged list.
     const taken = [...remote.map((r) => r.name), ...stagedRef.current.map((s) => s.name)];
-    const name = uniqueImageName(base, taken);
+    const name = uniqueImageName(fileName, taken);
     setStaged([
       ...stagedRef.current,
       {
         name,
         contentBase64,
-        previewUrl: URL.createObjectURL(file),
-        size: file.size,
+        previewUrl: URL.createObjectURL(photo),
+        size: photo.size,
       },
     ]);
     return null;
@@ -300,6 +311,7 @@ function AdminDrawer({ committed, onDraftChange, onClose }: AdminHostProps) {
     const gone = new Set(snapshot.deletedNames);
     setPendingDeletes((prev) => prev.filter((n) => !gone.has(n)));
     setBaseline(snapshot.doc);
+    setBase(snapshot.doc);
     setRestored(false);
   }
 
@@ -477,6 +489,8 @@ function AdminDrawer({ committed, onDraftChange, onClose }: AdminHostProps) {
         >
           <PublishPanel
             doc={doc}
+            base={base}
+            onLoadLive={loadLive}
             staged={staged}
             pendingDeletes={pendingDeletes}
             hasErrors={hasErrors}

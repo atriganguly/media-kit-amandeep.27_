@@ -85,6 +85,8 @@ An optional in-page editor (footer "Admin login") edits `src/data/kit.data.json`
 
 1. Set a long random passphrase as the `ADMIN_KEY` repository secret (Settings -> Secrets and variables -> Actions) and, for local use, in `.env.local`. Without it the editor is not shown.
 2. Open the site, click **Admin login**, enter the key (or open `#admin`).
-3. Edit content/images, review the problems panel, then in **Publish** paste a fine-grained GitHub token (this repo only, Contents: Read and write), **Connect**, and **Publish**.
+3. Edit content/images, review the problems panel, then in **Go live** paste a fine-grained GitHub token (this repo only, Contents: Read and write), **Unlock publishing**, and **Go live**.
+
+Photos are redrawn in the browser before upload (resized to at most 2000 px, with camera and location details removed; GIFs are uploaded unchanged). If the site changed after your draft began, the editor asks whether to load the latest version or replace it with yours.
 
 Security notes: the key is shipped only as a salted hash, so it gates the UI but is not access control (use a long random key). The token stays in memory and is never stored. Drafts are kept in your browser's localStorage until published or discarded.

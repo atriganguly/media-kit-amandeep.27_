@@ -15,7 +15,7 @@ import {
 import {
   ALLOWED_IMAGE_TYPES,
   IMAGE_DIR,
-  MAX_IMAGE_BYTES,
+  MAX_UPLOAD_BYTES,
   findImageReferences,
   imageFileFromRef,
   imageRefFor,
@@ -314,7 +314,7 @@ describe('validateImageFile', () => {
     for (const type of ALLOWED_IMAGE_TYPES) {
       assert.equal(validateImageFile({ type, size: 1000, name: 'a.jpg' }), null);
     }
-    assert.equal(validateImageFile({ type: 'image/png', size: MAX_IMAGE_BYTES, name: 'a.png' }), null);
+    assert.equal(validateImageFile({ type: 'image/png', size: MAX_UPLOAD_BYTES, name: 'a.png' }), null);
   });
 
   it('rejects disallowed types', () => {
@@ -324,7 +324,7 @@ describe('validateImageFile', () => {
 
   it('rejects files over the size limit', () => {
     assert.match(
-      validateImageFile({ type: 'image/png', size: MAX_IMAGE_BYTES + 1, name: 'a.png' }) ?? '',
+      validateImageFile({ type: 'image/png', size: MAX_UPLOAD_BYTES + 1, name: 'a.png' }) ?? '',
       /too large/,
     );
   });

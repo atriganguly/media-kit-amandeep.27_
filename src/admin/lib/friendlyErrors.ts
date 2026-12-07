@@ -10,7 +10,7 @@ const MESSAGES = {
   unauthorized: "That publishing pass didn't work. Double-check it and try again.",
   forbidden: NO_PUSH_MESSAGE,
   conflict:
-    'Your site changed while you were editing. Refresh this page and try again (your edits are saved).',
+    'Your site changed while you were editing. Press Go live again (your edits are saved).',
   rateLimited: 'Lots of tries at once. Wait a minute and try again.',
   server: 'Something went wrong on our side. Try again in a moment.',
   network: "Couldn't connect. Check your internet and try again.",

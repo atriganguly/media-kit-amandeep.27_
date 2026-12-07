@@ -18,6 +18,8 @@ export interface CommitPlan {
   message: string;
   upserts: StagedFile[];
   deletions: string[];
+  /** Commit only if this file still reads exactly like this on the branch. */
+  expect?: { path: string; text: string };
 }
 
 export type FetchLike = (
@@ -33,7 +35,8 @@ const ALLOWED_FILE = 'src/data/kit.data.json';
 const ALLOWED_DIR_PREFIX = 'public/images/';
 const DEFAULT_IMAGE_DIR = 'public/images';
 
-const defaultFetch: FetchLike = (url, init) => globalThis.fetch(url, init);
+// GitHub lets browsers reuse answers for a minute; publishing must always see the latest.
+const defaultFetch: FetchLike = (url, init) => globalThis.fetch(url, { ...init, cache: 'no-store' });
 
 function validateRepoRef(ref: RepoRef): void {
   const { owner, repo, branch } = ref;
@@ -178,9 +181,9 @@ export function createGitHubClient(token: string, ref: RepoRef, fetchImpl: Fetch
       .map((item: any) => ({ name: item.name, path: item.path, size: item.size, sha: item.sha }));
   }
 
-  async function getFileText(path: string): Promise<{ text: string; sha: string }> {
+  async function getFileText(path: string, at: string = branch): Promise<{ text: string; sha: string }> {
     assertSafePath(path);
-    const data = await call('GET', `${repoBase}/contents/${encodePath(path)}?ref=${encodeURIComponent(branch)}`);
+    const data = await call('GET', `${repoBase}/contents/${encodePath(path)}?ref=${encodeURIComponent(at)}`);
     const b64 = String(data.content ?? '').replace(/\s/g, '');
     return { text: base64ToUtf8(b64), sha: data.sha };
   }
@@ -192,6 +195,11 @@ export function createGitHubClient(token: string, ref: RepoRef, fetchImpl: Fetch
     const refPath = `${repoBase}/git/ref/heads/${encodePath(branch)}`;
     const head = await call('GET', refPath);
     const headSha: string = head.object.sha;
+
+    // Checked against the commit being built on; the non-forced ref update covers the rest.
+    if (plan.expect && (await getFileText(plan.expect.path, headSha)).text !== plan.expect.text) {
+      throw new GitHubError(`${plan.expect.path} changed on ${branch}. Reload and retry.`, 409);
+    }
 
     const headCommit = await call('GET', `${repoBase}/git/commits/${headSha}`);
     const baseTreeSha: string = headCommit.tree.sha;
