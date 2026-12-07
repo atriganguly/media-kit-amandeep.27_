@@ -1,74 +1,70 @@
-import { AudienceIntelligence } from '../../components/AudienceIntelligence';
-import { BookingFooter } from '../../components/BookingFooter';
-import { BrandPartnersGrid } from '../../components/BrandPartnersGrid';
-import { CollaborationRates } from '../../components/CollaborationRates';
-import { EditorialHero } from '../../components/EditorialHero';
-import { FormatPerformance } from '../../components/FormatPerformance';
-import { TopUtilityBar } from '../../components/TopUtilityBar';
-import { VerticalShowcase } from '../../components/VerticalShowcase';
-import { downloadVCard } from '../../utils/vcard';
+import type { ReactNode } from 'react';
+import { resolveExpanded } from '../../data/expanded';
+import { wallItems } from '../../embed';
+import { KitPage, PageNav, numberPages } from '../../pages';
 import type { LayoutProps } from '../layout';
-import { AdminLink, DemoRibbon, FeatureStrip, NoticeBanner, PrintFooter, SkipLink } from '../shared';
-import { cleanDefaults } from './schema';
+import { AdminLink, DemoRibbon, SkipLink } from '../shared';
+import { cleanExtra as cx } from './copy';
+import { Bar } from './components/Bar';
+import { Overview } from './components/Overview';
+import { Audience, Journal, Numbers, Story, Work, Words, hasAudience, hasNumbers, hasStory, hasWork, hasWords } from './components/Pages';
+import { Closing, Rates, Together, hasTogether } from './components/Rates';
 
-/** Audience and brands first, then work, content and rates, with a quiet intro strip. */
+/**
+ * Clean: slow-living wellness. Page 1 is a calm one-sheet (arched portrait, six soft numbers,
+ * audience, brands, recent work, contact); later pages unfold the story, numbers, audience,
+ * partnerships, journal wall, kind words, rates and how we work together.
+ */
 export function CleanLayout(props: LayoutProps) {
-  const { kitData, liveMeta, siteUrl, activeVertical, activeVerticalInfo, rateVisibility } = props;
-  const extra = kitData.templateData?.clean ?? cleanDefaults;
+  const { kitData, liveMeta, siteUrl } = props;
+  const x = resolveExpanded(kitData.expanded);
+  const P = cx.pages;
+  const together = hasTogether(x);
+  const pages = numberPages([
+    { id: 'overview', label: P.overview },
+    { id: 'story', label: P.story, show: hasStory(x) },
+    { id: 'numbers', label: P.numbers, show: hasNumbers(x, kitData) },
+    { id: 'audience', label: P.audience, show: hasAudience(kitData) },
+    { id: 'work', label: P.work, show: hasWork(kitData) },
+    { id: 'journal', label: P.journal, show: wallItems(x.contentWall).length > 0 },
+    { id: 'words', label: P.words, show: hasWords(x, kitData) },
+    { id: 'rates', label: P.rates },
+    { id: 'together', label: P.together, show: together },
+  ]);
+  const byId = Object.fromEntries(pages.map((p) => [p.id, p]));
+  const page = (id: string, content: ReactNode, theme?: string) => {
+    const info = byId[id];
+    return info ? (
+      <KitPage key={id} {...info} theme={theme}>
+        {content}
+      </KitPage>
+    ) : null;
+  };
+
   return (
-    <div className="min-h-screen bg-canvas text-ink-primary">
+    <div className="cl-root">
       <SkipLink />
-      <DemoRibbon show={kitData.meta.demoMode} />
-      <TopUtilityBar
-        creatorHandle={kitData.creator.handle}
-        verticals={kitData.verticals}
-        activeVertical={activeVertical}
-        onSelectVertical={props.onSelectVertical}
-        onDownloadVCard={() => downloadVCard({ ...kitData, meta: liveMeta })}
-        isCustomView={props.isCustomView}
-        canonicalPdfPath={kitData.meta.canonicalPdfPath}
-        pdfFileName={kitData.meta.pdfFileName}
-        onExportCustomPdf={() => window.print()}
-      />
-
-      <main id="main-content" tabIndex={-1} className="focus:outline-none mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <NoticeBanner text={extra.availability} />
-        <EditorialHero
-          meta={kitData.meta}
-          creator={kitData.creator}
-          headlineMetrics={kitData.headlineMetrics}
-          activeVerticalInfo={activeVerticalInfo}
-        />
-
-        <FeatureStrip items={extra.values} />
-
-        <AudienceIntelligence audience={kitData.audience} />
-
-        <BrandPartnersGrid partners={kitData.brandPartners} activeVertical={activeVertical} />
-
-        <VerticalShowcase caseStudies={kitData.caseStudies} activeVertical={activeVertical} />
-
-        <FormatPerformance formats={kitData.formatPerformance} />
-
-        <CollaborationRates
-          pricing={kitData.pricing}
-          isVisible={rateVisibility.isVisible}
-          isLoading={rateVisibility.isLoading}
-          visibilitySource={rateVisibility.source}
-          activeVertical={activeVertical}
-          bookingEmail={kitData.contact.bookingEmail}
-          creatorName={kitData.creator.fullName}
-          selectedPackageId={props.selectedPackageId}
-          selectedUsageId={props.selectedUsageId}
-          selectedExclusivityId={props.selectedExclusivityId}
-          onSelectPackage={props.onSelectPackage}
-          onSelectUsage={props.onSelectUsage}
-          onSelectExclusivity={props.onSelectExclusivity}
-        />
-
-        <BookingFooter contact={kitData.contact} meta={liveMeta} creator={kitData.creator} />
-
-        <PrintFooter siteUrl={siteUrl} lastUpdated={kitData.meta.lastUpdated} />
+      <Bar {...props} />
+      <PageNav pages={pages} label={P.navLabel} numbered className="cl-nav no-og" />
+      <main id="main-content" tabIndex={-1} className="cl-main">
+        <KitPage {...pages[0]} compact className="cl-p1">
+          <DemoRibbon show={kitData.meta.demoMode} />
+          <Overview {...props} />
+        </KitPage>
+        {page('story', <Story x={x} />)}
+        {page('numbers', <Numbers x={x} data={kitData} />)}
+        {page('audience', <Audience data={kitData} />)}
+        {page('work', <Work data={kitData} vertical={props.activeVertical} />)}
+        {page('journal', <Journal x={x} />)}
+        {page('words', <Words x={x} data={kitData} />)}
+        {page(
+          'rates',
+          <>
+            <Rates {...props} />
+            {!together ? <Closing data={kitData} liveUrl={liveMeta.liveUrl} siteUrl={siteUrl} /> : null}
+          </>,
+        )}
+        {page('together', <Together x={x} data={kitData} liveUrl={liveMeta.liveUrl} siteUrl={siteUrl} />)}
         <AdminLink onAdmin={props.onAdmin} />
       </main>
     </div>

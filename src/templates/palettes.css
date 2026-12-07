@@ -1,0 +1,115 @@
+/* Wine palettes. GENERATED from src/templates/palettes.ts; do not edit by hand.
+   tests/palettes.test.ts fails if this file and palettes.ts drift apart.
+   Plain custom-property sets: valid on screen and in print, no overrides needed.
+   :root carries the default palette so the tokens always exist. */
+
+:root {
+  --wine: #7F1734;
+  --wine-deep: #4C0013;
+  --wine-mid: #651029;
+  --accent-wine: #E0115F;
+  --blush: #FADADD;
+  --cream: #FBF6F1;
+  --ink-wine: #2A0A12;
+  --ink-wine-soft: #6E4A53;
+  --on-wine: #FFF8F5;
+  --on-wine-soft: #F2C9D2;
+}
+
+/* Claret & Cream */
+html[data-palette="claret"] {
+  --wine: #7F1734;
+  --wine-deep: #4C0013;
+  --wine-mid: #651029;
+  --accent-wine: #E0115F;
+  --blush: #FADADD;
+  --cream: #FBF6F1;
+  --ink-wine: #2A0A12;
+  --ink-wine-soft: #6E4A53;
+  --on-wine: #FFF8F5;
+  --on-wine-soft: #F2C9D2;
+}
+
+/* Bordeaux Noir */
+html[data-palette="bordeaux-noir"] {
+  --wine: #4C0013;
+  --wine-deep: #1C0409;
+  --wine-mid: #2E0A12;
+  --accent-wine: #D24D5E;
+  --blush: #F2DADB;
+  --cream: #F7F1E8;
+  --ink-wine: #1A0609;
+  --ink-wine-soft: #5E464A;
+  --on-wine: #F8EEE6;
+  --on-wine-soft: #D9BCBF;
+}
+
+/* Burgundy Rouge */
+html[data-palette="burgundy-rouge"] {
+  --wine: #92000A;
+  --wine-deep: #5C0008;
+  --wine-mid: #760A12;
+  --accent-wine: #E5243B;
+  --blush: #F9DCD6;
+  --cream: #F6EEE5;
+  --ink-wine: #2B0A0A;
+  --ink-wine-soft: #6B4744;
+  --on-wine: #FFF5EC;
+  --on-wine-soft: #F4CBC2;
+}
+
+/* Merlot Rosé */
+html[data-palette="merlot-rose"] {
+  --wine: #7F171F;
+  --wine-deep: #3F0A0E;
+  --wine-mid: #5A1218;
+  --accent-wine: #DD5F4B;
+  --blush: #FCE1D9;
+  --cream: #FDF4EE;
+  --ink-wine: #2E0B0F;
+  --ink-wine-soft: #6F4B4A;
+  --on-wine: #FFF6F0;
+  --on-wine-soft: #F6CFC6;
+}
+
+/* Malbec Ruby */
+html[data-palette="malbec-ruby"] {
+  --wine: #9B0047;
+  --wine-deep: #4A0024;
+  --wine-mid: #690035;
+  --accent-wine: #F23F7F;
+  --blush: #FBDAE7;
+  --cream: #FDF5F7;
+  --ink-wine: #2A0617;
+  --ink-wine-soft: #6C4558;
+  --on-wine: #FFF5F9;
+  --on-wine-soft: #F7C9DC;
+}
+
+/* Pinot Noir Mauve */
+html[data-palette="pinot-mauve"] {
+  --wine: #653642;
+  --wine-deep: #2E1820;
+  --wine-mid: #45252F;
+  --accent-wine: #B07080;
+  --blush: #EEDDE2;
+  --cream: #F8F3F1;
+  --ink-wine: #24141A;
+  --ink-wine-soft: #62505A;
+  --on-wine: #FBF4F4;
+  --on-wine-soft: #E4CDD4;
+}
+
+/* Garnet Blush */
+html[data-palette="garnet-blush"] {
+  --wine: #830E0D;
+  --wine-deep: #420707;
+  --wine-mid: #5E0C0B;
+  --accent-wine: #DB5A7E;
+  --blush: #FADADD;
+  --cream: #FDF3F1;
+  --ink-wine: #2C0807;
+  --ink-wine-soft: #6E4846;
+  --on-wine: #FFF6F3;
+  --on-wine-soft: #F5CACB;
+}

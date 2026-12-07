@@ -30,7 +30,7 @@ export function TopUtilityBar({
   const copy = useTemplateCopy();
 
   return (
-    <header className="no-print z-40 sm:sticky sm:top-0 border-b border-hairline bg-canvas/95 backdrop-blur-sm">
+    <header className="no-print no-og z-40 sm:sticky sm:top-0 border-b border-hairline bg-canvas/95 backdrop-blur-sm">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
         <div className="flex items-center gap-3">
           <span className="font-serif text-lg font-medium tracking-tight text-ink-primary">

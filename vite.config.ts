@@ -2,7 +2,7 @@ import { pbkdf2Sync, randomBytes } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { defineConfig, loadEnv, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
-import { getTemplateMeta } from './src/templates/meta.ts';
+import { getTemplateMeta, kitColors } from './src/templates/meta.ts';
 import { normalizeSiteUrl } from './src/utils/siteUrl.ts';
 
 const DATA_FILE = new URL('./src/data/kit.data.json', import.meta.url);
@@ -15,9 +15,9 @@ const esc = (v: string): string =>
     .replace(/>/g, '&gt;');
 
 /**
- * Injects <title>, description, canonical, Open Graph / Twitter tags and a
- * monogram favicon into index.html from src/data/kit.data.json, so the JSON
- * stays the single source of truth.
+ * Injects <title>, description, canonical, Open Graph / Twitter tags, a monogram
+ * favicon and <html data-template data-palette> into index.html from
+ * src/data/kit.data.json, so the JSON stays the single source of truth.
  */
 function kitHeadMeta(siteUrlOverride?: string): Plugin {
   return {
@@ -26,6 +26,8 @@ function kitHeadMeta(siteUrlOverride?: string): Plugin {
       const kit = JSON.parse(readFileSync(DATA_FILE, 'utf-8'));
       const { meta, creator, headlineMetrics } = kit;
       const template = getTemplateMeta(meta.template);
+      // Palette designs take their head/favicon colours from the chosen (or default) palette.
+      const colors = kitColors(template.id, meta.palette);
       const site = normalizeSiteUrl(siteUrlOverride, process.env.VITE_SITE_URL, meta.liveUrl);
       if (!site) {
         throw new Error(
@@ -50,11 +52,11 @@ function kitHeadMeta(siteUrlOverride?: string): Plugin {
       const favicon =
         'data:image/svg+xml,' +
         encodeURIComponent(
-          `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="${template.faviconBg}"/><text x="32" y="42" font-family="Georgia,serif" font-size="30" text-anchor="middle" fill="${template.faviconFg}">${esc(initials)}</text></svg>`
+          `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="${colors.faviconBg}"/><text x="32" y="42" font-family="Georgia,serif" font-size="30" text-anchor="middle" fill="${colors.faviconFg}">${esc(initials)}</text></svg>`
         );
 
       const tags = [
-        `<meta name="theme-color" content="${esc(template.themeColor)}" />`,
+        `<meta name="theme-color" content="${esc(colors.themeColor)}" />`,
         `<title>${esc(title)}</title>`,
         `<meta name="description" content="${esc(description)}" />`,
         meta.demoMode ? '<meta name="robots" content="noindex, nofollow" />' : '',
@@ -77,7 +79,12 @@ function kitHeadMeta(siteUrlOverride?: string): Plugin {
 
       return html
         .replace('<!--KIT_HEAD_META-->', tags)
-        .replace('<html lang="en">', `<html lang="en" data-template="${esc(template.id)}">`);
+        .replace(
+          '<html lang="en">',
+          `<html lang="en" data-template="${esc(template.id)}"${
+            colors.palette ? ` data-palette="${esc(colors.palette.id)}"` : ''
+          }>`
+        );
     },
     handleHotUpdate({ file, server }) {
       if (file.endsWith('kit.data.json')) {

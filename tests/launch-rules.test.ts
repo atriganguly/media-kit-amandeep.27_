@@ -28,17 +28,17 @@ describe('launchFindings', () => {
   });
 
   it('needs 3 demo partners to flag the roster', () => {
-    const two = { brandPartners: [{ name: 'La Mer' }, { name: 'Cartier' }] };
-    assert.equal(run(two).length, 0);
-    const three = { brandPartners: [{ name: 'La Mer' }, { name: 'Cartier' }, { name: 'omega' }] };
-    assert.equal(run(three).length, 1);
+    const two = { brandPartners: [{ name: 'Velluto Skin Atelier' }, { name: 'Maison Albane' }] };
+    assert.equal(run(two).filter((x) => /roster/.test(x.message)).length, 0);
+    const three = { brandPartners: [{ name: 'Velluto Skin Atelier' }, { name: 'Maison Albane' }, { name: 'cèdre & lune' }] };
+    assert.equal(run(three).filter((x) => /roster/.test(x.message)).length, 1);
   });
 
   it('gives every finding plain-language copy without jargon', () => {
     const data = {
       meta: { demoMode: true },
       x: 'unsplash.com Elena Vance +44 20 7946 0821 placeholder-owner Camille Laurent Maison Lumière Paris',
-      brandPartners: ['LA MER', 'CARTIER', 'OMEGA'].map((name) => ({ name })),
+      brandPartners: ['VELLUTO SKIN ATELIER', 'MAISON ALBANE', 'CÈDRE & LUNE'].map((name) => ({ name })),
     };
     for (const f of run(data)) {
       assert.ok(f.friendly.length > 10);

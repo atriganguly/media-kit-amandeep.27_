@@ -65,12 +65,17 @@ export function validateImageFile(file: { type: string; size: number; name: stri
   return null;
 }
 
+/** Does `value` point at public/images/<fileName>? Accepts `./images/x` and `images/x`. */
+export function isImageRefTo(value: string, fileName: string): boolean {
+  return imageFileFromRef(value.trim().split(/[?#]/)[0]) === fileName;
+}
+
+/** Every place in `doc` that uses public/images/<fileName> (either way of writing it). */
 export function findImageReferences(doc: Json, fileName: string): Path[] {
-  const ref = imageRefFor(fileName);
   const out: Path[] = [];
   const walk = (node: Json, path: Path): void => {
     if (typeof node === 'string') {
-      if (node === ref) out.push(path);
+      if (isImageRefTo(node, fileName)) out.push(path);
       return;
     }
     if (node === null || typeof node !== 'object') return;

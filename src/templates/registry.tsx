@@ -7,6 +7,12 @@ import { cleanCopy } from './clean/copy';
 import { CleanLayout } from './clean/Layout';
 import { editorialCopy } from './editorial/copy';
 import { EditorialLayout } from './editorial/Layout';
+import { hearthCopy } from './hearth/copy';
+import { HearthLayout } from './hearth/Layout';
+import { kindredCopy } from './kindred/copy';
+import { KindredLayout } from './kindred/Layout';
+import { maisonCopy } from './maison/copy';
+import { MaisonLayout } from './maison/Layout';
 import type { LayoutProps } from './layout';
 import { DEFAULT_TEMPLATE_ID } from './meta';
 import type { TemplateCopy } from './types';
@@ -20,6 +26,9 @@ const RUNTIME: Record<string, TemplateRuntimeDef> = {
   editorial: { Layout: EditorialLayout, copy: editorialCopy },
   bold: { Layout: BoldLayout, copy: boldCopy },
   clean: { Layout: CleanLayout, copy: cleanCopy },
+  maison: { Layout: MaisonLayout, copy: maisonCopy },
+  hearth: { Layout: HearthLayout, copy: hearthCopy },
+  kindred: { Layout: KindredLayout, copy: kindredCopy },
 };
 
 /** Runtime parts for `id`, falling back to the default design for missing/unknown ids. */

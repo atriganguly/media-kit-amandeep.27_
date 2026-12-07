@@ -30,31 +30,50 @@ const MARKERS: LaunchMarker[] = [
 const escapeRe = (value: string): RegExp =>
   new RegExp(value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i');
 
-/** Distinctive strings from a design's sample kit: if they survive, the sample content does. */
-function demoStrings(demo: Json): string[] {
+const arr = (v: Json): Json[] => (Array.isArray(v) ? v : []);
+
+/**
+ * Distinctive strings from a design's sample kit: if they survive, the sample content does.
+ * Covers the persona (name, handle, links, phone, emails), its campaigns and the shared extra
+ * pages (story headline, quotes, testimonial names, post links), so every design's demo is
+ * detected without hand-written markers.
+ */
+export function demoStrings(demo: Json): string[] {
+  const ex = demo?.expanded;
   const values = [
     demo?.creator?.fullName,
     demo?.creator?.handle,
     demo?.creator?.instagramUrl,
+    demo?.creator?.tiktokHandle,
     demo?.contact?.managerName,
     demo?.contact?.phoneDisplay,
     demo?.contact?.bookingEmail,
     demo?.contact?.pressEmail,
-    ...(Array.isArray(demo?.caseStudies) ? demo.caseStudies.map((c: Json) => c?.brandName) : []),
+    ...arr(demo?.caseStudies).map((c: Json) => c?.brandName),
+    ex?.storyHeadline,
+    ex?.pullQuote,
+    ...arr(ex?.testimonials).flatMap((t: Json) => [t?.name, t?.quote]),
+    ...arr(ex?.contentWall).map((w: Json) => w?.instagramUrl),
   ];
-  return values.filter((v): v is string => typeof v === 'string' && v.trim().length >= 4);
+  return [...new Set(values.filter((v): v is string => typeof v === 'string' && v.trim().length >= 4).map((v) => v.trim()))];
 }
 
 function templateFindings(raw: string): LaunchFinding[] {
   const out: LaunchFinding[] = [];
+  // Sample strings of designs already reported: designs that share sample text (e.g. a copied
+  // phone number) are reported once, not once per design.
+  const reported = new Set<string>();
   for (const t of TEMPLATE_METAS) {
+    const own = demoStrings(t.demo);
     const specific = t.markers.filter((m) => m.pattern.test(raw));
     if (specific.length > 0) {
       out.push(...specific.map((m) => ({ message: m.message, friendly: m.friendly })));
+      own.forEach((v) => reported.add(v));
       continue;
     }
-    const hit = demoStrings(t.demo).find((v) => escapeRe(v).test(raw));
+    const hit = own.find((v) => !reported.has(v) && escapeRe(v).test(raw));
     if (hit) {
+      own.forEach((v) => reported.add(v));
       out.push({
         message: `Sample content from the "${t.label}" design is still present ("${hit}").`,
         friendly: `Some sample text from the “${t.label}” design is still in your kit. Replace it with yours.`,
@@ -64,18 +83,12 @@ function templateFindings(raw: string): LaunchFinding[] {
   return out;
 }
 
-// The demo partner roster names real brands; publishing it unchanged would claim partnerships.
-const DEMO_PARTNERS = [
-  'LA MER',
-  'KÉRASTASE PARIS',
-  'GUERLAIN',
-  'CARTIER',
-  'BOTTEGA VENETA',
-  'OMEGA',
-  'AMAN RESORTS',
-  'FOUR SEASONS',
-  'ALO YOGA',
-];
+// Demo partner rosters name real brands; publishing one unchanged would claim partnerships.
+// Each design's roster comes from its own sample kit.
+const DEMO_ROSTERS: Array<{ label: string; names: Set<string> }> = TEMPLATE_METAS.map((t) => ({
+  label: t.label,
+  names: new Set(arr(t.demo.brandPartners).map((p: Json) => String(p?.name ?? '').trim().toUpperCase()).filter(Boolean)),
+}));
 
 /** Findings for `data` (parsed) and `raw` (its JSON text). Demo-mode notice comes first. */
 export function launchFindings(raw: string, data: Json): LaunchFinding[] {
@@ -84,9 +97,9 @@ export function launchFindings(raw: string, data: Json): LaunchFinding[] {
     ...templateFindings(raw),
   ];
 
-  const partners = Array.isArray(data?.brandPartners) ? data.brandPartners : [];
-  const names = new Set(partners.map((p: Json) => String(p?.name ?? '').trim().toUpperCase()));
-  const hits = DEMO_PARTNERS.filter((name) => names.has(name));
+  const names = new Set(arr(data?.brandPartners).map((p: Json) => String(p?.name ?? '').trim().toUpperCase()));
+  // Three or more names from one design's sample roster (real creators rarely match three).
+  const hits = DEMO_ROSTERS.map((r) => [...r.names].filter((n) => names.has(n))).sort((a, b) => b.length - a.length)[0] ?? [];
   if (hits.length >= 3) {
     findings.push({
       message: `The demo brand-partner roster is still present (${hits.join(', ')}). List only real collaborations.`,

@@ -5,313 +5,347 @@
     "lastUpdated": "December 2026",
     "liveUrl": "https://atriganguly.github.io/media-kit-builder-plus/",
     "canonicalPdfPath": "./media-kit.pdf",
-    "pdfFileName": "Zara-Okafor-Media-Kit.pdf",
-    "editionLabel": "Creator Performance Brief"
+    "pdfFileName": "Ji-woo-Han-Media-Kit.pdf",
+    "editionLabel": "Media kit 2027"
   },
   "creator": {
-    "fullName": "Zara Okafor",
-    "initials": "ZO",
-    "handle": "@zara.okafor.go",
-    "instagramUrl": "https://instagram.com/zara.okafor.go",
-    "tiktokHandle": "@zaraokafor",
-    "tagline": "Fast Trips, Smart Gadgets, Sharp Grooming",
-    "editorialBio": "Zara Okafor makes quick, high-energy videos for travelers, gadget fans and grooming lovers. She tests wearables on real trips, shows hotel stays in under 60 seconds, and turns routines into clear, shoppable steps. Her audience is young, mobile and ready to buy, with most of her viewers split between Lagos, London and Toronto.",
+    "fullName": "Ji-woo Han",
+    "initials": "JH",
+    "handle": "@jiwoo.in.transit",
+    "instagramUrl": "https://instagram.com/jiwoo.in.transit",
+    "tiktokHandle": "@jiwoo.in.transit",
+    "tagline": "Solo trips, smart gadgets and the skincare that survives a 14-hour flight.",
+    "editorialBio": "I'm Ji-woo, a Seoul-based creator filming solo travel, the tech that makes it easier and the K-beauty routines I actually pack. I test everything on real trips for at least two weeks, then cut it into fast, honest videos my audience saves, sends to friends and buys from.",
     "pillarsList": [
-      "Hotel & Stay Reviews in Under 60 Seconds",
-      "Wearable Tech Tests on Real Trips",
-      "Fast Grooming Routines & Skincare Swaps",
-      "Packing Lists, Travel Hacks & Gadget Picks"
+      "Solo travel in 60 seconds",
+      "Travel tech & AI tools",
+      "Carry-on skincare swaps",
+      "Seoul & K-lifestyle guides"
     ],
     "locations": [
-      "Lagos",
-      "London",
-      "Toronto"
+      "Seoul",
+      "Tokyo",
+      "Los Angeles"
     ],
-    "heroPortraitUrl": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1200&q=85",
-    "heroPortraitAlt": "Portrait of Zara Okafor"
+    "heroPortraitUrl": "https://images.unsplash.com/photo-1534751516642-a1af1ef26a56?auto=format&fit=crop&w=1000&h=1250&q=80",
+    "heroPortraitAlt": "Ji-woo Han in a pink top, looking straight at the camera"
   },
   "verticals": [
     {
       "id": "all",
-      "label": "All Work",
+      "label": "All work",
       "shortLabel": "All",
-      "description": "Full performance across travel, wearables and grooming."
+      "description": "Everything: travel, tech and skincare."
     },
     {
-      "id": "travel-stays",
-      "label": "Travel & Hotel Stays",
+      "id": "travel",
+      "label": "Travel & stays",
       "shortLabel": "Travel",
-      "description": "Hotel tours, resort check-ins, and fast city-trip guides."
+      "description": "Solo city trips, airlines, hotels, rail passes and travel apps."
     },
     {
-      "id": "wearables",
-      "label": "Wearables & Gadgets",
-      "shortLabel": "Wearables",
-      "description": "Smartwatches, fitness rings and travel tech tested on the road."
+      "id": "tech",
+      "label": "Tech & AI tools",
+      "shortLabel": "Tech",
+      "description": "Audio, cameras, phones and the AI apps I use on the road."
     },
     {
-      "id": "grooming",
-      "label": "Grooming & Skincare",
-      "shortLabel": "Grooming",
-      "description": "Quick morning routines, shave and skin care, and product swaps."
+      "id": "beauty",
+      "label": "Skin & K-life",
+      "shortLabel": "Skin",
+      "description": "Carry-on skincare, Seoul beauty finds and everyday routines."
     }
   ],
   "headlineMetrics": [
     {
+      "id": "community",
+      "label": "Total community",
+      "value": "1.2M",
+      "sublabel": "TikTok 812K · IG 286K · YT 124K",
+      "benchmarkNote": "Doubled in 12 months"
+    },
+    {
+      "id": "avg-views",
+      "label": "Avg. Reel + TikTok views",
+      "value": "412K",
+      "sublabel": "Last 90 days",
+      "benchmarkNote": "72% watch past 3 seconds"
+    },
+    {
+      "id": "engagement",
+      "label": "Engagement rate",
+      "value": "7.4%",
+      "sublabel": "TikTok · IG at 4.6%",
+      "benchmarkNote": "Niche median 3.1%"
+    },
+    {
+      "id": "sends",
+      "label": "Sends per reach",
+      "value": "3.1%",
+      "sublabel": "Shares + DMs per view",
+      "benchmarkNote": "2.6x niche median"
+    },
+    {
       "id": "reach",
-      "label": "30-Day Accounts Reached",
-      "value": "1.9M",
-      "sublabel": "+41% Growth in 90 Days",
-      "benchmarkNote": "310K Core Community"
+      "label": "30-day accounts reached",
+      "value": "4.8M",
+      "sublabel": "+38% in 90 days",
+      "benchmarkNote": "Instagram + TikTok"
     },
     {
-      "id": "reel-views",
-      "label": "Avg. Short Video Views",
-      "value": "228K",
-      "sublabel": "61% Watch Past 3 Seconds",
-      "benchmarkNote": "Top 4% Travel Creators"
-    },
-    {
-      "id": "save-rate",
-      "label": "Save-to-Reach Ratio",
-      "value": "5.1%",
-      "sublabel": "Strong Buying Intent",
-      "benchmarkNote": "2.4x Creator Avg."
-    },
-    {
-      "id": "tier1-geo",
-      "label": "Top-Tier Market Reach",
-      "value": "71%",
-      "sublabel": "US, UK, CA, NG",
-      "benchmarkNote": "68% Aged 18–34"
+      "id": "ctr",
+      "label": "Story link click rate",
+      "value": "3.8%",
+      "sublabel": "Codes + affiliate links",
+      "benchmarkNote": "Creator average 1.2%"
     }
   ],
   "formatPerformance": [
     {
-      "format": "Short Vertical Videos (9:16)",
-      "avgViewsOrReach": "228,000 Avg. Plays",
-      "primaryKpiLabel": "Avg. Watch Completion",
-      "primaryKpiValue": "39.2%",
-      "secondaryKpiLabel": "Avg. Shares + Saves",
-      "secondaryKpiValue": "11,600",
-      "editorialNote": "Fast room tours, gadget tests, and 3-step grooming routines."
+      "format": "Reels + TikToks (9:16)",
+      "avgViewsOrReach": "412K avg. views",
+      "primaryKpiLabel": "3-second hold",
+      "primaryKpiValue": "72%",
+      "secondaryKpiLabel": "Sends per video",
+      "secondaryKpiValue": "9.8K",
+      "editorialNote": "30-second city guides, gadget tests and get-ready-to-fly routines."
     },
     {
-      "format": "Photo Carousels (4:5)",
-      "avgViewsOrReach": "96,000 Avg. Reach",
-      "primaryKpiLabel": "Engagement Rate",
-      "primaryKpiValue": "6.8%",
-      "secondaryKpiLabel": "Avg. Bookmarks / Saves",
-      "secondaryKpiValue": "7,300",
-      "editorialNote": "Packing checklists, product side-by-sides, and city stay guides."
+      "format": "Carousels (4:5)",
+      "avgViewsOrReach": "118K avg. reach",
+      "primaryKpiLabel": "Save rate",
+      "primaryKpiValue": "6.2%",
+      "secondaryKpiLabel": "Saves per post",
+      "secondaryKpiValue": "7.3K",
+      "editorialNote": "Packing lists, app stacks and side-by-side skincare swaps."
     },
     {
-      "format": "24h Story Takeovers",
-      "avgViewsOrReach": "52,000 Avg. Views",
-      "primaryKpiLabel": "Link Click Rate",
-      "primaryKpiValue": "4.1%",
-      "secondaryKpiLabel": "Poll & Sticker Taps",
-      "secondaryKpiValue": "84%",
-      "editorialNote": "Live airport and hotel check-ins, quick polls, and discount-code drops."
+      "format": "Stories (24h)",
+      "avgViewsOrReach": "61K avg. views",
+      "primaryKpiLabel": "Link click rate",
+      "primaryKpiValue": "3.8%",
+      "secondaryKpiLabel": "Poll taps",
+      "secondaryKpiValue": "14K",
+      "editorialNote": "Live airport check-ins, polls and discount-code drops."
+    },
+    {
+      "format": "YouTube Shorts",
+      "avgViewsOrReach": "142K avg. views",
+      "primaryKpiLabel": "Avg. watch time",
+      "primaryKpiValue": "24s",
+      "secondaryKpiLabel": "Subscribers per month",
+      "secondaryKpiValue": "+9.6K",
+      "editorialNote": "Longer cuts of the TikTok series, kept searchable for months."
     }
   ],
   "audience": {
     "genderSplit": {
-      "female": 62,
-      "male": 36,
+      "female": 67,
+      "male": 31,
       "other": 2
     },
     "ageBrackets": [
       {
         "range": "18–24",
-        "percentage": 22
+        "percentage": 58
       },
       {
         "range": "25–34",
-        "percentage": 41
+        "percentage": 29
       },
       {
         "range": "35–44",
-        "percentage": 24
+        "percentage": 9
       },
       {
         "range": "45+",
-        "percentage": 9
+        "percentage": 4
       }
     ],
     "topCountries": [
       {
+        "country": "South Korea",
+        "code": "KR",
+        "percentage": 34
+      },
+      {
         "country": "United States",
         "code": "US",
-        "percentage": 29
+        "percentage": 21
       },
       {
-        "country": "Nigeria",
-        "code": "NG",
-        "percentage": 17
+        "country": "Japan",
+        "code": "JP",
+        "percentage": 12
       },
       {
-        "country": "United Kingdom",
-        "code": "GB",
-        "percentage": 16
+        "country": "Singapore",
+        "code": "SG",
+        "percentage": 8
       },
       {
-        "country": "Canada",
-        "code": "CA",
-        "percentage": 9
-      },
-      {
-        "country": "Australia",
-        "code": "AU",
+        "country": "Philippines",
+        "code": "PH",
         "percentage": 6
       }
     ],
     "topCities": [
-      "Lagos",
-      "London",
-      "Toronto",
-      "New York",
-      "Atlanta",
-      "Accra"
+      "Seoul",
+      "Los Angeles",
+      "Tokyo",
+      "Singapore",
+      "Manila",
+      "Busan"
     ],
     "purchasingPowerSignals": [
       {
-        "label": "Frequent Air Travelers (4+ trips/yr)",
-        "value": "47%"
+        "label": "Booked a trip in the last 6 months",
+        "value": "64%"
       },
       {
-        "label": "Bought a Wearable in the Last 12 Months",
-        "value": "38%"
+        "label": "Own 3 or more smart devices",
+        "value": "71%"
       },
       {
-        "label": "Monthly Grooming Product Buyers",
-        "value": "63%"
+        "label": "Buy skincare every month",
+        "value": "58%"
+      },
+      {
+        "label": "Use an AI app every week",
+        "value": "49%"
       }
     ]
   },
   "caseStudies": [
     {
-      "id": "cs-travel-01",
-      "vertical": "travel-stays",
-      "verticalBadge": "Travel & Hotel Stays",
-      "brandName": "Harbor Mile Hotels",
-      "campaignTitle": "48 Hours at the Harbor Mile Pool Terrace",
-      "deliverablesSummary": "2x 30s Hotel Tour Reels + 5-Slide City Stay Carousel + 3-Frame Booking Story Sequence",
-      "heroImage": "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=900&q=80",
-      "imageAlt": "Lakeside hotel terrace with a pool",
-      "summary": "Filmed a fast check-in, pool-side breakfast and sunset terrace tour in one weekend, with a direct booking link in every story frame.",
+      "id": "case-esim-launch",
+      "vertical": "travel",
+      "verticalBadge": "Travel app",
+      "brandName": "Hopsim",
+      "campaignTitle": "Online before the plane stops",
+      "deliverablesSummary": "3 TikToks · 1 Reel · 5 Story frames with code",
+      "heroImage": "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=900&h=1600&q=80",
+      "imageAlt": "Plane wing above the clouds at sunset",
+      "summary": "A 3-part series on landing in Tokyo, Osaka and Taipei with a travel eSIM set up in 30 seconds. Each video ended on a live speed test and a swipe-up code.",
       "metrics": [
         {
-          "label": "Reel Plays",
-          "value": "540K"
+          "label": "App installs",
+          "value": "18.4K"
         },
         {
-          "label": "Booking Link Clicks",
-          "value": "12,800"
+          "label": "Views",
+          "value": "2.3M"
         },
         {
-          "label": "Booked Nights Tracked",
-          "value": "310"
+          "label": "Link click rate",
+          "value": "4.2%"
         }
       ],
-      "clientQuote": "Zara's reel sent more bookings in one weekend than our last three paid campaigns combined."
+      "clientQuote": "Our best creator cost per install of the year, by a wide margin."
     },
     {
-      "id": "cs-wearables-01",
-      "vertical": "wearables",
-      "verticalBadge": "Wearables & Gadgets",
-      "brandName": "Pulsewear Labs",
-      "campaignTitle": "One Week on a Flight Route With a Smart Watch",
-      "deliverablesSummary": "1x 60s Travel Test Reel + 4-Slide Battery Test Carousel + 6-Frame Story Demo",
-      "heroImage": "https://images.unsplash.com/photo-1524592094714-0f0654e20314?auto=format&fit=crop&w=900&q=80",
-      "imageAlt": "Wristwatch styled with knitwear",
-      "summary": "Wore the watch through airports, hotel gyms and long-haul flights, showing sleep, heart-rate and battery results in plain numbers.",
+      "id": "case-flight-skin",
+      "vertical": "beauty",
+      "verticalBadge": "Skincare",
+      "brandName": "Dewlab",
+      "campaignTitle": "The 14-hour flight skin reset",
+      "deliverablesSummary": "1 Reel · 1 carousel · 30-day paid usage",
+      "heroImage": "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=900&h=1600&q=80",
+      "imageAlt": "Woman relaxing with a clay face mask during a skincare routine",
+      "summary": "A before-and-after carry-on routine filmed on a real Seoul to Los Angeles flight. The carousel turned it into a 5-step checklist people saved for their next trip.",
       "metrics": [
         {
-          "label": "Reel Views",
-          "value": "418K"
+          "label": "Views",
+          "value": "1.6M"
         },
         {
-          "label": "Product Page Clicks",
-          "value": "9,600"
+          "label": "Saves",
+          "value": "92K"
         },
         {
-          "label": "Units Sold (Tracked Code)",
-          "value": "1,140"
+          "label": "Code orders",
+          "value": "3,140"
         }
-      ]
+      ],
+      "clientQuote": "The travel kit sold out in four days."
     },
     {
-      "id": "cs-grooming-01",
-      "vertical": "grooming",
-      "verticalBadge": "Grooming & Skincare",
-      "brandName": "Velvet Fern Skincare",
-      "campaignTitle": "The 3-Minute Travel Shave & Skin Routine",
-      "deliverablesSummary": "1x 45s Routine Reel + 6-Slide Product Swap Carousel + 3-Frame Discount Story",
-      "heroImage": "https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=900&q=80",
-      "imageAlt": "Vanity with skincare and makeup brushes",
-      "summary": "Showed a fast morning routine for hotel bathrooms and carry-on kits, with each step tagged to a product and a discount code.",
+      "id": "case-translate-buds",
+      "vertical": "tech",
+      "verticalBadge": "Audio tech",
+      "brandName": "Lumo Audio",
+      "campaignTitle": "Ordering in Osaka without speaking Japanese",
+      "deliverablesSummary": "2 TikToks · 1 YouTube Short · launch-day Story set",
+      "heroImage": "https://images.unsplash.com/photo-1606220945770-b5b6c2c55bf1?auto=format&fit=crop&w=900&h=1600&q=80",
+      "imageAlt": "Wireless earbuds and their charging case on a red and blue background",
+      "summary": "Real-time translation earbuds tested in a tiny Osaka izakaya, a train ticket office and a hair salon. No script, just the earbuds and a lot of nervous laughing.",
       "metrics": [
         {
-          "label": "Routine Reel Plays",
-          "value": "380K"
+          "label": "Views",
+          "value": "3.1M"
         },
         {
-          "label": "Discount Code Uses",
-          "value": "4,250"
+          "label": "Sends",
+          "value": "148K"
         },
         {
-          "label": "ROAS (Whitelisted)",
-          "value": "3.6x"
+          "label": "Affiliate click rate",
+          "value": "5.1%"
         }
-      ]
+      ],
+      "clientQuote": "Comment sections full of people asking where to buy. Exactly the launch we wanted."
     }
   ],
   "brandPartners": [
     {
-      "name": "HARBOR MILE HOTELS",
-      "vertical": "travel-stays",
-      "tier": "Prestige"
+      "name": "Hopsim",
+      "vertical": "travel",
+      "tier": "Repeat"
     },
     {
-      "name": "DUNE & PINE STAYS",
-      "vertical": "travel-stays",
-      "tier": "Core"
+      "name": "Dewlab",
+      "vertical": "beauty",
+      "tier": "Repeat"
     },
     {
-      "name": "KESTREL LODGE CO",
-      "vertical": "travel-stays",
-      "tier": "Hospitality"
+      "name": "Lumo Audio",
+      "vertical": "tech",
+      "tier": "Launch"
     },
     {
-      "name": "PULSEWEAR LABS",
-      "vertical": "wearables",
-      "tier": "Prestige"
+      "name": "Railo Pass",
+      "vertical": "travel",
+      "tier": "Campaign"
     },
     {
-      "name": "HALCYON WATCH CO",
-      "vertical": "wearables",
-      "tier": "Core"
+      "name": "Glowfold",
+      "vertical": "beauty",
+      "tier": "Campaign"
     },
     {
-      "name": "STRIDE RING TECH",
-      "vertical": "wearables",
-      "tier": "Core"
+      "name": "Notely AI",
+      "vertical": "tech",
+      "tier": "Repeat"
     },
     {
-      "name": "VELVET FERN SKINCARE",
-      "vertical": "grooming",
-      "tier": "Prestige"
+      "name": "Kumo Air",
+      "vertical": "travel",
+      "tier": "Campaign"
     },
     {
-      "name": "BLACKWICK GROOMING",
-      "vertical": "grooming",
-      "tier": "Core"
+      "name": "Packwise",
+      "vertical": "travel",
+      "tier": "Campaign"
     },
     {
-      "name": "IRONLEAF SHAVE CO",
-      "vertical": "grooming",
-      "tier": "Core"
+      "name": "Pixa Cam",
+      "vertical": "tech",
+      "tier": "Campaign"
+    },
+    {
+      "name": "Haneul Stays",
+      "vertical": "travel",
+      "tier": "Repeat"
     }
   ],
   "pricing": {
@@ -320,127 +354,449 @@
     "currencySymbol": "$",
     "packages": [
       {
-        "id": "pkg-quick-reel",
-        "name": "The Quick Reel",
+        "id": "pkg-drop",
+        "name": "Single drop",
         "verticalFit": [
-          "all",
-          "travel-stays",
-          "wearables",
-          "grooming"
+          "travel",
+          "tech",
+          "beauty"
         ],
-        "startingPriceUsd": 3200,
-        "turnaroundDays": 5,
+        "startingPriceUsd": 2800,
+        "turnaroundDays": 7,
         "deliverables": [
-          "1x 30–45s 9:16 Reel (captioned and sound-edited)",
-          "Cross-post to TikTok included",
-          "3-Frame Story with tracked link",
-          "14-day results summary"
+          "1 TikTok or Reel (30–60s)",
+          "3 Story frames with link",
+          "Raw clips for your socials"
         ],
-        "idealFor": "Product launches, quick tests, and single-feature demos."
+        "idealFor": "Testing a product with a new audience"
       },
       {
-        "id": "pkg-trip-series",
-        "name": "The Trip Series",
+        "id": "pkg-series",
+        "name": "Trip series",
         "verticalFit": [
-          "all",
-          "travel-stays",
-          "wearables"
+          "travel",
+          "tech"
         ],
-        "startingPriceUsd": 7800,
-        "turnaroundDays": 10,
-        "deliverables": [
-          "3x 30–60s Reels shot across one trip",
-          "1x 6-Slide Carousel with specs and tips",
-          "8-Frame Story takeover over 48 hours",
-          "Raw clips and 6 edited stills for your own channels"
-        ],
-        "idealFor": "Hotel openings, gadget launches, and multi-city travel stories."
-      },
-      {
-        "id": "pkg-full-takeover",
-        "name": "The Full Takeover",
-        "verticalFit": [
-          "all",
-          "grooming",
-          "travel-stays"
-        ],
-        "startingPriceUsd": 13500,
+        "startingPriceUsd": 7900,
         "turnaroundDays": 14,
         "deliverables": [
-          "2x Reels + 1x 8-Slide Carousel",
-          "12-Frame Story takeover across 3 days",
-          "15 edited vertical and horizontal stills",
-          "30-Day Paid Partnership / Whitelisting access included"
+          "3-part TikTok + Reel series on one trip",
+          "1 carousel guide",
+          "2 Story sets with code",
+          "Results report"
         ],
-        "idealFor": "Full product rollouts, seasonal grooming launches, and brand ambassador runs."
+        "idealFor": "Travel brands, apps and gear that need a story"
+      },
+      {
+        "id": "pkg-launch",
+        "name": "Launch week",
+        "verticalFit": [
+          "travel",
+          "tech",
+          "beauty"
+        ],
+        "startingPriceUsd": 11500,
+        "turnaroundDays": 21,
+        "deliverables": [
+          "2 TikToks + 1 Reel",
+          "1 YouTube Short",
+          "1 carousel",
+          "7 days of Story links",
+          "30-day paid usage included"
+        ],
+        "idealFor": "Product launches and drops"
+      },
+      {
+        "id": "pkg-always-on",
+        "name": "Always on (3 months)",
+        "verticalFit": [
+          "tech",
+          "beauty"
+        ],
+        "startingPriceUsd": 24000,
+        "turnaroundDays": 10,
+        "deliverables": [
+          "2 videos every month",
+          "Monthly Story set",
+          "Bio link placement",
+          "Monthly results call"
+        ],
+        "idealFor": "Brands I already use every day"
       }
     ],
     "usageRightsMultipliers": [
       {
         "id": "usage-organic",
-        "label": "Organic Posts & Brand Reposts Only",
+        "label": "Organic only",
         "multiplier": 1,
-        "description": "Standard organic posting plus brand reposts."
+        "description": "Posted on my channels, reposts on yours."
       },
       {
         "id": "usage-30d",
-        "label": "30-Day Paid Ads",
+        "label": "30-day paid ads",
         "multiplier": 1.35,
-        "description": "Partnership ad use on paid social for 30 days."
+        "description": "Run the videos as partnership ads for 30 days."
       },
       {
         "id": "usage-90d",
-        "label": "90-Day Global Paid Licensing",
+        "label": "90-day paid + website",
         "multiplier": 1.75,
-        "description": "Paid social plus brand website use for 90 days."
+        "description": "Paid social plus your website and emails for 90 days."
       }
     ],
     "exclusivityMultipliers": [
       {
         "id": "excl-none",
-        "label": "No Category Exclusivity",
+        "label": "No exclusivity",
         "multiplier": 1,
-        "description": "Standard non-exclusive posting schedule."
+        "description": "Standard schedule, no category lock."
       },
       {
         "id": "excl-30d",
-        "label": "30-Day Category Lock",
+        "label": "30-day category lock",
         "multiplier": 1.25,
         "description": "No competing brands in your category for 30 days."
       },
       {
         "id": "excl-90d",
-        "label": "90-Day Category Exclusivity",
+        "label": "90-day category lock",
         "multiplier": 1.5,
-        "description": "Full category protection across all channels for 90 days."
+        "description": "No competing brands in your category for 90 days."
       }
     ],
-    "privateInquiryMessage": "Multi-video campaigns, paid usage and category exclusivity are priced per brief. Send your product, your timeline and your goal, and we will reply with a rate sheet."
+    "privateInquiryMessage": "Series, paid usage and category locks are priced per brief. Send your product, timeline and goal and I'll reply with a rate sheet within two working days."
   },
   "contact": {
-    "representationLabel": "Represented by",
-    "managerName": "Northbeam Talent Group",
-    "bookingEmail": "bookings@northbeam.example",
-    "pressEmail": "press@northbeam.example",
-    "phoneDisplay": "+1 (555) 010-0142",
-    "giftingCityNote": "Gifting hubs: Lagos (Victoria Island) • London (Shoreditch) • Toronto (King West)"
+    "representationLabel": "Managed by",
+    "managerName": "Orbit Seoul Talent",
+    "bookingEmail": "jiwoo@orbitseoul.example",
+    "pressEmail": "press@orbitseoul.example",
+    "phoneDisplay": "+82 2 555 0147",
+    "giftingCityNote": "Product to Seoul (Seongsu-dong). Los Angeles on request."
+  },
+  "expanded": {
+    "storyHeadline": "I film the trip I'd want to watch the night before I go.",
+    "storyParagraphs": [
+      "I started posting in 2021 from a tiny studio in Mapo-gu: 30-second café guides for friends who kept asking where I went. The guides got saved, then sent, then copied, and the comments turned into a list of cities people wanted me to try next.",
+      "Now I travel solo about ten days a month. I test the apps, gadgets and skincare I take with me for at least two weeks before I say a word about them, and I keep every video short, useful and honest enough to send to a best friend.",
+      "My audience is mostly women aged 18 to 24 planning their first big solo trips. They want to know what actually works, what it costs and what to skip, so that's what I make."
+    ],
+    "pullQuote": "If it doesn't survive a red-eye and a 7am train, it doesn't make the video.",
+    "values": [
+      {
+        "title": "Real trips only",
+        "text": "Every travel product is filmed on a trip I'm actually taking."
+      },
+      {
+        "title": "Two-week test",
+        "text": "I use it for two weeks before I post. No first-impression ads."
+      },
+      {
+        "title": "Useful first",
+        "text": "Prices, steps and links in every caption, so people can act on it."
+      },
+      {
+        "title": "Always labelled",
+        "text": "Paid posts are clearly marked. My audience trusts that."
+      }
+    ],
+    "milestones": [
+      {
+        "year": "2021",
+        "title": "First café guide",
+        "text": "A 30-second Seongsu café crawl filmed on an old phone."
+      },
+      {
+        "year": "2022",
+        "title": "First 1M-view video",
+        "text": "'Seoul in 30 seconds' gets sent around and the account hits 100K."
+      },
+      {
+        "year": "2023",
+        "title": "Full time",
+        "text": "Left my UX job to make solo travel and tech videos full time."
+      },
+      {
+        "year": "2025",
+        "title": "First launch partner",
+        "text": "Led a launch week for an audio brand; sold out the first batch."
+      },
+      {
+        "year": "2026",
+        "title": "1.2M community",
+        "text": "14 countries filmed this year, three platforms, one carry-on."
+      }
+    ],
+    "extendedMetrics": [
+      {
+        "id": "tiktok-views",
+        "label": "Avg. TikTok views",
+        "value": "486K",
+        "note": "Last 90 days"
+      },
+      {
+        "id": "reel-views",
+        "label": "Avg. Reel views",
+        "value": "338K",
+        "note": "Last 90 days"
+      },
+      {
+        "id": "hold",
+        "label": "3-second hold",
+        "value": "72%",
+        "note": "Reels + TikToks"
+      },
+      {
+        "id": "watch-time",
+        "label": "Avg. watch time",
+        "value": "21s",
+        "note": "On 30-second edits"
+      },
+      {
+        "id": "saves",
+        "label": "Saves per video",
+        "value": "14.2K",
+        "note": "Median, last 30 posts"
+      },
+      {
+        "id": "sends",
+        "label": "Sends per video",
+        "value": "9.8K",
+        "note": "Shares + DMs"
+      },
+      {
+        "id": "story-views",
+        "label": "Avg. Story views",
+        "value": "61K",
+        "note": "Per frame"
+      },
+      {
+        "id": "countries",
+        "label": "Countries filmed",
+        "value": "23",
+        "note": "Since 2021"
+      }
+    ],
+    "growthLabel": "Total followers across TikTok, Instagram and YouTube (thousands)",
+    "growth": [
+      {
+        "label": "Dec",
+        "value": 610
+      },
+      {
+        "label": "Jan",
+        "value": 655
+      },
+      {
+        "label": "Feb",
+        "value": 702
+      },
+      {
+        "label": "Mar",
+        "value": 748
+      },
+      {
+        "label": "Apr",
+        "value": 790
+      },
+      {
+        "label": "May",
+        "value": 846
+      },
+      {
+        "label": "Jun",
+        "value": 905
+      },
+      {
+        "label": "Jul",
+        "value": 968
+      },
+      {
+        "label": "Aug",
+        "value": 1020
+      },
+      {
+        "label": "Sep",
+        "value": 1084
+      },
+      {
+        "label": "Oct",
+        "value": 1150
+      },
+      {
+        "label": "Nov",
+        "value": 1220
+      }
+    ],
+    "growthNote": "Doubled in 12 months. The biggest jump came after the Osaka translation series in July.",
+    "testimonials": [
+      {
+        "id": "testimonial-1",
+        "quote": "Ji-woo briefed herself better than most agencies brief us. The series landed in week one and we extended it twice.",
+        "name": "Mina Cho",
+        "role": "Growth lead",
+        "brand": "Hopsim",
+        "avatar": ""
+      },
+      {
+        "id": "testimonial-2",
+        "quote": "Fast, funny and completely honest on camera. The comments read like a product FAQ, which is exactly what we needed at launch.",
+        "name": "Daniel Ortiz",
+        "role": "Brand manager",
+        "brand": "Lumo Audio",
+        "avatar": ""
+      },
+      {
+        "id": "testimonial-3",
+        "quote": "Her carousel is still our most-saved creator post. People screenshot it before they fly.",
+        "name": "Aya Tanaka",
+        "role": "Head of social",
+        "brand": "Dewlab",
+        "avatar": ""
+      }
+    ],
+    "process": [
+      {
+        "title": "Brief",
+        "text": "Send the product, the goal and your dates. I reply within two working days."
+      },
+      {
+        "title": "Test",
+        "text": "I use the product on a real trip or routine for up to two weeks."
+      },
+      {
+        "title": "Hook + script",
+        "text": "You get three hook ideas and a one-page outline to approve."
+      },
+      {
+        "title": "Shoot + edit",
+        "text": "Filmed on location, edited fast. One round of changes included."
+      },
+      {
+        "title": "Post + report",
+        "text": "Live on the agreed day, with a results report 7 days later."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Do you work with brands outside Korea?",
+        "answer": "Yes. About 60% of my audience is outside Korea, and I film in English with Korean subtitles."
+      },
+      {
+        "question": "Can we use the videos in ads?",
+        "answer": "Yes, with a paid usage add-on (30 or 90 days). Raw clips are included in every package."
+      },
+      {
+        "question": "How far ahead should we book?",
+        "answer": "Three to four weeks for a single video, six weeks for a travel series."
+      },
+      {
+        "question": "Do you accept gifted products?",
+        "answer": "I'm happy to test products, but every post on my feed is a paid partnership or my own pick."
+      },
+      {
+        "question": "Do you share results?",
+        "answer": "Always. You get views, saves, sends and link clicks 7 days after posting."
+      }
+    ],
+    "recognition": [
+      "Pixel Weekly: 30 travel creators to follow in 2026",
+      "Seoul Creator Awards 2025: best travel tech series",
+      "Speaker, Creator Economy Asia Summit 2026"
+    ],
+    "contentWall": [
+      {
+        "id": "wall-1",
+        "image": "https://images.unsplash.com/photo-1538485399081-7191377e8241?auto=format&fit=crop&w=720&h=1280&q=75",
+        "imageAlt": "Neon shop signs stacked up a narrow Seoul street at night",
+        "instagramUrl": "",
+        "caption": "Seoul after midnight · 1.4M views"
+      },
+      {
+        "id": "wall-2",
+        "image": "https://images.unsplash.com/photo-1527631746610-bca00a040d60?auto=format&fit=crop&w=720&h=1280&q=75",
+        "imageAlt": "Woman with a backpack walking down a narrow old-town lane",
+        "instagramUrl": "",
+        "caption": "One carry-on, 10 days · 890K views"
+      },
+      {
+        "id": "wall-3",
+        "image": "https://images.unsplash.com/photo-1554797589-7241bb691973?auto=format&fit=crop&w=720&h=1280&q=75",
+        "imageAlt": "Paper lanterns glowing above a crowded alley of small restaurants",
+        "instagramUrl": "",
+        "caption": "Osaka izakaya test · 3.1M views"
+      },
+      {
+        "id": "wall-4",
+        "image": "https://images.unsplash.com/photo-1513097633097-329a3a64e0d4?auto=format&fit=crop&w=720&h=1280&q=75",
+        "imageAlt": "Young woman with long dark hair smiling outdoors in soft light",
+        "instagramUrl": "",
+        "caption": "Get ready to fly · 640K views"
+      },
+      {
+        "id": "wall-5",
+        "image": "https://images.unsplash.com/photo-1542051841857-5f90071e7989?auto=format&fit=crop&w=720&h=1280&q=75",
+        "imageAlt": "Busy Tokyo crossing lit by big screens at night",
+        "instagramUrl": "",
+        "caption": "Tokyo eSIM test · 2.3M views"
+      },
+      {
+        "id": "wall-6",
+        "image": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=720&h=1280&q=75",
+        "imageAlt": "Black over-ear headphones on a bright yellow background",
+        "instagramUrl": "",
+        "caption": "Noise-cancelling, ranked · 510K views"
+      },
+      {
+        "id": "wall-7",
+        "image": "https://images.unsplash.com/photo-1601621915196-2621bfb0cd6e?auto=format&fit=crop&w=720&h=1280&q=75",
+        "imageAlt": "Stream running between high-rise buildings in central Seoul at golden hour",
+        "instagramUrl": "",
+        "caption": "Free things to do in Seoul · 1.1M views"
+      },
+      {
+        "id": "wall-8",
+        "image": "https://images.unsplash.com/photo-1578637387939-43c525550085?auto=format&fit=crop&w=720&h=1280&q=75",
+        "imageAlt": "Snow-capped Mount Fuji at dusk",
+        "instagramUrl": "",
+        "caption": "Fuji day trip by rail · 760K views"
+      },
+      {
+        "id": "wall-9",
+        "image": "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=720&h=1280&q=75",
+        "imageAlt": "Hands gesturing next to a laptop and notebook on a desk",
+        "instagramUrl": "",
+        "caption": "AI apps that plan my trips · 930K views"
+      },
+      {
+        "id": "wall-10",
+        "image": "https://images.unsplash.com/photo-1546874177-9e664107314e?auto=format&fit=crop&w=720&h=1280&q=75",
+        "imageAlt": "Seoul city lights at night seen from a hill",
+        "instagramUrl": "",
+        "caption": "Where to watch the city glow · 580K views"
+      }
+    ]
   },
   "templateData": {
     "bold": {
-      "heroKicker": "Travel · Wearables · Grooming",
-      "bannerText": "Booking partnerships for the next quarter",
+      "heroKicker": "Travel · Tech · K-life",
+      "bannerText": "Booking Feb–Apr 2027",
       "highlights": [
         {
-          "title": "Fast turnaround",
-          "text": "Concepts in 48 hours, final edits within a week."
+          "title": "Phone + pocket gimbal",
+          "text": "Shot handheld in 4K, edited the same day."
         },
         {
-          "title": "Clear reporting",
-          "text": "A results summary after every campaign."
+          "title": "AI trip planner",
+          "text": "Every itinerary starts as a voice note."
         },
         {
-          "title": "Easy to work with",
-          "text": "One point of contact from brief to delivery."
+          "title": "Carry-on skincare",
+          "text": "Five steps, all under 100 ml."
+        },
+        {
+          "title": "Translation earbuds",
+          "text": "My secret weapon for ordering anywhere."
         }
       ]
     }

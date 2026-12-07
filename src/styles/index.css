@@ -13,6 +13,10 @@
   --font-serif: "Cormorant Garamond", Georgia, serif;
   --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", monospace;
+  /* Optional design voices (src/ui, tailwind font-display / font-script / font-numeric). */
+  --font-display: var(--font-serif);
+  --font-script: var(--font-serif);
+  --font-numeric: var(--font-sans);
 }
 
 @layer base {
@@ -27,6 +31,18 @@
   }
 }
 
-.print-only {
+.print-only,
+.print-only-inline,
+.print-only-flex {
   display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+html[data-motion="off"] {
+  scroll-behavior: auto;
 }

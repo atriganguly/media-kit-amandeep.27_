@@ -1,5 +1,8 @@
 // Small pieces of page chrome every template layout reuses, so behaviour (skip link, demo
 // ribbon, print footer, admin entry) stays identical across designs.
+import { CollaborationRates } from '../components/CollaborationRates';
+import { TopUtilityBar } from '../components/TopUtilityBar';
+import { downloadVCard } from '../utils/vcard';
 import type { LayoutProps } from './layout';
 
 export function SkipLink() {
@@ -75,5 +78,48 @@ export function NoticeBanner({ text }: { text: string }) {
     <p className="mt-6 border border-bronze/40 bg-bronze/10 px-4 py-2 text-center font-mono text-[11px] uppercase tracking-[0.16em] text-bronze">
       {text}
     </p>
+  );
+}
+
+/**
+ * The top utility bar (vertical filter, save contact, PDF buttons) wired to the shared kit
+ * state. Saves every layout repeating the same ten props.
+ */
+export function KitUtilityBar(props: LayoutProps) {
+  const { kitData, liveMeta } = props;
+  return (
+    <TopUtilityBar
+      creatorHandle={kitData.creator.handle}
+      verticals={kitData.verticals}
+      activeVertical={props.activeVertical}
+      onSelectVertical={props.onSelectVertical}
+      onDownloadVCard={() => downloadVCard({ ...kitData, meta: liveMeta })}
+      isCustomView={props.isCustomView}
+      canonicalPdfPath={kitData.meta.canonicalPdfPath}
+      pdfFileName={kitData.meta.pdfFileName}
+      onExportCustomPdf={() => window.print()}
+    />
+  );
+}
+
+/** The rates section (packages, estimator, private-rates gate) wired to the shared kit state. */
+export function KitRates(props: LayoutProps) {
+  const { kitData, rateVisibility } = props;
+  return (
+    <CollaborationRates
+      pricing={kitData.pricing}
+      isVisible={rateVisibility.isVisible}
+      isLoading={rateVisibility.isLoading}
+      visibilitySource={rateVisibility.source}
+      activeVertical={props.activeVertical}
+      bookingEmail={kitData.contact.bookingEmail}
+      creatorName={kitData.creator.fullName}
+      selectedPackageId={props.selectedPackageId}
+      selectedUsageId={props.selectedUsageId}
+      selectedExclusivityId={props.selectedExclusivityId}
+      onSelectPackage={props.onSelectPackage}
+      onSelectUsage={props.onSelectUsage}
+      onSelectExclusivity={props.onSelectExclusivity}
+    />
   );
 }

@@ -2,7 +2,7 @@ import { lazy, Suspense, useLayoutEffect, useState } from 'react';
 import rawData from './data/kit.data.json';
 import { useRateVisibility } from './hooks/useRateVisibility';
 import { TemplateProvider } from './templates/context';
-import { getTemplateMeta, hasTemplate } from './templates/meta';
+import { getTemplateMeta, hasTemplate, kitColors, resolvePaletteId } from './templates/meta';
 import { getTemplateRuntime } from './templates/registry';
 import { ALL_VERTICALS, type MediaKitData, type NicheVerticalId } from './types/mediaKit';
 import { defaultPackageId, packageIdAfterVerticalChange } from './utils/pricing';
@@ -18,9 +18,15 @@ const adminRequested = () =>
   adminEnabled && /^#\/?admin$/i.test(window.location.hash);
 
 // `?preview=<design id>` shows that design's sample kit (used to review each design's PDF).
+// `&palette=<palette id>` previews it in another of the design's colour palettes.
 const previewData = (): MediaKitData | null => {
-  const id = new URLSearchParams(window.location.search).get('preview');
-  return hasTemplate(id) ? getTemplateMeta(id).demo : null;
+  const params = new URLSearchParams(window.location.search);
+  const id = params.get('preview');
+  if (!hasTemplate(id)) return null;
+  const demo = getTemplateMeta(id).demo;
+  const palette = params.get('palette');
+  if (palette === null || resolvePaletteId(id, palette) !== palette) return demo;
+  return { ...demo, meta: { ...demo.meta, palette } };
 };
 
 export function App() {
@@ -107,13 +113,17 @@ function KitView({ kitData, onAdmin }: { kitData: MediaKitData; onAdmin?: () => 
 
   const templateId = getTemplateMeta(kitData.meta.template).id;
   const { Layout, copy } = getTemplateRuntime(templateId);
-  const qr = getTemplateMeta(templateId).qr;
+  const paletteId = resolvePaletteId(templateId, kitData.meta.palette);
+  const { qr } = kitColors(templateId, paletteId);
 
-  // Theme tokens are scoped to <html data-template>. The build stamps it for first paint
-  // and the PDF; this keeps it in step with live edits.
+  // Theme tokens are scoped to <html data-template> and <html data-palette>. The build stamps
+  // both for first paint and the PDF; this keeps them in step with live edits.
   useLayoutEffect(() => {
-    document.documentElement.dataset.template = templateId;
-  }, [templateId]);
+    const root = document.documentElement;
+    root.dataset.template = templateId;
+    if (paletteId) root.dataset.palette = paletteId;
+    else delete root.dataset.palette;
+  }, [templateId, paletteId]);
 
   return (
     <TemplateProvider value={{ copy, qr }}>

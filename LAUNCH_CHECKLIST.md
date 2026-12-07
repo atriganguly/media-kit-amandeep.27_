@@ -3,6 +3,8 @@
 The repo ships with a **demo persona** ("Elena Vance"). Go through this list before sharing the link or the PDF.
 
 - [ ] **Design**: pick the look in the editor's Design tab (or set `meta.template`). Switching with demo mode on swaps in that design's sample content, so choose the design first, then write your content.
+- [ ] **Colours** (Maison, Hearth, Kindred): pick a palette under the chosen design in the Design tab (or set `meta.palette`).
+- [ ] **Extra pages** (`expanded`): fill in only what is true (story, numbers, testimonials, content wall) or leave items blank to hide them. Content wall posts take a plain Instagram post or reel link; replace every sample testimonial and post.
 - [ ] **Identity**: `creator` block (name, `initials`, handle, Instagram/TikTok, tagline, bio, locations, pillars).
 - [ ] **Photos**: use photos your friend owns. Save them in `public/images/` and reference them relatively, e.g. `"./images/portrait.jpg"` (about 1200px wide, under 300 KB). Replace the Unsplash URLs for `heroPortraitUrl` and every case study `heroImage`.
 - [ ] **Numbers**: `headlineMetrics`, `formatPerformance`, `audience` must come from real Instagram/TikTok Insights screenshots. Update `meta.lastUpdated` every time. Brands trust dated numbers.

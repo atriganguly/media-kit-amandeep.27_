@@ -57,4 +57,50 @@
   a[href^="http"]::after {
     content: none !important;
   }
+
+  /* ---- Additions for paged designs and shared UI (src/pages, src/ui, src/embed) ---- */
+  /* Backgrounds (dark / wine bands, chart fills) print exactly as on screen. */
+  *,
+  *::before,
+  *::after {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .print-only-inline {
+    display: inline !important;
+  }
+
+  .print-only-flex {
+    display: flex !important;
+  }
+
+  p,
+  li,
+  blockquote {
+    orphans: 3;
+    widows: 3;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  img,
+  svg,
+  figure,
+  blockquote,
+  .stat-tile,
+  .ui-chart,
+  .ui-barlist,
+  .ui-donut,
+  .content-wall__item,
+  .ig-print-card {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
 }

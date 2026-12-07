@@ -5,430 +5,749 @@
     "lastUpdated": "December 2026",
     "liveUrl": "https://atriganguly.github.io/media-kit-builder-plus/",
     "canonicalPdfPath": "./media-kit.pdf",
-    "pdfFileName": "Elena-Vance-Media-Kit.pdf",
-    "editionLabel": "Q4 / Q1 Editorial Press & Brand Dossier"
+    "pdfFileName": "Isabella-Moretti-Media-Kit.pdf",
+    "editionLabel": "Issue No. 07 · Winter 2026"
   },
   "creator": {
-    "fullName": "Elena Vance",
-    "initials": "EV",
-    "handle": "@elenavance.edit",
-    "instagramUrl": "https://instagram.com/elenavance.edit",
-    "tiktokHandle": "@elenavance",
-    "tagline": "Quiet-Luxury Aesthetics, High-Retention GRWM Storytelling & Architectural Travel",
-    "editorialBio": "Elena Vance bridges Parisian editorial restraint with high-converting visual storytelling across prestige beauty, haircare, ready-to-wear fashion, mechanical horology, and five-star hospitality. Known for cinema-grade 9:16 lighting and deeply trusted product curation, her digital salon serves an affluent, design-literate audience across London, Paris, New York, and Dubai.",
+    "fullName": "Isabella Moretti",
+    "initials": "IM",
+    "handle": "@isabellamoretti.journal",
+    "instagramUrl": "https://instagram.com/isabellamoretti.journal",
+    "tiktokHandle": "@isabellamoretti",
+    "tagline": "Skin rituals, considered wardrobes and the quiet hotels worth crossing a continent for.",
+    "editorialBio": "Isabella Moretti is a Milan-based beauty and style editor turned creator. Her slow, daylight-lit films on prestige skincare, investment dressing and boutique hotels reach a loyal, design-literate audience of women across Italy, the UK, France and the Gulf, who save her posts as shopping lists and book the rooms she sleeps in.",
     "pillarsList": [
-      "Prestige Makeup & Glass-Skin GRWM",
-      "Silk-Press & Salon Hairstyling",
-      "Quiet-Luxury Fashion & Investment Handbags",
-      "Mechanical Horology & Fine Jewelry",
-      "Five-Star Palaces, Thermal Spas & Reformer Wellness"
+      "Skin: overnight rituals and prestige skincare, filmed in natural light",
+      "Atelier: quiet-luxury wardrobes, fine jewellery and the pieces worth keeping",
+      "Stays: boutique hotels, thermal spas and slow weekends in Europe and the Gulf"
     ],
     "locations": [
+      "Milan",
       "Paris",
       "London",
-      "Milan",
       "Dubai"
     ],
-    "heroPortraitUrl": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1200&q=85",
-    "heroPortraitAlt": "Elena Vance editorial portrait in tailored neutral blazer"
+    "heroPortraitUrl": "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1200&q=82",
+    "heroPortraitAlt": "Isabella Moretti in a sheer black blouse against a soft grey backdrop"
   },
   "verticals": [
     {
       "id": "all",
-      "label": "Complete Dossier (All Verticals)",
-      "shortLabel": "All Verticals",
-      "description": "Full cross-category performance across Beauty, Fashion, Horology, and Luxury Hospitality."
+      "label": "The complete kit",
+      "shortLabel": "Everything",
+      "description": "Skin, atelier and stays: every campaign, number and rate."
     },
     {
-      "id": "beauty-grwm",
-      "label": "Beauty, GRWM & Hairstyling",
-      "shortLabel": "Beauty & GRWM",
-      "description": "Prestige skincare, complexion artistry, fragrance wardrobes, and salon hair rituals."
+      "id": "skin",
+      "label": "Skin & fragrance",
+      "shortLabel": "Skin",
+      "description": "Prestige skincare, fragrance and salon rituals."
     },
     {
-      "id": "fashion-horology",
-      "label": "Fashion, Handbags & Watches",
-      "shortLabel": "Fashion & Horology",
-      "description": "Capsule wardrobe styling, heritage leather goods, and fine mechanical timepieces."
+      "id": "atelier",
+      "label": "Fashion & fine jewellery",
+      "shortLabel": "Atelier",
+      "description": "Investment dressing, leather goods and fine jewellery."
     },
     {
-      "id": "hospitality-wellness",
-      "label": "Luxury Hotels, Spa & Gym",
-      "shortLabel": "Hotels & Wellness",
-      "description": "Destination resort residencies, longevity spas, and sculpted reformer fitness."
+      "id": "stays",
+      "label": "Hotels & spas",
+      "shortLabel": "Stays",
+      "description": "Boutique hotels, thermal spas and destination weekends."
     }
   ],
   "headlineMetrics": [
     {
-      "id": "reach",
-      "label": "30-Day Accounts Reached",
-      "value": "2.84M",
-      "sublabel": "+34% YoY Organic Growth",
-      "benchmarkNote": "485K Core IG Community"
+      "id": "community",
+      "label": "Instagram community",
+      "value": "312K",
+      "sublabel": "+18% in the last 12 months",
+      "benchmarkNote": "Plus 96K on TikTok"
     },
     {
       "id": "reel-views",
-      "label": "Avg. Editorial Reel Views",
-      "value": "312K",
-      "sublabel": "68% 3-Second Hook Hold",
-      "benchmarkNote": "Top 1.5% Lifestyle Tier"
+      "label": "Average Reel views",
+      "value": "164K",
+      "sublabel": "52% from non-followers",
+      "benchmarkNote": "Median of the last 30 Reels"
     },
     {
-      "id": "save-rate",
-      "label": "Save-to-Reach Ratio",
-      "value": "6.4%",
-      "sublabel": "High Purchase Intent",
-      "benchmarkNote": "3.2x Luxury Industry Avg"
+      "id": "engagement",
+      "label": "Engagement rate",
+      "value": "3.4%",
+      "sublabel": "Median, last 90 days",
+      "benchmarkNote": "Likes, comments, saves and shares"
     },
     {
-      "id": "tier1-geo",
-      "label": "Tier-1 Luxury Markets",
-      "value": "84%",
-      "sublabel": "US, UK, FR, IT, UAE, CH",
-      "benchmarkNote": "76% Aged 25–44"
+      "id": "saves",
+      "label": "Saves per reach",
+      "value": "4.2%",
+      "sublabel": "Posts kept as shopping lists",
+      "benchmarkNote": "Last 90 days"
+    },
+    {
+      "id": "women",
+      "label": "Women in audience",
+      "value": "86%",
+      "sublabel": "66% aged 25–44",
+      "benchmarkNote": "Instagram, December 2026"
     }
   ],
   "formatPerformance": [
     {
-      "format": "Reels (9:16 Cinema)",
-      "avgViewsOrReach": "312,000 Avg. Plays",
-      "primaryKpiLabel": "Avg. Watch Completion",
-      "primaryKpiValue": "44.8%",
-      "secondaryKpiLabel": "Avg. Shares + Saves",
-      "secondaryKpiValue": "14,200",
-      "editorialNote": "ASMR tactile unboxings, natural-light GRWM transitions, and suite walkthroughs."
+      "format": "Reels",
+      "avgViewsOrReach": "164K average views",
+      "primaryKpiLabel": "Watched to the end",
+      "primaryKpiValue": "41%",
+      "secondaryKpiLabel": "Average saves",
+      "secondaryKpiValue": "6.9K",
+      "editorialNote": "Slow, daylight-lit rituals and hotel arrivals, 30 to 60 seconds."
     },
     {
-      "format": "Editorial Carousels (4:5)",
-      "avgViewsOrReach": "148,000 Avg. Reach",
-      "primaryKpiLabel": "Engagement Rate",
-      "primaryKpiValue": "7.9%",
-      "secondaryKpiLabel": "Avg. Bookmarks / Saves",
-      "secondaryKpiValue": "9,450",
-      "editorialNote": "Multi-slide outfit lookbooks, watch dial macro photography, and skincare routines."
+      "format": "Carousels",
+      "avgViewsOrReach": "118K average reach",
+      "primaryKpiLabel": "Engagement rate",
+      "primaryKpiValue": "4.1%",
+      "secondaryKpiLabel": "Average saves",
+      "secondaryKpiValue": "5.2K",
+      "editorialNote": "Ten-frame edits: a capsule wardrobe, a routine, a weekend."
     },
     {
-      "format": "24h Story Narratives",
-      "avgViewsOrReach": "64,500 Avg. Views",
-      "primaryKpiLabel": "Outbound Link CTR",
-      "primaryKpiValue": "4.6%",
-      "secondaryKpiLabel": "Sticker Tap Retention",
-      "secondaryKpiValue": "89%",
-      "editorialNote": "Intimate daily gym/spa check-ins, direct boutique codes, and Q&A shade matching."
+      "format": "Stories",
+      "avgViewsOrReach": "38K average views",
+      "primaryKpiLabel": "Link taps",
+      "primaryKpiValue": "3.1%",
+      "secondaryKpiLabel": "Sticker replies",
+      "secondaryKpiValue": "2.4K",
+      "editorialNote": "Unfiltered check-ins, shade matches and booking codes."
+    },
+    {
+      "format": "TikTok",
+      "avgViewsOrReach": "71K average views",
+      "primaryKpiLabel": "Watched to the end",
+      "primaryKpiValue": "38%",
+      "secondaryKpiLabel": "Average shares",
+      "secondaryKpiValue": "1.1K",
+      "editorialNote": "Short versions of the Reels, cut for a younger beauty audience."
     }
   ],
   "audience": {
     "genderSplit": {
-      "female": 79,
-      "male": 19,
-      "other": 2
+      "female": 86,
+      "male": 13,
+      "other": 1
     },
     "ageBrackets": [
       {
         "range": "18–24",
-        "percentage": 14
+        "percentage": 13
       },
       {
         "range": "25–34",
-        "percentage": 49
+        "percentage": 41
       },
       {
         "range": "35–44",
-        "percentage": 27
+        "percentage": 25
       },
       {
-        "range": "45+",
-        "percentage": 10
+        "range": "45–54",
+        "percentage": 14
+      },
+      {
+        "range": "55+",
+        "percentage": 7
       }
     ],
     "topCountries": [
       {
-        "country": "United States",
-        "code": "US",
-        "percentage": 34
+        "country": "Italy",
+        "code": "IT",
+        "percentage": 31
       },
       {
         "country": "United Kingdom",
         "code": "GB",
-        "percentage": 21
+        "percentage": 17
       },
       {
-        "country": "France & Italy",
-        "code": "EU",
-        "percentage": 15
+        "country": "France",
+        "code": "FR",
+        "percentage": 12
+      },
+      {
+        "country": "United States",
+        "code": "US",
+        "percentage": 11
       },
       {
         "country": "United Arab Emirates",
         "code": "AE",
-        "percentage": 9
-      },
-      {
-        "country": "Switzerland & Singapore",
-        "code": "CH/SG",
-        "percentage": 5
+        "percentage": 7
       }
     ],
     "topCities": [
+      "Milan",
       "London",
-      "New York",
+      "Rome",
       "Paris",
       "Dubai",
-      "Los Angeles",
-      "Milan"
+      "New York"
     ],
     "purchasingPowerSignals": [
       {
-        "label": "Est. Household Income > $150K",
-        "value": "62%"
+        "label": "Bought prestige skincare in the last 6 months",
+        "value": "71%"
       },
       {
-        "label": "Luxury Beauty / Skincare Buyers",
-        "value": "88%"
+        "label": "Stayed in a five-star hotel in the last year",
+        "value": "46%"
       },
       {
-        "label": "International 5-Star Hotel Guests (12m)",
-        "value": "54%"
+        "label": "Household income above €100K",
+        "value": "38%"
       },
       {
-        "label": "Fine Watch & Leather Goods Affinity",
-        "value": "41%"
+        "label": "Plan a fine jewellery purchase this year",
+        "value": "29%"
       }
     ]
   },
   "caseStudies": [
     {
-      "id": "cs-beauty-01",
-      "vertical": "beauty-grwm",
-      "verticalBadge": "Beauty & Hairstyling",
-      "brandName": "Maison Lumière Paris",
-      "campaignTitle": "Velvet Complexion & Blowout Evening GRWM",
-      "deliverablesSummary": "1x 60s Cinema GRWM Reel + 4-Frame Shade-Match Story Sequence + 30-Day Spark Ad Whitelisting",
-      "heroImage": "https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=900&q=80",
-      "imageAlt": "Luxury beauty vanity setup with prestige serum and makeup brushes",
-      "summary": "Documented an unhurried pre-gala hairstyling and luminous skin preparation ritual in natural Parisian apartment light, driving immediate shade-finder traffic.",
+      "id": "cs-skin-01",
+      "vertical": "skin",
+      "verticalBadge": "Skin",
+      "brandName": "Velluto Skin Atelier",
+      "campaignTitle": "The Overnight Ritual",
+      "deliverablesSummary": "One 45-second Reel, three Stories with a tracked code, 30 days of paid usage",
+      "heroImage": "https://images.unsplash.com/photo-1573461160327-b450ce3d8e7f?auto=format&fit=crop&w=1200&q=80",
+      "imageAlt": "A dropper of golden facial oil above an open palm in warm evening light",
+      "summary": "A single, unhurried evening routine filmed by lamplight in her Milan apartment, built around the serum launch. The Reel became the brand's best-performing paid asset of the season.",
       "metrics": [
         {
-          "label": "Organic Reel Plays",
-          "value": "640K"
+          "label": "Reel views",
+          "value": "412K"
         },
         {
-          "label": "Direct Boutique Clicks",
-          "value": "18,400"
+          "label": "Saves",
+          "value": "9.8K"
         },
         {
-          "label": "ROAS (Whitelisted)",
-          "value": "4.8x"
+          "label": "Code redemptions",
+          "value": "2,140"
         }
       ],
-      "clientQuote": "Elena's GRWM film became our top-converting paid social asset across UK and EU markets within 72 hours."
+      "clientQuote": "Isabella made a serum launch feel like a private ritual. It outsold our previous three launches combined."
     },
     {
-      "id": "cs-horology-01",
-      "vertical": "fashion-horology",
-      "verticalBadge": "Fashion & Horology",
-      "brandName": "Atelier Genève Horlogerie",
-      "campaignTitle": "Calibre 09 Steel & Rose Gold — Day-to-Evening Styling",
-      "deliverablesSummary": "1x Macro Unboxing & Styling Reel + 6-Slide Editorial Lookbook Carousel + Dual-Use Stills",
-      "heroImage": "https://images.unsplash.com/photo-1524592094714-0f0654e20314?auto=format&fit=crop&w=900&q=80",
-      "imageAlt": "Luxury mechanical dress watch styled with cashmere knitwear",
-      "summary": "Paired an ultra-thin mechanical timepiece with structured cashmere tailoring and an investment top-handle bag, positioning the watch for female collectors.",
+      "id": "cs-stays-01",
+      "vertical": "stays",
+      "verticalBadge": "Stays",
+      "brandName": "Villa Serenella",
+      "campaignTitle": "Three Days on the Lake",
+      "deliverablesSummary": "Two Reels, one ten-frame carousel and a Story series across a three-night stay",
+      "heroImage": "https://images.unsplash.com/photo-1564501049412-61c2a3083791?auto=format&fit=crop&w=1200&q=80",
+      "imageAlt": "A pale hotel facade reflected in a still swimming pool at dusk",
+      "summary": "A slow-weekend diary of a lakeside villa hotel out of season: breakfast on the terrace, the thermal pool at dusk, a boat to dinner. A booking code ran in Stories for two weeks.",
       "metrics": [
         {
-          "label": "Carousel Saves",
-          "value": "16,900"
+          "label": "Total reach",
+          "value": "1.1M"
         },
         {
-          "label": "Private Salon Appointments",
-          "value": "42 Qualified"
+          "label": "Room nights booked",
+          "value": "86"
         },
         {
-          "label": "Est. MIV Generated",
-          "value": "$185K"
+          "label": "Stories watched through",
+          "value": "92%"
         }
-      ]
+      ],
+      "clientQuote": "Our quietest month became our most-booked shoulder season. Guests still arrive quoting her Stories."
     },
     {
-      "id": "cs-hospitality-01",
-      "vertical": "hospitality-wellness",
-      "verticalBadge": "Hospitality, Spa & Wellness",
-      "brandName": "Palazzo Belvedere Lake Como",
-      "campaignTitle": "48 Hours of Alpine Thermal Wellness & Reformer Rituals",
-      "deliverablesSummary": "2x Architectural Reels + 1x Spa & Gym Morning Routine Carousel + 12-Frame Live Residency Stories",
-      "heroImage": "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=900&q=80",
-      "imageAlt": "Five-star lakeside luxury hotel terrace and infinity spa pool",
-      "summary": "Captured sunrise reformer conditioning, hydrotherapy spa rituals, and private Riva boat arrival with a bespoke booking code for suite reservations.",
+      "id": "cs-atelier-01",
+      "vertical": "atelier",
+      "verticalBadge": "Atelier",
+      "brandName": "Casa Ferrandi",
+      "campaignTitle": "The Winter Coat Edit",
+      "deliverablesSummary": "One carousel, one Reel styled in Milan, stills for the brand's own channels",
+      "heroImage": "https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=1200&q=80",
+      "imageAlt": "A woman in a long pale-blue coat in the cathedral square in Milan",
+      "summary": "One coat, worn five ways across a week in Milan, styled with pieces her audience already owns. The featured colourway sold out online within two days.",
       "metrics": [
         {
-          "label": "Total Residency Reach",
-          "value": "1.15M"
+          "label": "Sold out in",
+          "value": "48 hrs"
         },
         {
-          "label": "Tracked Suite Inquiries",
-          "value": "114 Nights"
+          "label": "Carousel saves",
+          "value": "14.6K"
         },
         {
-          "label": "Story Completion Rate",
-          "value": "91%"
+          "label": "Link taps",
+          "value": "6.2%"
         }
-      ]
+      ],
+      "clientQuote": ""
     }
   ],
   "brandPartners": [
     {
-      "name": "LA MER",
-      "vertical": "beauty-grwm",
-      "tier": "Prestige"
+      "name": "Velluto Skin Atelier",
+      "vertical": "skin",
+      "tier": "Skin"
     },
     {
-      "name": "KÉRASTASE PARIS",
-      "vertical": "beauty-grwm",
-      "tier": "Prestige"
+      "name": "Maison Albane",
+      "vertical": "skin",
+      "tier": "Fragrance"
     },
     {
-      "name": "GUERLAIN",
-      "vertical": "beauty-grwm",
-      "tier": "Maison"
+      "name": "Cèdre & Lune",
+      "vertical": "skin",
+      "tier": "Skin"
     },
     {
-      "name": "CARTIER",
-      "vertical": "fashion-horology",
-      "tier": "Maison"
+      "name": "Casa Ferrandi",
+      "vertical": "atelier",
+      "tier": "Fashion"
     },
     {
-      "name": "BOTTEGA VENETA",
-      "vertical": "fashion-horology",
-      "tier": "Maison"
+      "name": "Atelier Noemi",
+      "vertical": "atelier",
+      "tier": "Fashion"
     },
     {
-      "name": "OMEGA",
-      "vertical": "fashion-horology",
-      "tier": "Maison"
+      "name": "Ricci Orafi",
+      "vertical": "atelier",
+      "tier": "Jewellery"
     },
     {
-      "name": "AMAN RESORTS",
-      "vertical": "hospitality-wellness",
-      "tier": "Hospitality"
+      "name": "Villa Serenella",
+      "vertical": "stays",
+      "tier": "Hotels"
     },
     {
-      "name": "FOUR SEASONS",
-      "vertical": "hospitality-wellness",
-      "tier": "Hospitality"
+      "name": "Hôtel Lisière",
+      "vertical": "stays",
+      "tier": "Hotels"
     },
     {
-      "name": "ALO YOGA",
-      "vertical": "hospitality-wellness",
-      "tier": "Prestige"
+      "name": "Qasr Amara Residences",
+      "vertical": "stays",
+      "tier": "Hotels"
     }
   ],
   "pricing": {
     "defaultPublicVisible": true,
     "remoteFlagUrl": "",
-    "currencySymbol": "$",
+    "currencySymbol": "€",
     "packages": [
       {
-        "id": "pkg-reel",
-        "name": "The Editorial Cinema Reel",
+        "id": "pkg-feature",
+        "name": "The Feature",
         "verticalFit": [
-          "all",
-          "beauty-grwm",
-          "fashion-horology",
-          "hospitality-wellness"
-        ],
-        "startingPriceUsd": 6500,
-        "turnaroundDays": 7,
-        "deliverables": [
-          "1x 45–60s 4K 9:16 Instagram Reel (color-graded & sound-designed)",
-          "Cross-post to TikTok included upon request",
-          "3-Frame Story amplification with direct tracked link",
-          "14-day post-campaign KPI & retention report"
-        ],
-        "idealFor": "Product launches, GRWM tutorials, watch/bag unboxings, and gym/spa routines."
-      },
-      {
-        "id": "pkg-carousel",
-        "name": "The Lookbook Editorial Carousel",
-        "verticalFit": [
-          "all",
-          "fashion-horology",
-          "beauty-grwm"
+          "skin",
+          "atelier"
         ],
         "startingPriceUsd": 4800,
-        "turnaroundDays": 5,
+        "turnaroundDays": 10,
         "deliverables": [
-          "Up to 7x retouched high-resolution 4:5 editorial stills",
-          "Detailed styling/shade breakdown in caption copy",
-          "2-Frame Story spotlight with direct product tags",
-          "3 high-res stills licensed for brand organic social"
+          "One Reel, 30 to 60 seconds",
+          "Three Stories with a link or code",
+          "Organic posting on Instagram and TikTok"
         ],
-        "idealFor": "Seasonal RTW capsules, handbag styling, fragrance wardrobes, and salon hair color."
+        "idealFor": "A single launch or a hero product."
+      },
+      {
+        "id": "pkg-edit",
+        "name": "The Edit",
+        "verticalFit": [
+          "skin",
+          "atelier"
+        ],
+        "startingPriceUsd": 7900,
+        "turnaroundDays": 14,
+        "deliverables": [
+          "One Reel and one ten-frame carousel",
+          "Six Stories across two weeks",
+          "Five edited stills for your channels"
+        ],
+        "idealFor": "A collection, a routine or a seasonal edit."
       },
       {
         "id": "pkg-residency",
-        "name": "360° Luxury Capsule & Residency",
+        "name": "The Residency",
         "verticalFit": [
-          "all",
-          "hospitality-wellness",
-          "fashion-horology"
+          "stays",
+          "skin"
         ],
-        "startingPriceUsd": 14500,
-        "turnaroundDays": 10,
+        "startingPriceUsd": 12500,
+        "turnaroundDays": 21,
         "deliverables": [
-          "2x Cinema 9:16 Reels + 1x 8-Slide Editorial Carousel",
-          "10-Frame live Story narrative across 48 hours",
-          "15 raw & color-graded vertical/horizontal brand stills",
-          "30-Day Paid Partnership / Whitelisting access included"
+          "Two Reels and one carousel from a two- to three-night stay",
+          "A Story series with a booking code",
+          "Ten edited stills, plus one TikTok"
         ],
-        "idealFor": "Five-star hotel openings, destination spa retreats, and flagship maison collections."
+        "idealFor": "Hotels, spas and destination launches."
       }
     ],
     "usageRightsMultipliers": [
       {
-        "id": "usage-organic",
-        "label": "Organic Feed & Brand Repost Only",
+        "id": "organic",
+        "label": "Organic only",
         "multiplier": 1,
-        "description": "Standard organic posting + brand social reposting."
+        "description": "Posted on Isabella's channels; you may reshare with credit."
       },
       {
-        "id": "usage-30d",
-        "label": "30-Day Paid Whitelisting / Partnership Ads",
+        "id": "paid-3m",
+        "label": "Paid usage, 3 months",
         "multiplier": 1.35,
-        "description": "Meta Partnership Ad handle authorization for 30 days."
+        "description": "Run the content as ads from your account or hers."
       },
       {
-        "id": "usage-90d",
-        "label": "90-Day Global Paid Digital Licensing",
+        "id": "paid-12m",
+        "label": "Paid usage, 12 months",
         "multiplier": 1.75,
-        "description": "Full paid social + brand e-commerce landing page usage."
+        "description": "Ads, website and email for a full year."
       }
     ],
     "exclusivityMultipliers": [
       {
-        "id": "excl-none",
-        "label": "No Category Exclusivity",
+        "id": "none",
+        "label": "No exclusivity",
         "multiplier": 1,
-        "description": "Standard non-exclusive editorial calendar."
+        "description": "Standard terms."
       },
       {
-        "id": "excl-30d",
-        "label": "30-Day Direct Category Lock",
-        "multiplier": 1.25,
-        "description": "Zero competing brands in your sub-category for 30 days."
+        "id": "excl-30",
+        "label": "30 days in your category",
+        "multiplier": 1.2,
+        "description": "No competing brand in your category for 30 days."
       },
       {
-        "id": "excl-90d",
-        "label": "90-Day Ambassador Exclusivity",
+        "id": "excl-90",
+        "label": "90 days in your category",
         "multiplier": 1.5,
-        "description": "Full quarterly category protection across all channels."
+        "description": "No competing brand in your category for 90 days."
       }
     ],
-    "privateInquiryMessage": "Bespoke multi-deliverable retainers, global campaign licensing, and regional exclusivity packages are tailored per maison brief. Request our private seasonal rate sheet or submit your campaign parameters below."
+    "privateInquiryMessage": "Rates are shared privately for each project. Write to the studio with your dates and scope, and we will reply within two working days."
   },
   "contact": {
-    "representationLabel": "Global Talent & Brand Partnerships",
-    "managerName": "Camille Laurent — Maison Vance Studio",
-    "bookingEmail": "partnerships@elenavance.com",
-    "pressEmail": "press@elenavance.com",
-    "phoneDisplay": "+44 20 7946 0821",
-    "giftingCityNote": "Courier & PR Gifting Studios: Paris (8e) • London (Mayfair) • Dubai (DIFC)"
+    "representationLabel": "Represented by Studio Sartori, Milan",
+    "managerName": "Giulia Sartori",
+    "bookingEmail": "giulia@studiosartori.example",
+    "pressEmail": "press@isabellamoretti.example",
+    "phoneDisplay": "+39 02 5550 0417",
+    "giftingCityNote": "Gifting and press samples to the studio in Milan (Brera). Please write before sending."
+  },
+  "expanded": {
+    "storyHeadline": "A slower, more considered kind of luxury.",
+    "storyParagraphs": [
+      "Isabella spent six years on the beauty desk of a Milan fashion monthly before she picked up her own camera. She still works like an editor: fewer posts, better light, and nothing she would not buy herself.",
+      "Her films are deliberately unhurried. A serum is shown at the end of a long day, not on a turntable; a hotel is shown at breakfast, not from a drone. Her audience, mostly women between 25 and 44, follows her for that restraint, and trusts the few things she recommends.",
+      "Today she works with a small circle of skincare houses, ateliers and independent hotels each year, usually over several seasons rather than one post."
+    ],
+    "pullQuote": "I only film what I would keep on my own shelf, wear for ten years, or fly back for.",
+    "values": [
+      {
+        "title": "Fewer, better",
+        "text": "Around twelve partnerships a year, so each one gets her full attention."
+      },
+      {
+        "title": "Natural light",
+        "text": "No ring lights or heavy filters. Products look the way they will at home."
+      },
+      {
+        "title": "Honest edits",
+        "text": "Every review is her own opinion, clearly marked as a partnership."
+      }
+    ],
+    "milestones": [
+      {
+        "year": "2019",
+        "title": "Leaves the beauty desk",
+        "text": "Starts the journal after six years as a magazine beauty editor."
+      },
+      {
+        "year": "2021",
+        "title": "First maison commission",
+        "text": "A fragrance launch film, later used in the brand's own boutiques."
+      },
+      {
+        "year": "2023",
+        "title": "100K readers",
+        "text": "Reaches 100,000 followers with no paid growth."
+      },
+      {
+        "year": "2024",
+        "title": "Milan Fashion Week",
+        "text": "Daily diary coverage of the women's shows, seen by 2.3M accounts."
+      },
+      {
+        "year": "2025",
+        "title": "The hotel series",
+        "text": "Launches 'Slow Weekends', a monthly series on independent hotels."
+      },
+      {
+        "year": "2026",
+        "title": "300K community",
+        "text": "Crosses 300,000 on Instagram and opens a studio in Brera."
+      }
+    ],
+    "extendedMetrics": [
+      {
+        "id": "reach-30",
+        "label": "Accounts reached, 30 days",
+        "value": "1.9M",
+        "note": "Instagram and TikTok"
+      },
+      {
+        "id": "story-views",
+        "label": "Average Story views",
+        "value": "38K",
+        "note": "12% of followers"
+      },
+      {
+        "id": "story-ctr",
+        "label": "Story link taps",
+        "value": "3.1%",
+        "note": "Per Story with a link"
+      },
+      {
+        "id": "carousel-reach",
+        "label": "Average carousel reach",
+        "value": "118K",
+        "note": "Ten-frame edits"
+      },
+      {
+        "id": "shares",
+        "label": "Shares per Reel",
+        "value": "2.6K",
+        "note": "Sent to a friend"
+      },
+      {
+        "id": "tiktok-views",
+        "label": "Average TikTok views",
+        "value": "71K",
+        "note": "96K followers"
+      },
+      {
+        "id": "watch-time",
+        "label": "Average watch time",
+        "value": "18s",
+        "note": "On 30–60s Reels"
+      },
+      {
+        "id": "tier1",
+        "label": "Audience in top-5 markets",
+        "value": "78%",
+        "note": "IT, UK, FR, US, UAE"
+      }
+    ],
+    "growthLabel": "Instagram followers, last 12 months",
+    "growth": [
+      {
+        "label": "Jan",
+        "value": 264000
+      },
+      {
+        "label": "Feb",
+        "value": 268000
+      },
+      {
+        "label": "Mar",
+        "value": 273000
+      },
+      {
+        "label": "Apr",
+        "value": 279000
+      },
+      {
+        "label": "May",
+        "value": 283000
+      },
+      {
+        "label": "Jun",
+        "value": 288000
+      },
+      {
+        "label": "Jul",
+        "value": 291000
+      },
+      {
+        "label": "Aug",
+        "value": 295000
+      },
+      {
+        "label": "Sep",
+        "value": 299000
+      },
+      {
+        "label": "Oct",
+        "value": 304000
+      },
+      {
+        "label": "Nov",
+        "value": 308000
+      },
+      {
+        "label": "Dec",
+        "value": 312000
+      }
+    ],
+    "growthNote": "Organic growth only. No giveaways, follow trains or paid followers.",
+    "testimonials": [
+      {
+        "id": "t-velluto",
+        "quote": "Every frame looked like our own campaign, yet it sounded like her. Our team still uses the film in boutiques.",
+        "name": "Chiara Valenti",
+        "role": "Head of Brand",
+        "brand": "Velluto Skin Atelier",
+        "avatar": ""
+      },
+      {
+        "id": "t-serenella",
+        "quote": "She understood the house in an afternoon. The booking code is still in use a year later.",
+        "name": "Marco Bellandi",
+        "role": "General Manager",
+        "brand": "Villa Serenella",
+        "avatar": ""
+      },
+      {
+        "id": "t-albane",
+        "quote": "She briefs like an editor and delivers like a production house. We have worked with her for four seasons.",
+        "name": "Anaïs Ferrer",
+        "role": "Communications Director",
+        "brand": "Maison Albane",
+        "avatar": ""
+      },
+      {
+        "id": "t-ferrandi",
+        "quote": "Calm, exact and on time. The coat sold out before the carousel had finished its first day.",
+        "name": "Lorenzo Ferrandi",
+        "role": "Creative Director",
+        "brand": "Casa Ferrandi",
+        "avatar": ""
+      }
+    ],
+    "process": [
+      {
+        "title": "Brief",
+        "text": "Send your product, dates and goals. Isabella replies within two working days."
+      },
+      {
+        "title": "Concept",
+        "text": "A one-page treatment with the story, shot list and timings for your approval."
+      },
+      {
+        "title": "Production",
+        "text": "Filmed in natural light in Milan or on location. One round of edits is included."
+      },
+      {
+        "title": "Publish",
+        "text": "Posted at her audience's peak hours, with Stories and a tracked link or code."
+      },
+      {
+        "title": "Report",
+        "text": "Full results at 7 and 30 days: reach, saves, clicks and code sales."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "How far ahead should we book?",
+        "answer": "Four to six weeks for most projects, eight weeks around fashion weeks and the holiday season."
+      },
+      {
+        "question": "Do you accept gifted products?",
+        "answer": "Gifts are welcome but never guarantee coverage. Write to the studio before sending."
+      },
+      {
+        "question": "Can we use the content in our ads?",
+        "answer": "Yes. Paid usage is licensed per project; see the add-ons for three- and twelve-month terms."
+      },
+      {
+        "question": "Do you travel for hotel stays?",
+        "answer": "Yes, across Europe and the Gulf. Travel and accommodation are covered by the partner."
+      },
+      {
+        "question": "Which languages do you post in?",
+        "answer": "English and Italian. Captions and Stories can be written in either, or both."
+      }
+    ],
+    "recognition": [
+      "Rivista Lusso, 'Ten voices of quiet luxury', 2025",
+      "Milan Digital Week, speaker on slow content, 2025",
+      "Hotel Journal Awards, Best Hotel Storyteller, shortlist 2026",
+      "Beauty desk alumna, six years at a Milan fashion monthly"
+    ],
+    "contentWall": [
+      {
+        "id": "wall-1",
+        "image": "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=900&q=80",
+        "imageAlt": "A pearl necklace resting in an open burgundy jewellery box",
+        "instagramUrl": "",
+        "caption": "Atelier · Pearls, worn every day"
+      },
+      {
+        "id": "wall-2",
+        "image": "https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=900&q=80",
+        "imageAlt": "A classic hotel suite with a linen sofa, red cushions and tall windows",
+        "instagramUrl": "",
+        "caption": "Stays · Hôtel Lisière, Paris"
+      },
+      {
+        "id": "wall-3",
+        "image": "https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=900&q=80",
+        "imageAlt": "Hands opening a small amber bottle of facial oil",
+        "instagramUrl": "",
+        "caption": "Skin · The evening oil"
+      },
+      {
+        "id": "wall-4",
+        "image": "https://images.unsplash.com/photo-1558769132-cb1aea458c5e?auto=format&fit=crop&w=900&q=80",
+        "imageAlt": "A rail of cream, camel and brown knitwear beside dried pampas grass",
+        "instagramUrl": "",
+        "caption": "Atelier · The winter capsule"
+      },
+      {
+        "id": "wall-5",
+        "image": "https://images.unsplash.com/photo-1445019980597-93fa8acb246c?auto=format&fit=crop&w=900&q=80",
+        "imageAlt": "A sunlit hotel terrace with loungers overlooking mountains",
+        "instagramUrl": "",
+        "caption": "Stays · Morning on the terrace"
+      },
+      {
+        "id": "wall-6",
+        "image": "https://images.unsplash.com/photo-1485968579580-b6d095142e6e?auto=format&fit=crop&w=900&q=80",
+        "imageAlt": "A woman in a checked wool coat walking down a city street",
+        "instagramUrl": "",
+        "caption": "Atelier · Milan, between shows"
+      },
+      {
+        "id": "wall-7",
+        "image": "https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=900&q=80",
+        "imageAlt": "A white pump bottle, folded towels and pink tulips in a spa",
+        "instagramUrl": "",
+        "caption": "Skin · Spa day, at home"
+      },
+      {
+        "id": "wall-8",
+        "image": "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=900&q=80",
+        "imageAlt": "A fine gold necklace with a crescent pendant in warm light",
+        "instagramUrl": "",
+        "caption": "Atelier · Ricci Orafi, the crescent"
+      },
+      {
+        "id": "wall-9",
+        "image": "https://images.unsplash.com/photo-1600334129128-685c5582fd35?auto=format&fit=crop&w=900&q=80",
+        "imageAlt": "A hot-stone massage in a softly lit spa",
+        "instagramUrl": "",
+        "caption": "Stays · The thermal ritual"
+      }
+    ]
   }
 }

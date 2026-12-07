@@ -1,0 +1,206 @@
+/*
+ * Motion kit styles (src/motion). Each design tunes its personality with these variables,
+ * scoped to html[data-template="<id>"]:
+ *   --reveal-distance  travel for fade-up / slide-*        (default 24px)
+ *   --reveal-duration  length of one reveal                (default 700ms)
+ *   --reveal-ease      timing function                     (default easeOutExpo-ish)
+ *   --reveal-scale     start scale for scale-in            (default .96)
+ *   --reveal-blur      start blur for blur-in              (default 10px)
+ *   --reveal-stagger   gap between staggered children      (default 70ms)
+ *   --marquee-duration / --marquee-gap / --marquee-justify, --scroll-progress-color / --scroll-progress-height
+ *
+ * SAFETY CONTRACT (tested in tests/motion.test.ts): every hidden/start state lives inside the
+ * single MOTION-GATE block below. It only matches on screen, with no reduced-motion preference,
+ * when JS added html.js-motion and data-motion is not "off". Print, PDF, OG image, reduced
+ * motion and no-JS therefore always render the final state, with no !important fights.
+ * Reveal only touches opacity, translate, scale, clip-path and filter, never `transform`.
+ */
+
+:root {
+  --reveal-distance: 24px;
+  --reveal-duration: 700ms;
+  --reveal-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --reveal-scale: 0.96;
+  --reveal-blur: 10px;
+  --reveal-stagger: 70ms;
+}
+
+[data-reveal] {
+  --reveal-delay: 0ms;
+}
+[data-reveal-group] > * {
+  --reveal-i: 0;
+}
+[data-reveal-group] > :nth-child(2) { --reveal-i: 1; }
+[data-reveal-group] > :nth-child(3) { --reveal-i: 2; }
+[data-reveal-group] > :nth-child(4) { --reveal-i: 3; }
+[data-reveal-group] > :nth-child(5) { --reveal-i: 4; }
+[data-reveal-group] > :nth-child(6) { --reveal-i: 5; }
+[data-reveal-group] > :nth-child(7) { --reveal-i: 6; }
+[data-reveal-group] > :nth-child(8) { --reveal-i: 7; }
+[data-reveal-group] > :nth-child(9) { --reveal-i: 8; }
+[data-reveal-group] > :nth-child(10) { --reveal-i: 9; }
+[data-reveal-group] > :nth-child(11) { --reveal-i: 10; }
+[data-reveal-group] > :nth-child(n + 12) { --reveal-i: 11; }
+
+/* ---- CountUp: the real value reserves the width; the moving frame sits on top. ---- */
+.count-up {
+  display: inline-grid;
+  font-variant-numeric: tabular-nums;
+}
+.count-up > * {
+  grid-area: 1 / 1;
+}
+.count-up.is-counting > .count-up__final {
+  opacity: 0;
+}
+.count-up__frame {
+  pointer-events: none;
+}
+
+/* ---- Marquee: static wrapped row by default (no-JS, print, reduced motion). ---- */
+.marquee {
+  --marquee-duration: 30s;
+  --marquee-gap: 2.5rem;
+  position: relative;
+  overflow: hidden;
+}
+.marquee__track,
+.marquee__group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--marquee-gap);
+}
+.marquee__group {
+  justify-content: var(--marquee-justify, center);
+  flex: 1 1 auto;
+}
+.marquee__clone {
+  display: none;
+}
+.marquee__toggle {
+  display: none;
+  margin: 0.5rem 0 0 auto;
+  font: inherit;
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.125rem 0.5rem;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  background: var(--bg-canvas);
+  color: inherit;
+  opacity: 0.75;
+}
+.marquee__toggle:focus-visible {
+  opacity: 1;
+}
+
+/* ---- Scroll progress, parallax, tilt ---- */
+.scroll-progress {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 60;
+  height: var(--scroll-progress-height, 3px);
+  background: var(--scroll-progress-color, var(--accent-wine, var(--accent-bronze)));
+  transform-origin: 0 50%;
+  scale: var(--scroll-progress, 0) 1;
+  pointer-events: none;
+}
+.tilt-card {
+  transform: perspective(900px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  transform-style: preserve-3d;
+}
+
+/* ===== MOTION-GATE: the only place hidden/start states and animations may live. ===== */
+@media screen and (prefers-reduced-motion: no-preference) {
+  html.js-motion:not([data-motion='off']) :is([data-reveal], [data-reveal-group] > *) {
+    transition-property: opacity, translate, scale, clip-path, filter;
+    transition-duration: var(--reveal-duration);
+    transition-timing-function: var(--reveal-ease);
+    transition-delay: var(--reveal-delay);
+  }
+  html.js-motion:not([data-motion='off']) [data-reveal-group] > * {
+    transition-delay: calc(var(--reveal-base, 0ms) + var(--reveal-stagger) * var(--reveal-i));
+  }
+
+  html.js-motion:not([data-motion='off']) [data-reveal]:not(.is-revealed),
+  html.js-motion:not([data-motion='off']) [data-reveal-group]:not(.is-revealed) > * {
+    opacity: 0;
+  }
+  html.js-motion:not([data-motion='off']) :is([data-reveal='fade-up']:not(.is-revealed), [data-reveal-group='fade-up']:not(.is-revealed) > *) {
+    translate: 0 var(--reveal-distance);
+  }
+  html.js-motion:not([data-motion='off']) :is([data-reveal='slide-left']:not(.is-revealed), [data-reveal-group='slide-left']:not(.is-revealed) > *) {
+    translate: var(--reveal-distance) 0;
+  }
+  html.js-motion:not([data-motion='off']) :is([data-reveal='slide-right']:not(.is-revealed), [data-reveal-group='slide-right']:not(.is-revealed) > *) {
+    translate: calc(var(--reveal-distance) * -1) 0;
+  }
+  html.js-motion:not([data-motion='off']) :is([data-reveal='scale-in']:not(.is-revealed), [data-reveal-group='scale-in']:not(.is-revealed) > *) {
+    scale: var(--reveal-scale);
+  }
+  html.js-motion:not([data-motion='off']) :is([data-reveal='blur-in']:not(.is-revealed), [data-reveal-group='blur-in']:not(.is-revealed) > *) {
+    filter: blur(var(--reveal-blur));
+  }
+  html.js-motion:not([data-motion='off']) :is([data-reveal='mask-up']:not(.is-revealed), [data-reveal-group='mask-up']:not(.is-revealed) > *) {
+    opacity: 1;
+    clip-path: inset(100% 0 0 0);
+    translate: 0 0.35em;
+  }
+  html.js-motion:not([data-motion='off']) :is([data-reveal='mask-up'], [data-reveal-group='mask-up'] > *) {
+    clip-path: inset(0 0 0 0);
+  }
+
+  html.js-motion:not([data-motion='off']) .marquee__track {
+    flex-wrap: nowrap;
+    width: max-content;
+    animation: marquee-scroll var(--marquee-duration) linear infinite;
+  }
+  html.js-motion:not([data-motion='off']) .marquee__group {
+    flex-wrap: nowrap;
+    flex: none;
+  }
+  html.js-motion:not([data-motion='off']) .marquee__clone {
+    display: flex;
+  }
+  html.js-motion:not([data-motion='off']) .marquee__toggle {
+    display: block;
+  }
+  html.js-motion:not([data-motion='off']) .marquee[data-reverse] .marquee__track {
+    animation-direction: reverse;
+  }
+  html.js-motion:not([data-motion='off']) :is(.marquee:hover, .marquee:focus-within, .marquee[data-paused]) .marquee__track {
+    animation-play-state: paused;
+  }
+
+  html.js-motion:not([data-motion='off']) .tilt-card {
+    transition: transform 400ms var(--reveal-ease);
+  }
+
+  @keyframes marquee-scroll {
+    to {
+      translate: calc(-50% - var(--marquee-gap) / 2) 0;
+    }
+  }
+}
+/* ===== /MOTION-GATE ===== */
+
+@media print {
+  .count-up__frame,
+  .scroll-progress,
+  .marquee__clone,
+  .marquee__toggle {
+    display: none !important;
+  }
+  .count-up > .count-up__final {
+    opacity: 1 !important;
+  }
+  .parallax {
+    translate: none !important;
+  }
+  .tilt-card {
+    transform: none !important;
+  }
+}

@@ -22,11 +22,38 @@ export default {
         hairline: 'var(--border-hairline)',
         bronze: 'var(--accent-bronze)',
         contrast: 'var(--accent-contrast)',
+        // Wine palette roles (src/templates/palettes.css). Hex vars: use color-mix() for alpha, not /50.
+        wine: {
+          DEFAULT: 'var(--wine)',
+          deep: 'var(--wine-deep)',
+          mid: 'var(--wine-mid)',
+          accent: 'var(--accent-wine)',
+        },
+        blush: 'var(--blush)',
+        cream: 'var(--cream)',
+        'ink-wine': {
+          DEFAULT: 'var(--ink-wine)',
+          soft: 'var(--ink-wine-soft)',
+        },
+        'on-wine': {
+          DEFAULT: 'var(--on-wine)',
+          soft: 'var(--on-wine-soft)',
+        },
       },
       fontFamily: {
         serif: ['var(--font-serif)'],
         sans: ['var(--font-sans)'],
         mono: ['var(--font-mono)'],
+        display: ['var(--font-display)'],
+        script: ['var(--font-script)'],
+        numeric: ['var(--font-numeric)'],
+      },
+      transitionTimingFunction: {
+        'out-expo': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        reveal: 'var(--reveal-ease)',
+      },
+      maxWidth: {
+        a4: '182mm',
       },
     },
   },

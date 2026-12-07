@@ -25,6 +25,11 @@ export interface TreeEditorProps {
   imageChoices: string[];
   /** Paths to leave out of the editor (e.g. the design id and other designs' extra fields). */
   isHidden?: (path: (string | number)[]) => boolean;
+  /**
+   * Example kits (e.g. the published kit and the designs' sample kits) used to shape a new
+   * item when a list is empty, so "Add another" always adds the right kind of entry.
+   */
+  itemSamples?: Json[];
 }
 
 /** Props of the image manager (ImageManager.tsx). */
