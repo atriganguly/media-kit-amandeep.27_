@@ -396,9 +396,11 @@ html[data-template='hearth'] body {
 [data-template='hearth'] .hh-hero__title--front .hh-hero__script {
   visibility: hidden;
 }
+/* Over the portrait the name stays see-through but filled enough to read; elsewhere this
+   layer sits on the same solid letters, so the tint does not show. */
 [data-template='hearth'] .hh-hero__title--front .hh-hero__name-inner {
-  color: transparent;
-  -webkit-text-stroke: max(1px, calc(var(--name-size) * 0.011)) var(--on-wine);
+  color: color-mix(in srgb, var(--on-wine) 58%, transparent);
+  -webkit-text-stroke: max(1px, calc(var(--name-size) * 0.014)) var(--on-wine);
 }
 [data-template='hearth'] .hh-hero__portrait {
   grid-area: 1 / 1;
@@ -628,8 +630,9 @@ html[data-template='hearth'] body {
   visibility: hidden;
 }
 [data-template='hearth'] .hh-about .hh-about__ghost .hh-head__title {
-  color: transparent;
-  -webkit-text-stroke: max(1px, calc(var(--hh-size) * 0.014)) var(--wine);
+  color: var(--wine);
+  -webkit-text-stroke: max(1px, calc(var(--hh-size) * 0.022)) var(--hh-paper);
+  paint-order: stroke fill;
 }
 [data-template='hearth'] .hh-about__portrait {
   grid-area: 1 / 1;
