@@ -1833,3 +1833,17 @@ html[data-template='hearth'] body {
     visibility: hidden;
   }
 }
+
+/* The SVG noise rasterises into huge bitmaps in the PDF (~19 MB); print uses the flat tint only. */
+@media print {
+  html[data-template='hearth'] {
+    --hh-texture: linear-gradient(transparent, transparent);
+    --hh-grain: linear-gradient(transparent, transparent);
+  }
+  html[data-template='hearth'] .hh-root {
+    background: var(--wine-deep);
+  }
+  html[data-template='hearth'] .hh-root * {
+    box-shadow: none !important;
+  }
+}

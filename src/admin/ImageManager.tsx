@@ -155,7 +155,7 @@ export function ImageManager(props: ImageManagerProps) {
             />
           </label>
           <p className="text-xs text-ink-secondary">
-            Max 2 MB · JPG, PNG, WebP, AVIF or GIF. New photos go live when you press Go live.
+            Max 2 MB · JPG, PNG, WebP, AVIF or GIF. JPG photos keep your PDF small. New photos go live when you press Go live.
           </p>
           {busy && <p className="text-xs text-ink-secondary">Adding images…</p>}
         </div>

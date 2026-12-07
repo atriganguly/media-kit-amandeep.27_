@@ -27,7 +27,7 @@
       "Tokyo",
       "Los Angeles"
     ],
-    "heroPortraitUrl": "https://images.unsplash.com/photo-1534751516642-a1af1ef26a56?auto=format&fit=crop&w=1000&h=1250&q=80",
+    "heroPortraitUrl": "https://images.unsplash.com/photo-1534751516642-a1af1ef26a56?fm=jpg&fit=crop&w=1000&h=1250&q=80",
     "heroPortraitAlt": "Ji-woo Han in a pink top, looking straight at the camera"
   },
   "verticals": [
@@ -224,7 +224,7 @@
       "brandName": "Hopsim",
       "campaignTitle": "Online before the plane stops",
       "deliverablesSummary": "3 TikToks · 1 Reel · 5 Story frames with code",
-      "heroImage": "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=900&h=1600&q=80",
+      "heroImage": "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?fm=jpg&fit=crop&w=900&h=1600&q=80",
       "imageAlt": "Plane wing above the clouds at sunset",
       "summary": "A 3-part series on landing in Tokyo, Osaka and Taipei with a travel eSIM set up in 30 seconds. Each video ended on a live speed test and a swipe-up code.",
       "metrics": [
@@ -250,7 +250,7 @@
       "brandName": "Dewlab",
       "campaignTitle": "The 14-hour flight skin reset",
       "deliverablesSummary": "1 Reel · 1 carousel · 30-day paid usage",
-      "heroImage": "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=900&h=1600&q=80",
+      "heroImage": "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?fm=jpg&fit=crop&w=900&h=1600&q=80",
       "imageAlt": "Woman relaxing with a clay face mask during a skincare routine",
       "summary": "A before-and-after carry-on routine filmed on a real Seoul to Los Angeles flight. The carousel turned it into a 5-step checklist people saved for their next trip.",
       "metrics": [
@@ -276,7 +276,7 @@
       "brandName": "Lumo Audio",
       "campaignTitle": "Ordering in Osaka without speaking Japanese",
       "deliverablesSummary": "2 TikToks · 1 YouTube Short · launch-day Story set",
-      "heroImage": "https://images.unsplash.com/photo-1606220945770-b5b6c2c55bf1?auto=format&fit=crop&w=900&h=1600&q=80",
+      "heroImage": "https://images.unsplash.com/photo-1606220945770-b5b6c2c55bf1?fm=jpg&fit=crop&w=900&h=1600&q=80",
       "imageAlt": "Wireless earbuds and their charging case on a red and blue background",
       "summary": "Real-time translation earbuds tested in a tiny Osaka izakaya, a train ticket office and a hair salon. No script, just the earbuds and a lot of nervous laughing.",
       "metrics": [
@@ -707,70 +707,70 @@
     "contentWall": [
       {
         "id": "wall-1",
-        "image": "https://images.unsplash.com/photo-1538485399081-7191377e8241?auto=format&fit=crop&w=720&h=1280&q=75",
+        "image": "https://images.unsplash.com/photo-1538485399081-7191377e8241?fm=jpg&fit=crop&w=720&h=1280&q=75",
         "imageAlt": "Neon shop signs stacked up a narrow Seoul street at night",
         "instagramUrl": "",
         "caption": "Seoul after midnight · 1.4M views"
       },
       {
         "id": "wall-2",
-        "image": "https://images.unsplash.com/photo-1527631746610-bca00a040d60?auto=format&fit=crop&w=720&h=1280&q=75",
+        "image": "https://images.unsplash.com/photo-1527631746610-bca00a040d60?fm=jpg&fit=crop&w=720&h=1280&q=75",
         "imageAlt": "Woman with a backpack walking down a narrow old-town lane",
         "instagramUrl": "",
         "caption": "One carry-on, 10 days · 890K views"
       },
       {
         "id": "wall-3",
-        "image": "https://images.unsplash.com/photo-1554797589-7241bb691973?auto=format&fit=crop&w=720&h=1280&q=75",
+        "image": "https://images.unsplash.com/photo-1554797589-7241bb691973?fm=jpg&fit=crop&w=720&h=1280&q=75",
         "imageAlt": "Paper lanterns glowing above a crowded alley of small restaurants",
         "instagramUrl": "",
         "caption": "Osaka izakaya test · 3.1M views"
       },
       {
         "id": "wall-4",
-        "image": "https://images.unsplash.com/photo-1513097633097-329a3a64e0d4?auto=format&fit=crop&w=720&h=1280&q=75",
+        "image": "https://images.unsplash.com/photo-1513097633097-329a3a64e0d4?fm=jpg&fit=crop&w=720&h=1280&q=75",
         "imageAlt": "Young woman with long dark hair smiling outdoors in soft light",
         "instagramUrl": "",
         "caption": "Get ready to fly · 640K views"
       },
       {
         "id": "wall-5",
-        "image": "https://images.unsplash.com/photo-1542051841857-5f90071e7989?auto=format&fit=crop&w=720&h=1280&q=75",
+        "image": "https://images.unsplash.com/photo-1542051841857-5f90071e7989?fm=jpg&fit=crop&w=720&h=1280&q=75",
         "imageAlt": "Busy Tokyo crossing lit by big screens at night",
         "instagramUrl": "",
         "caption": "Tokyo eSIM test · 2.3M views"
       },
       {
         "id": "wall-6",
-        "image": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=720&h=1280&q=75",
+        "image": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?fm=jpg&fit=crop&w=720&h=1280&q=75",
         "imageAlt": "Black over-ear headphones on a bright yellow background",
         "instagramUrl": "",
         "caption": "Noise-cancelling, ranked · 510K views"
       },
       {
         "id": "wall-7",
-        "image": "https://images.unsplash.com/photo-1601621915196-2621bfb0cd6e?auto=format&fit=crop&w=720&h=1280&q=75",
+        "image": "https://images.unsplash.com/photo-1601621915196-2621bfb0cd6e?fm=jpg&fit=crop&w=720&h=1280&q=75",
         "imageAlt": "Stream running between high-rise buildings in central Seoul at golden hour",
         "instagramUrl": "",
         "caption": "Free things to do in Seoul · 1.1M views"
       },
       {
         "id": "wall-8",
-        "image": "https://images.unsplash.com/photo-1578637387939-43c525550085?auto=format&fit=crop&w=720&h=1280&q=75",
+        "image": "https://images.unsplash.com/photo-1578637387939-43c525550085?fm=jpg&fit=crop&w=720&h=1280&q=75",
         "imageAlt": "Snow-capped Mount Fuji at dusk",
         "instagramUrl": "",
         "caption": "Fuji day trip by rail · 760K views"
       },
       {
         "id": "wall-9",
-        "image": "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=720&h=1280&q=75",
+        "image": "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?fm=jpg&fit=crop&w=720&h=1280&q=75",
         "imageAlt": "Hands gesturing next to a laptop and notebook on a desk",
         "instagramUrl": "",
         "caption": "AI apps that plan my trips · 930K views"
       },
       {
         "id": "wall-10",
-        "image": "https://images.unsplash.com/photo-1546874177-9e664107314e?auto=format&fit=crop&w=720&h=1280&q=75",
+        "image": "https://images.unsplash.com/photo-1546874177-9e664107314e?fm=jpg&fit=crop&w=720&h=1280&q=75",
         "imageAlt": "Seoul city lights at night seen from a hill",
         "instagramUrl": "",
         "caption": "Where to watch the city glow · 580K views"

@@ -27,7 +27,7 @@
       "Mexico City",
       "Spanish & English"
     ],
-    "heroPortraitUrl": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=1000&q=80",
+    "heroPortraitUrl": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?fm=jpg&fit=crop&w=1000&q=80",
     "heroPortraitAlt": "Valentina Ríos smiling in a red top"
   },
   "verticals": [
@@ -224,7 +224,7 @@
       "brandName": "Molino Dorado",
       "campaignTitle": "Masa Mondays",
       "deliverablesSummary": "6 recipe Reels, 6 Pinterest pins, a printable recipe card and weekly Stories",
-      "heroImage": "https://images.unsplash.com/photo-1551504734-5ee1c4a1479b?auto=format&fit=crop&w=1100&q=80",
+      "heroImage": "https://images.unsplash.com/photo-1551504734-5ee1c4a1479b?fm=jpg&fit=crop&w=1100&q=80",
       "imageAlt": "Plate of tacos with salsa on a pale blue wooden table",
       "summary": "A six-week series turning one bag of masa into six weeknight dinners. Every Reel ended with a printable recipe card and a store finder, so saves turned into shopping lists.",
       "metrics": [
@@ -250,7 +250,7 @@
       "brandName": "Casa Talavera",
       "campaignTitle": "The Sunday Table",
       "deliverablesSummary": "3 tablescape carousels, 2 Reels, a live dinner in Stories and a holiday gift guide",
-      "heroImage": "https://images.unsplash.com/photo-1481931098730-318b6f776db0?auto=format&fit=crop&w=1100&q=80",
+      "heroImage": "https://images.unsplash.com/photo-1481931098730-318b6f776db0?fm=jpg&fit=crop&w=1100&q=80",
       "imageAlt": "Overhead view of plates of pasta and red wine on a white tablecloth",
       "summary": "A Día de Muertos dinner for twelve, set entirely with the new hand-painted collection. Each carousel tagged every plate, glass and runner on the table.",
       "metrics": [
@@ -276,7 +276,7 @@
       "brandName": "Brasa Cookware",
       "campaignTitle": "One-Pan Sobremesa",
       "deliverablesSummary": "4 Reels, 90 days of paid usage from my handle and a discount code",
-      "heroImage": "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1100&q=80",
+      "heroImage": "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?fm=jpg&fit=crop&w=1100&q=80",
       "imageAlt": "Candlelit dinner table with plated food and wine glasses",
       "summary": "Four one-pan dinners cooked, served and cleaned up in the same enamel braiser. We ran the best Reel as a paid ad from my account for 90 days.",
       "metrics": [
@@ -580,70 +580,70 @@
     "contentWall": [
       {
         "id": "wall-1",
-        "image": "https://images.unsplash.com/photo-1565299585323-38d6b0865b47?auto=format&fit=crop&w=800&q=80",
+        "image": "https://images.unsplash.com/photo-1565299585323-38d6b0865b47?fm=jpg&fit=crop&w=800&q=80",
         "imageAlt": "Hands squeezing lime over a tray of tacos",
         "instagramUrl": "",
         "caption": "Taco night, the easy way"
       },
       {
         "id": "wall-2",
-        "image": "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=800&q=80",
+        "image": "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?fm=jpg&fit=crop&w=800&q=80",
         "imageAlt": "Overhead view of grilled skewers, peppers and salsas",
         "instagramUrl": "",
         "caption": "Sunday asado for twelve"
       },
       {
         "id": "wall-3",
-        "image": "https://images.unsplash.com/photo-1517686469429-8bdb88b9f907?auto=format&fit=crop&w=800&q=80",
+        "image": "https://images.unsplash.com/photo-1517686469429-8bdb88b9f907?fm=jpg&fit=crop&w=800&q=80",
         "imageAlt": "Hands kneading dough on a floured counter",
         "instagramUrl": "",
         "caption": "Pan de muerto, step by step"
       },
       {
         "id": "wall-4",
-        "image": "https://images.unsplash.com/photo-1547573854-74d2a71d0826?auto=format&fit=crop&w=800&q=80",
+        "image": "https://images.unsplash.com/photo-1547573854-74d2a71d0826?fm=jpg&fit=crop&w=800&q=80",
         "imageAlt": "Friends reaching for shared plates on a wooden table",
         "instagramUrl": "",
         "caption": "Supper club, Roma Norte"
       },
       {
         "id": "wall-5",
-        "image": "https://images.unsplash.com/photo-1528712306091-ed0763094c98?auto=format&fit=crop&w=800&q=80",
+        "image": "https://images.unsplash.com/photo-1528712306091-ed0763094c98?fm=jpg&fit=crop&w=800&q=80",
         "imageAlt": "Stirring a pan of rice on the stove by a window",
         "instagramUrl": "",
         "caption": "Arroz rojo, weeknight edition"
       },
       {
         "id": "wall-6",
-        "image": "https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=800&q=80",
+        "image": "https://images.unsplash.com/photo-1551024709-8f23befc6f87?fm=jpg&fit=crop&w=800&q=80",
         "imageAlt": "Three colourful drinks lined up on a bar",
         "instagramUrl": "",
         "caption": "Aguas frescas bar"
       },
       {
         "id": "wall-7",
-        "image": "https://images.unsplash.com/photo-1493770348161-369560ae357d?auto=format&fit=crop&w=800&q=80",
+        "image": "https://images.unsplash.com/photo-1493770348161-369560ae357d?fm=jpg&fit=crop&w=800&q=80",
         "imageAlt": "Overhead breakfast spread with fruit, bowls and coffee",
         "instagramUrl": "",
         "caption": "Slow Saturday breakfast"
       },
       {
         "id": "wall-8",
-        "image": "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=800&q=80",
+        "image": "https://images.unsplash.com/photo-1509440159596-0249088772ff?fm=jpg&fit=crop&w=800&q=80",
         "imageAlt": "Rustic loaves of bread with wheat stalks",
         "instagramUrl": "",
         "caption": "Weekend baking"
       },
       {
         "id": "wall-9",
-        "image": "https://images.unsplash.com/photo-1592417817098-8fd3d9eb14a5?auto=format&fit=crop&w=800&q=80",
+        "image": "https://images.unsplash.com/photo-1592417817098-8fd3d9eb14a5?fm=jpg&fit=crop&w=800&q=80",
         "imageAlt": "Tomato and bread salad on a white plate in sunlight",
         "instagramUrl": "",
         "caption": "Market tomatoes, three ways"
       },
       {
         "id": "wall-10",
-        "image": "https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=800&q=80",
+        "image": "https://images.unsplash.com/photo-1565958011703-44f9829ba187?fm=jpg&fit=crop&w=800&q=80",
         "imageAlt": "Slice of layered raspberry cake on a dark plate",
         "instagramUrl": "",
         "caption": "Tres leches, berry season"

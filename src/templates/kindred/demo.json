@@ -28,7 +28,7 @@
       "Dubai",
       "Chennai"
     ],
-    "heroPortraitUrl": "https://images.unsplash.com/photo-1548142813-c348350df52b?auto=format&fit=crop&w=1000&q=80",
+    "heroPortraitUrl": "https://images.unsplash.com/photo-1548142813-c348350df52b?fm=jpg&fit=crop&w=1000&q=80",
     "heroPortraitAlt": "Priya laughing outdoors in a patterned blouse, warm evening light"
   },
   "verticals": [
@@ -231,7 +231,7 @@
       "brandName": "Little Harvest Foods",
       "campaignTitle": "The 20-minute tiffin series",
       "deliverablesSummary": "4 Reels, 2 carousels, 3 Story sets with trial-pack codes",
-      "heroImage": "https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=1200&q=80",
+      "heroImage": "https://images.unsplash.com/photo-1556910103-1c02745aae4d?fm=jpg&fit=crop&w=1200&q=80",
       "imageAlt": "A family cooking together in a bright kitchen",
       "summary": "A school-term series built around the brand's millet trial packs: one honest weekday tiffin per Reel, with a printable weekly planner in the carousel.",
       "metrics": [
@@ -257,7 +257,7 @@
       "brandName": "Softnest Baby",
       "campaignTitle": "Bedtime, without the battle",
       "deliverablesSummary": "1 YouTube integration, 3 Reels, 30-day paid usage",
-      "heroImage": "https://images.unsplash.com/photo-1555252333-9f8e92e65df9?auto=format&fit=crop&w=1200&q=80",
+      "heroImage": "https://images.unsplash.com/photo-1555252333-9f8e92e65df9?fm=jpg&fit=crop&w=1200&q=80",
       "imageAlt": "A baby's feet peeking out from a soft white blanket",
       "summary": "A calm, no-faces bedtime routine for toddlers using the brand's organic sleep range, told over one week and answered live in Stories.",
       "metrics": [
@@ -283,7 +283,7 @@
       "brandName": "Dew & Dusk Skincare",
       "campaignTitle": "Ten minutes that are mine",
       "deliverablesSummary": "2 Reels, 1 carousel, Story try-on with swipe-up",
-      "heroImage": "https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=1200&q=80",
+      "heroImage": "https://images.unsplash.com/photo-1515377905703-c4788e51af15?fm=jpg&fit=crop&w=1200&q=80",
       "imageAlt": "A hand holding a serum dropper bottle in soft light",
       "summary": "A morning routine for mums with ten minutes to spare, filmed during the school run rush and paired with an honest four-week skin diary.",
       "metrics": [
@@ -503,7 +503,7 @@
         "name": "Anjali Mehta",
         "role": "Brand Manager",
         "brand": "Little Harvest Foods",
-        "avatar": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=300&q=80"
+        "avatar": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?fm=jpg&fit=crop&w=300&q=80"
       },
       {
         "id": "t-hannah",
@@ -511,7 +511,7 @@
         "name": "Hannah Okafor",
         "role": "Head of Community",
         "brand": "Softnest Baby",
-        "avatar": "https://images.unsplash.com/photo-1619895862022-09114b41f16f?auto=format&fit=crop&w=300&q=80"
+        "avatar": "https://images.unsplash.com/photo-1619895862022-09114b41f16f?fm=jpg&fit=crop&w=300&q=80"
       },
       {
         "id": "t-ritu",
@@ -519,7 +519,7 @@
         "name": "Ritu Sharma",
         "role": "Marketing Lead",
         "brand": "Tidyhaus",
-        "avatar": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=300&q=80"
+        "avatar": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?fm=jpg&fit=crop&w=300&q=80"
       }
     ],
     "process": [
@@ -574,63 +574,63 @@
     "contentWall": [
       {
         "id": "wall-1",
-        "image": "https://images.unsplash.com/photo-1466637574441-749b8f19452f?auto=format&fit=crop&w=900&q=80",
+        "image": "https://images.unsplash.com/photo-1466637574441-749b8f19452f?fm=jpg&fit=crop&w=900&q=80",
         "imageAlt": "Vegetables, eggs and herbs on a wooden chopping board",
         "instagramUrl": "",
         "caption": "Tiffin prep, Sunday night"
       },
       {
         "id": "wall-2",
-        "image": "https://images.unsplash.com/photo-1476703993599-0035a21b17a9?auto=format&fit=crop&w=900&q=80",
+        "image": "https://images.unsplash.com/photo-1476703993599-0035a21b17a9?fm=jpg&fit=crop&w=900&q=80",
         "imageAlt": "A mother reading to two small children on a sofa",
         "instagramUrl": "",
         "caption": "Story time, three languages"
       },
       {
         "id": "wall-3",
-        "image": "https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=900&q=80",
+        "image": "https://images.unsplash.com/photo-1585937421612-70a008356fbe?fm=jpg&fit=crop&w=900&q=80",
         "imageAlt": "Bowls of curry and rice on a table seen from above",
         "instagramUrl": "",
         "caption": "Festive thali, made easy"
       },
       {
         "id": "wall-4",
-        "image": "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=900&q=80",
+        "image": "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?fm=jpg&fit=crop&w=900&q=80",
         "imageAlt": "A woman in a yoga pose silhouetted against a sunset",
         "instagramUrl": "",
         "caption": "Ten minutes, just for me"
       },
       {
         "id": "wall-5",
-        "image": "https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?auto=format&fit=crop&w=900&q=80",
+        "image": "https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?fm=jpg&fit=crop&w=900&q=80",
         "imageAlt": "A toddler playing with toys on a white floor",
         "instagramUrl": "",
         "caption": "Play corner reset"
       },
       {
         "id": "wall-6",
-        "image": "https://images.unsplash.com/photo-1504754524776-8f4f37790ca0?auto=format&fit=crop&w=900&q=80",
+        "image": "https://images.unsplash.com/photo-1504754524776-8f4f37790ca0?fm=jpg&fit=crop&w=900&q=80",
         "imageAlt": "A table of breakfast plates, waffles and fruit",
         "instagramUrl": "",
         "caption": "Weekend brunch for six"
       },
       {
         "id": "wall-7",
-        "image": "https://images.unsplash.com/photo-1531983412531-1f49a365ffed?auto=format&fit=crop&w=900&q=80",
+        "image": "https://images.unsplash.com/photo-1531983412531-1f49a365ffed?fm=jpg&fit=crop&w=900&q=80",
         "imageAlt": "A mother hugging her child by the sea",
         "instagramUrl": "",
         "caption": "Holiday mornings"
       },
       {
         "id": "wall-8",
-        "image": "https://images.unsplash.com/photo-1556228453-efd6c1ff04f6?auto=format&fit=crop&w=900&q=80",
+        "image": "https://images.unsplash.com/photo-1556228453-efd6c1ff04f6?fm=jpg&fit=crop&w=900&q=80",
         "imageAlt": "A calm living room with a sofa, plants and soft light",
         "instagramUrl": "",
         "caption": "The calm-room edit"
       },
       {
         "id": "wall-9",
-        "image": "https://images.unsplash.com/photo-1543342384-1f1350e27861?auto=format&fit=crop&w=900&q=80",
+        "image": "https://images.unsplash.com/photo-1543342384-1f1350e27861?fm=jpg&fit=crop&w=900&q=80",
         "imageAlt": "Parents holding their newborn by a window",
         "instagramUrl": "",
         "caption": "Where it all began"

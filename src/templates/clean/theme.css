@@ -1746,6 +1746,12 @@ html[data-template="clean"] .cl-closing__qr {
 }
 
 /* ---------- Print ---------- */
+/* Named page so the oat colour covers the paper margins too (colour mirrors --cl-oat). */
+@page cl-sheet {
+  size: A4 portrait;
+  margin: 12mm 14mm 14mm 14mm;
+  background: #f5f0e8;
+}
 @media print {
   html[data-template="clean"] {
     background: var(--cl-oat) !important;
@@ -1755,6 +1761,7 @@ html[data-template="clean"] .cl-closing__qr {
     background: var(--cl-oat) !important;
   }
   html[data-template="clean"] .cl-main > .kit-page {
+    page: cl-sheet;
     --cl-bg-page: var(--cl-oat) !important;
     margin-top: 0 !important;
     padding: 0 !important;
@@ -1823,5 +1830,12 @@ html[data-template="clean"] .cl-closing__qr {
   }
   html[data-template="clean"] .cl-wall {
     --wall-columns: 3;
+  }
+}
+
+/* The audience sheet is short; scale it up so it fills the page. */
+@media print {
+  html[data-template="clean"] .cl-audience {
+    zoom: 1.22;
   }
 }

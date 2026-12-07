@@ -27,7 +27,7 @@
       "London",
       "Dubai"
     ],
-    "heroPortraitUrl": "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1200&q=82",
+    "heroPortraitUrl": "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?fm=jpg&fit=crop&w=1200&q=82",
     "heroPortraitAlt": "Isabella Moretti in a sheer black blouse against a soft grey backdrop"
   },
   "verticals": [
@@ -221,7 +221,7 @@
       "brandName": "Velluto Skin Atelier",
       "campaignTitle": "The Overnight Ritual",
       "deliverablesSummary": "One 45-second Reel, three Stories with a tracked code, 30 days of paid usage",
-      "heroImage": "https://images.unsplash.com/photo-1573461160327-b450ce3d8e7f?auto=format&fit=crop&w=1200&q=80",
+      "heroImage": "https://images.unsplash.com/photo-1573461160327-b450ce3d8e7f?fm=jpg&fit=crop&w=1200&q=80",
       "imageAlt": "A dropper of golden facial oil above an open palm in warm evening light",
       "summary": "A single, unhurried evening routine filmed by lamplight in her Milan apartment, built around the serum launch. The Reel became the brand's best-performing paid asset of the season.",
       "metrics": [
@@ -247,7 +247,7 @@
       "brandName": "Villa Serenella",
       "campaignTitle": "Three Days on the Lake",
       "deliverablesSummary": "Two Reels, one ten-frame carousel and a Story series across a three-night stay",
-      "heroImage": "https://images.unsplash.com/photo-1564501049412-61c2a3083791?auto=format&fit=crop&w=1200&q=80",
+      "heroImage": "https://images.unsplash.com/photo-1564501049412-61c2a3083791?fm=jpg&fit=crop&w=1200&q=80",
       "imageAlt": "A pale hotel facade reflected in a still swimming pool at dusk",
       "summary": "A slow-weekend diary of a lakeside villa hotel out of season: breakfast on the terrace, the thermal pool at dusk, a boat to dinner. A booking code ran in Stories for two weeks.",
       "metrics": [
@@ -273,7 +273,7 @@
       "brandName": "Casa Ferrandi",
       "campaignTitle": "The Winter Coat Edit",
       "deliverablesSummary": "One carousel, one Reel styled in Milan, stills for the brand's own channels",
-      "heroImage": "https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=1200&q=80",
+      "heroImage": "https://images.unsplash.com/photo-1539109136881-3be0616acf4b?fm=jpg&fit=crop&w=1200&q=80",
       "imageAlt": "A woman in a long pale-blue coat in the cathedral square in Milan",
       "summary": "One coat, worn five ways across a week in Milan, styled with pieces her audience already owns. The featured colourway sold out online within two days.",
       "metrics": [
@@ -687,63 +687,63 @@
     "contentWall": [
       {
         "id": "wall-1",
-        "image": "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=900&q=80",
+        "image": "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?fm=jpg&fit=crop&w=900&q=80",
         "imageAlt": "A pearl necklace resting in an open burgundy jewellery box",
         "instagramUrl": "",
         "caption": "Atelier · Pearls, worn every day"
       },
       {
         "id": "wall-2",
-        "image": "https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=900&q=80",
+        "image": "https://images.unsplash.com/photo-1590490360182-c33d57733427?fm=jpg&fit=crop&w=900&q=80",
         "imageAlt": "A classic hotel suite with a linen sofa, red cushions and tall windows",
         "instagramUrl": "",
         "caption": "Stays · Hôtel Lisière, Paris"
       },
       {
         "id": "wall-3",
-        "image": "https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=900&q=80",
+        "image": "https://images.unsplash.com/photo-1515377905703-c4788e51af15?fm=jpg&fit=crop&w=900&q=80",
         "imageAlt": "Hands opening a small amber bottle of facial oil",
         "instagramUrl": "",
         "caption": "Skin · The evening oil"
       },
       {
         "id": "wall-4",
-        "image": "https://images.unsplash.com/photo-1558769132-cb1aea458c5e?auto=format&fit=crop&w=900&q=80",
+        "image": "https://images.unsplash.com/photo-1558769132-cb1aea458c5e?fm=jpg&fit=crop&w=900&q=80",
         "imageAlt": "A rail of cream, camel and brown knitwear beside dried pampas grass",
         "instagramUrl": "",
         "caption": "Atelier · The winter capsule"
       },
       {
         "id": "wall-5",
-        "image": "https://images.unsplash.com/photo-1445019980597-93fa8acb246c?auto=format&fit=crop&w=900&q=80",
+        "image": "https://images.unsplash.com/photo-1445019980597-93fa8acb246c?fm=jpg&fit=crop&w=900&q=80",
         "imageAlt": "A sunlit hotel terrace with loungers overlooking mountains",
         "instagramUrl": "",
         "caption": "Stays · Morning on the terrace"
       },
       {
         "id": "wall-6",
-        "image": "https://images.unsplash.com/photo-1485968579580-b6d095142e6e?auto=format&fit=crop&w=900&q=80",
+        "image": "https://images.unsplash.com/photo-1485968579580-b6d095142e6e?fm=jpg&fit=crop&w=900&q=80",
         "imageAlt": "A woman in a checked wool coat walking down a city street",
         "instagramUrl": "",
         "caption": "Atelier · Milan, between shows"
       },
       {
         "id": "wall-7",
-        "image": "https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=900&q=80",
+        "image": "https://images.unsplash.com/photo-1540555700478-4be289fbecef?fm=jpg&fit=crop&w=900&q=80",
         "imageAlt": "A white pump bottle, folded towels and pink tulips in a spa",
         "instagramUrl": "",
         "caption": "Skin · Spa day, at home"
       },
       {
         "id": "wall-8",
-        "image": "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=900&q=80",
+        "image": "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?fm=jpg&fit=crop&w=900&q=80",
         "imageAlt": "A fine gold necklace with a crescent pendant in warm light",
         "instagramUrl": "",
         "caption": "Atelier · Ricci Orafi, the crescent"
       },
       {
         "id": "wall-9",
-        "image": "https://images.unsplash.com/photo-1600334129128-685c5582fd35?auto=format&fit=crop&w=900&q=80",
+        "image": "https://images.unsplash.com/photo-1600334129128-685c5582fd35?fm=jpg&fit=crop&w=900&q=80",
         "imageAlt": "A hot-stone massage in a softly lit spa",
         "instagramUrl": "",
         "caption": "Stays · The thermal ritual"

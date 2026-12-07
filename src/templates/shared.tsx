@@ -48,39 +48,6 @@ export function AdminLink({ onAdmin }: Pick<LayoutProps, 'onAdmin'>) {
   );
 }
 
-export interface FeatureItem {
-  title: string;
-  text: string;
-}
-
-/** A short row of highlights. Items with no text are skipped; renders nothing when all are empty. */
-export function FeatureStrip({ items }: { items: FeatureItem[] }) {
-  const shown = items.filter((i) => i.title.trim() !== '' || i.text.trim() !== '');
-  if (shown.length === 0) return null;
-  return (
-    <section className="border-b border-hairline py-10">
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-        {shown.map((item, index) => (
-          <div key={`${index}-${item.title}`} className="avoid-break border border-hairline bg-surface p-5">
-            <h3 className="font-serif text-xl font-normal text-ink-primary">{item.title}</h3>
-            <p className="mt-2 text-xs leading-relaxed text-ink-secondary">{item.text}</p>
-          </div>
-        ))}
-      </div>
-    </section>
-  );
-}
-
-/** One line of availability or news. Renders nothing when empty. */
-export function NoticeBanner({ text }: { text: string }) {
-  if (text.trim() === '') return null;
-  return (
-    <p className="mt-6 border border-bronze/40 bg-bronze/10 px-4 py-2 text-center font-mono text-[11px] uppercase tracking-[0.16em] text-bronze">
-      {text}
-    </p>
-  );
-}
-
 /**
  * The top utility bar (vertical filter, save contact, PDF buttons) wired to the shared kit
  * state. Saves every layout repeating the same ten props.

@@ -1908,3 +1908,10 @@ html[data-template="bold"] .bx-ribbon {
     padding-bottom: 3px;
   }
 }
+
+/* The audience sheet is short; scale it up so it fills the page. */
+@media print {
+  html[data-template='bold'] .kit-page#audience > :not(.kit-page__folio) {
+    zoom: 1.14;
+  }
+}

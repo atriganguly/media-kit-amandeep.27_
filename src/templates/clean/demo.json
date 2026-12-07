@@ -27,7 +27,7 @@
       "Stockholm",
       "London"
     ],
-    "heroPortraitUrl": "https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?auto=format&fit=crop&w=900&h=1125&q=80&crop=focalpoint&fp-x=0.37&fp-y=0.52&fp-z=1.12",
+    "heroPortraitUrl": "https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?fm=jpg&fit=crop&w=900&h=1125&q=80&crop=focalpoint&fp-x=0.37&fp-y=0.52&fp-z=1.12",
     "heroPortraitAlt": "Freya smiling in warm evening light outdoors"
   },
   "verticals": [
@@ -195,7 +195,7 @@
       "brandName": "Saltholm Studio",
       "campaignTitle": "The 28-Day Gentle Reset",
       "deliverablesSummary": "4 Reels, 1 YouTube class, 4 Sunday Letter features, 28 days of Stories",
-      "heroImage": "https://images.unsplash.com/photo-1552196563-55cd4e45efb3?auto=format&fit=crop&w=1200&q=80",
+      "heroImage": "https://images.unsplash.com/photo-1552196563-55cd4e45efb3?fm=jpg&fit=crop&w=1200&q=80",
       "imageAlt": "A woman sitting cross-legged on a pilates mat in a bright studio",
       "summary": "A free four-week pilates programme for Saltholm's new app. Freya filmed the classes at home, shared her own progress honestly and answered questions every evening.",
       "metrics": [
@@ -212,7 +212,7 @@
       "brandName": "Nattro Sleep",
       "campaignTitle": "The Wind-Down Hour",
       "deliverablesSummary": "3 Reels, 1 carousel, a Sunday Letter essay, 90-day usage",
-      "heroImage": "https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&w=1200&q=80",
+      "heroImage": "https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?fm=jpg&fit=crop&w=1200&q=80",
       "imageAlt": "A calm bedroom with linen bedding and a warm bedside lamp",
       "summary": "An evening routine series built around Nattro's linen bedding and sleep mask, filmed in Freya's own bedroom in real evening light.",
       "metrics": [
@@ -229,7 +229,7 @@
       "brandName": "Rolig Tea Co.",
       "campaignTitle": "A Slower Afternoon",
       "deliverablesSummary": "2 Reels, 1 recipe carousel, Stories with link, newsletter recipe",
-      "heroImage": "https://images.unsplash.com/photo-1558160074-4d7d8bdf4256?auto=format&fit=crop&w=1200&q=80",
+      "heroImage": "https://images.unsplash.com/photo-1558160074-4d7d8bdf4256?fm=jpg&fit=crop&w=1200&q=80",
       "imageAlt": "A clay teapot and a glass of amber tea on a wooden tray",
       "summary": "Three seasonal tea rituals for Rolig's autumn blend, from a four-minute pause at the desk to a Sunday tea with friends.",
       "metrics": [
@@ -418,15 +418,15 @@
       "Guest teacher, Stille Retreat, Bornholm"
     ],
     "contentWall": [
-      { "id": "w1", "image": "https://images.unsplash.com/photo-1510894347713-fc3ed6fdf539?auto=format&fit=crop&w=900&q=80", "imageAlt": "A woman stretching with hands joined behind her back on a teal mat", "instagramUrl": "", "caption": "Morning flow, ten minutes" },
-      { "id": "w2", "image": "https://images.unsplash.com/photo-1517487881594-2787fef5ebf7?auto=format&fit=crop&w=900&q=80", "imageAlt": "A cup of coffee on white linen with dried flowers", "instagramUrl": "", "caption": "Slow Sunday, linen and coffee" },
-      { "id": "w3", "image": "https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=900&q=80", "imageAlt": "A bright bowl of greens, eggs and tomatoes on a wooden table", "instagramUrl": "", "caption": "The Tuesday bowl" },
-      { "id": "w4", "image": "https://images.unsplash.com/photo-1507652313519-d4e9174996dd?auto=format&fit=crop&w=900&q=80", "imageAlt": "A pale stone bathtub beside a plant against a textured wall", "instagramUrl": "", "caption": "Evening bath ritual" },
-      { "id": "w5", "image": "https://images.unsplash.com/photo-1593811167562-9cef47bfc4d7?auto=format&fit=crop&w=900&q=80", "imageAlt": "Hands holding a brass singing bowl and wooden striker", "instagramUrl": "", "caption": "Five minutes of sound" },
-      { "id": "w6", "image": "https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?auto=format&fit=crop&w=900&q=80", "imageAlt": "A stack of pale blue handmade ceramic plates on a wooden table", "instagramUrl": "", "caption": "Kalkvaerk ceramics at home" },
-      { "id": "w7", "image": "https://images.unsplash.com/photo-1600881333168-2ef49b341f30?auto=format&fit=crop&w=900&q=80", "imageAlt": "A woman in a downward dog pose on a mat in a calm studio", "instagramUrl": "", "caption": "Saltholm reset, day 12" },
-      { "id": "w8", "image": "https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=900&q=80", "imageAlt": "A plate of green beans, quinoa and roasted vegetables", "instagramUrl": "", "caption": "Sunday batch cooking" },
-      { "id": "w9", "image": "https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=900&q=80", "imageAlt": "A light living room with a linen sofa, round mirror and wooden table", "instagramUrl": "", "caption": "A calmer living room" }
+      { "id": "w1", "image": "https://images.unsplash.com/photo-1510894347713-fc3ed6fdf539?fm=jpg&fit=crop&w=900&q=80", "imageAlt": "A woman stretching with hands joined behind her back on a teal mat", "instagramUrl": "", "caption": "Morning flow, ten minutes" },
+      { "id": "w2", "image": "https://images.unsplash.com/photo-1517487881594-2787fef5ebf7?fm=jpg&fit=crop&w=900&q=80", "imageAlt": "A cup of coffee on white linen with dried flowers", "instagramUrl": "", "caption": "Slow Sunday, linen and coffee" },
+      { "id": "w3", "image": "https://images.unsplash.com/photo-1490645935967-10de6ba17061?fm=jpg&fit=crop&w=900&q=80", "imageAlt": "A bright bowl of greens, eggs and tomatoes on a wooden table", "instagramUrl": "", "caption": "The Tuesday bowl" },
+      { "id": "w4", "image": "https://images.unsplash.com/photo-1507652313519-d4e9174996dd?fm=jpg&fit=crop&w=900&q=80", "imageAlt": "A pale stone bathtub beside a plant against a textured wall", "instagramUrl": "", "caption": "Evening bath ritual" },
+      { "id": "w5", "image": "https://images.unsplash.com/photo-1593811167562-9cef47bfc4d7?fm=jpg&fit=crop&w=900&q=80", "imageAlt": "Hands holding a brass singing bowl and wooden striker", "instagramUrl": "", "caption": "Five minutes of sound" },
+      { "id": "w6", "image": "https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?fm=jpg&fit=crop&w=900&q=80", "imageAlt": "A stack of pale blue handmade ceramic plates on a wooden table", "instagramUrl": "", "caption": "Kalkvaerk ceramics at home" },
+      { "id": "w7", "image": "https://images.unsplash.com/photo-1600881333168-2ef49b341f30?fm=jpg&fit=crop&w=900&q=80", "imageAlt": "A woman in a downward dog pose on a mat in a calm studio", "instagramUrl": "", "caption": "Saltholm reset, day 12" },
+      { "id": "w8", "image": "https://images.unsplash.com/photo-1547592180-85f173990554?fm=jpg&fit=crop&w=900&q=80", "imageAlt": "A plate of green beans, quinoa and roasted vegetables", "instagramUrl": "", "caption": "Sunday batch cooking" },
+      { "id": "w9", "image": "https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?fm=jpg&fit=crop&w=900&q=80", "imageAlt": "A light living room with a linen sofa, round mirror and wooden table", "instagramUrl": "", "caption": "A calmer living room" }
     ]
   },
   "templateData": {
