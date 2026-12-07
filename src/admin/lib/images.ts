@@ -1,7 +1,12 @@
 import type { Json, Path } from './jsonTree.ts';
 
 export const IMAGE_DIR = 'public/images';
+/** Largest photo that gets published. */
 export const MAX_IMAGE_BYTES = 2 * 1024 * 1024;
+/** Largest photo that can be picked; it is shrunk before publishing. */
+export const MAX_UPLOAD_BYTES = 25 * 1024 * 1024;
+/** Longest side of a published photo, in pixels. */
+export const MAX_IMAGE_EDGE = 2000;
 export const ALLOWED_IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/avif', 'image/gif'];
 
 const ALLOWED_EXTENSIONS = ['jpg', 'jpeg', 'png', 'webp', 'avif', 'gif'];
@@ -37,6 +42,31 @@ export function uniqueImageName(name: string, taken: Iterable<string>): string {
   return `${base}-${n}${ext}`;
 }
 
+/** Size that fits inside a square of side `edge`, keeping proportions and never enlarging. */
+export function fitWithin(width: number, height: number, edge: number): { width: number; height: number } {
+  const scale = Math.min(1, edge / Math.max(width, height));
+  return {
+    width: Math.max(1, Math.round(width * scale)),
+    height: Math.max(1, Math.round(height * scale)),
+  };
+}
+
+/** Format a redrawn photo is saved in. Browsers cannot write AVIF, so it becomes WebP. */
+export function outputTypeFor(type: string): string {
+  return type === 'image/avif' ? 'image/webp' : type;
+}
+
+/**
+ * Published file name: the cleaned original name, a tag from the contents (so two different
+ * "IMG_0001.jpg" never replace each other) and the extension of the format actually written.
+ */
+export function publishedImageName(original: string, type: string, tag: string): string {
+  const clean = sanitizeImageName(original);
+  const dot = clean.lastIndexOf('.');
+  const extension = type === 'image/jpeg' ? 'jpg' : type.replace('image/', '');
+  return sanitizeImageName(`${clean.slice(0, dot).slice(0, MAX_BASE_LENGTH - tag.length - 1)}-${tag}.${extension}`);
+}
+
 export function imageRefFor(fileName: string): string {
   return `./images/${fileName}`;
 }
@@ -54,8 +84,8 @@ export function validateImageFile(file: { type: string; size: number; name: stri
   if (!ALLOWED_IMAGE_TYPES.includes(file.type)) {
     return `Unsupported file type: ${file.type || 'unknown'}`;
   }
-  if (file.size > MAX_IMAGE_BYTES) {
-    return `Image is too large (max ${MAX_IMAGE_BYTES / (1024 * 1024)} MB)`;
+  if (file.size > MAX_UPLOAD_BYTES) {
+    return `Image is too large (max ${MAX_UPLOAD_BYTES / (1024 * 1024)} MB)`;
   }
   try {
     sanitizeImageName(file.name);

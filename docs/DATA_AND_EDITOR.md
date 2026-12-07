@@ -47,7 +47,9 @@ The editor (`src/admin/`) edits the JSON tree generically, so data shapes must f
 - `normalizeKit` (`src/admin/lib/templates.ts`) runs on the committed kit and on any saved draft:
   it adds `expanded` (and missing keys inside it and its items) and the active design's extra
   fields, never changing values.
-- Drafts are stored under a versioned key (`mkbp-admin-draft-v2`); older drafts are migrated once.
+- Drafts are stored under a versioned key (`mkbp-admin-draft-v3`) as `{ doc, base }`; older drafts are migrated once and have no `base`.
+- Going live compares the live file with `base` (`src/admin/lib/publishGuard.ts`) and never replaces newer changes without asking.
+- Uploaded photos are redrawn in the browser (`src/admin/lib/photo.ts`) so hidden camera and location details are not published.
   Bump the version when the shape changes.
 - Before going live, keys present in the live file but missing from the draft are kept
   (`keepNewerShape`), so an older draft never drops newer sections.

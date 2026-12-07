@@ -27,7 +27,7 @@ describe('friendlyError: HTTP status branches', () => {
 
   it('409 and 422 explain the site changed and edits are saved', () => {
     const expected =
-      'Your site changed while you were editing. Refresh this page and try again (your edits are saved).';
+      'Your site changed while you were editing. Press Go live again (your edits are saved).';
     assert.equal(friendlyError(httpError(409)), expected);
     assert.equal(friendlyError(httpError(422)), expected);
   });
@@ -171,6 +171,8 @@ describe('admin copy', () => {
       'See what changed',
       'Fix the items marked “Needs a look” first.',
       "You're live! Photos may take a moment to refresh.",
+      'Load the latest version',
+      'Replace it with mine',
     ]) {
       assert.ok(publish.includes(text), `PublishPanel missing: ${text}`);
     }

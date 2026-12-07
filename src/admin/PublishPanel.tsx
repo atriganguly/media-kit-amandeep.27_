@@ -3,7 +3,7 @@ import { createGitHubClient, parseRepo, utf8ToBase64, type RepoRef } from './lib
 import { friendlyError, NO_PUSH_MESSAGE } from './lib/friendlyErrors.ts';
 import { IMAGE_DIR } from './lib/images.ts';
 import type { Json } from './lib/jsonTree.ts';
-import { keepNewerShape } from './lib/templates.ts';
+import { liveHasNewerChanges, withLiveShape } from './lib/publishGuard.ts';
 import type { RemoteImage, StagedImage } from './types.ts';
 
 const KIT_PATH = 'src/data/kit.data.json';
@@ -24,6 +24,9 @@ export interface PublishedSnapshot {
 
 export interface PublishPanelProps {
   doc: Json;
+  /** The published kit the edits started from, if known. */
+  base: Json | null;
+  onLoadLive(live: Json): void;
   staged: StagedImage[];
   pendingDeletes: string[];
   hasErrors: boolean;
@@ -47,19 +50,6 @@ function serializeKit(doc: Json): string {
   return `${JSON.stringify(doc, null, 2)}\n`;
 }
 
-/**
- * The document to publish: the draft, plus any sections the live file has that the draft
- * lacks (saved by a newer version of the editor), so going live never drops them.
- */
-function withLiveShape(doc: Json, remoteText: string | undefined): Json {
-  if (remoteText === undefined) return doc;
-  try {
-    return keepNewerShape(doc, JSON.parse(remoteText) as Json);
-  } catch {
-    return doc;
-  }
-}
-
 function countWord(count: number, one: string, many: string): string {
   return `${count} ${count === 1 ? one : many}`;
 }
@@ -75,6 +65,8 @@ function summarize(kitChanged: boolean, newPhotos: number, removedPhotos: number
 
 export function PublishPanel({
   doc,
+  base,
+  onLoadLive,
   staged,
   pendingDeletes,
   hasErrors,
@@ -90,12 +82,19 @@ export function PublishPanel({
   const [error, setError] = useState<string | null>(null);
   const [commitUrl, setCommitUrl] = useState<string | null>(null);
 
+  /** Live version the person has chosen to replace with their own. */
+  const [replaceText, setReplaceText] = useState<string | null>(null);
+
+  const isNewer = (liveText: string) =>
+    liveText !== replaceText && liveHasNewerChanges(base, liveText, doc);
+  const newerLive = session !== null && isNewer(session.remoteText);
+
   const publishDoc = withLiveShape(doc, session?.remoteText);
   const serialized = serializeKit(publishDoc);
   const kitChanged = session !== null && serialized !== session.remoteText;
   const changeCount =
     (kitChanged ? 1 : 0) + staged.length + pendingDeletes.length;
-  const canPublish = session !== null && !hasErrors && changeCount > 0 && busy === null;
+  const canPublish = session !== null && !newerLive && !hasErrors && changeCount > 0 && busy === null;
 
   // Any change to the connection inputs invalidates the verified session.
   function changeRepo(value: string) {
@@ -138,17 +137,19 @@ export function PublishPanel({
     }
   }
 
+  function loadLatest() {
+    if (!session) return;
+    if (!window.confirm('Load the latest version? Your unsaved text edits will be erased.')) return;
+    try {
+      onLoadLive(JSON.parse(session.remoteText) as Json);
+      setError(null);
+    } catch {
+      setError('The latest version could not be opened. Ask whoever manages your site.');
+    }
+  }
+
   async function publish() {
     if (!session) return;
-    const upserts = [
-      { path: KIT_PATH, contentBase64: utf8ToBase64(serialized) },
-      ...staged.map((img) => ({
-        path: `${IMAGE_DIR}/${img.name}`,
-        contentBase64: img.contentBase64,
-      })),
-    ];
-    const deletions = pendingDeletes.map((name) => `${IMAGE_DIR}/${name}`);
-
     const confirmed = window.confirm(
       'Ready to go live? Your changes will show on your site in about 2 minutes.',
     );
@@ -158,13 +159,29 @@ export function PublishPanel({
     setError(null);
     setCommitUrl(null);
     try {
+      // Read the site again: it may have changed since publishing was unlocked.
+      const live = await session.client.getFileText(KIT_PATH);
+      if (isNewer(live.text)) {
+        setSession({ ...session, remoteText: live.text });
+        return;
+      }
+      const nextDoc = withLiveShape(doc, live.text);
+      const nextText = serializeKit(nextDoc);
       const result = await session.client.commit({
         message: DEFAULT_MESSAGE,
-        upserts,
-        deletions,
+        upserts: [
+          { path: KIT_PATH, contentBase64: utf8ToBase64(nextText) },
+          ...staged.map((img) => ({
+            path: `${IMAGE_DIR}/${img.name}`,
+            contentBase64: img.contentBase64,
+          })),
+        ],
+        deletions: pendingDeletes.map((name) => `${IMAGE_DIR}/${name}`),
+        expect: { path: KIT_PATH, text: live.text },
       });
       setCommitUrl(result.url);
-      setSession({ ...session, remoteText: serialized });
+      setSession({ ...session, remoteText: nextText });
+      setReplaceText(null);
 
       try {
         const images = await session.client.listImages();
@@ -174,7 +191,7 @@ export function PublishPanel({
       }
 
       onPublished({
-        doc: publishDoc,
+        doc: nextDoc,
         stagedNames: staged.map((img) => img.name),
         deletedNames: [...pendingDeletes],
       });
@@ -264,6 +281,27 @@ export function PublishPanel({
             pendingDeletes.length,
           )}
         </p>
+      )}
+
+      {newerLive && (
+        <div role="alert" className="space-y-2 border border-hairline bg-surface px-3 py-2 text-xs">
+          <p>
+            Your site was changed somewhere else after you started these edits. Going live now would
+            replace those changes with yours.
+          </p>
+          <div className="flex flex-wrap gap-2">
+            <button type="button" onClick={loadLatest} className={BUTTON}>
+              Load the latest version
+            </button>
+            <button
+              type="button"
+              onClick={() => setReplaceText(session.remoteText)}
+              className={BUTTON}
+            >
+              Replace it with mine
+            </button>
+          </div>
+        </div>
       )}
 
       <div className="flex flex-wrap items-center gap-3">

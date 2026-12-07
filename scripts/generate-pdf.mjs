@@ -120,30 +120,37 @@ async function main() {
         }).observe(document, { childList: true });
       }
     });
-    const page = await context.newPage();
-    page.setDefaultTimeout(ASSET_TIMEOUT_MS);
-    page.setDefaultNavigationTimeout(NAV_TIMEOUT_MS);
-
     // Failures of the site's own files are fatal; third-party hiccups (e.g. an optional
     // remote rate flag) are reported but do not fail the build. Broken images are
     // caught separately below: fatal, except remote sample photos in --previews mode.
     const problems = [];
     const notices = [];
     const isOwn = (url) => url.startsWith(origin);
-    page.on('pageerror', (err) => problems.push(`page error: ${err.message}`));
-    page.on('requestfailed', (req) => {
-      const msg = `request failed: ${req.url()} (${req.failure()?.errorText})`;
-      (isOwn(req.url()) ? problems : notices).push(msg);
-    });
-    page.on('response', (res) => {
-      if (res.status() < 400) return;
-      const msg = `HTTP ${res.status()}: ${res.url()}`;
-      (isOwn(res.url()) ? problems : notices).push(msg);
-    });
+    const openPage = async () => {
+      const page = await context.newPage();
+      page.setDefaultTimeout(ASSET_TIMEOUT_MS);
+      page.setDefaultNavigationTimeout(NAV_TIMEOUT_MS);
+      page.on('pageerror', (err) => problems.push(`page error: ${err.message}`));
+      page.on('console', (msg) => {
+        if (msg.text().includes('Content Security Policy')) problems.push(`blocked: ${msg.text()}`);
+      });
+      page.on('requestfailed', (req) => {
+        const msg = `request failed: ${req.url()} (${req.failure()?.errorText})`;
+        (isOwn(req.url()) ? problems : notices).push(msg);
+      });
+      page.on('response', (res) => {
+        if (res.status() < 400) return;
+        const msg = `HTTP ${res.status()}: ${res.url()}`;
+        (isOwn(res.url()) ? problems : notices).push(msg);
+      });
+      return page;
+    };
 
     const targets = buildTargets(baseUrl);
     for (const target of targets) {
       problems.length = 0;
+      // A fresh page per design: reusing one can stall on the next navigation.
+      const page = await openPage();
       await page.emulateMedia({ media: 'screen' });
       await page.goto(target.url, { waitUntil: 'networkidle' });
       await page.waitForSelector('#root main', { state: 'attached' });
@@ -224,6 +231,7 @@ async function main() {
       const pages = countPdfPages(buffer);
       report.push({ name: target.name, pages });
       console.log(`Vector PDF written to ${target.pdf} (${pages} page${pages === 1 ? '' : 's'})`);
+      await page.close();
     }
 
     for (const msg of notices) console.warn(`warning (third-party): ${msg}`);
