@@ -1,4 +1,5 @@
 import { lazy, Suspense, useLayoutEffect, useState } from 'react';
+import { ErrorBoundary } from './components/ErrorBoundary';
 import rawData from './data/kit.data.json';
 import { useRateVisibility } from './hooks/useRateVisibility';
 import { TemplateProvider } from './templates/context';
@@ -36,7 +37,10 @@ export function App() {
   const data = draft ?? preview ?? committedData;
   return (
     <>
-      <KitView kitData={data} onAdmin={adminEnabled ? () => setAdminOpen(true) : undefined} />
+      {/* Its own boundary, so a broken kit never takes the editor down with it. */}
+      <ErrorBoundary resetKey={data}>
+        <KitView kitData={data} onAdmin={adminEnabled ? () => setAdminOpen(true) : undefined} />
+      </ErrorBoundary>
       {adminOpen && (
         <Suspense fallback={null}>
           <AdminHost

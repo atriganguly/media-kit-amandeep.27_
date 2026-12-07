@@ -84,11 +84,19 @@ function orderLike(out: JsonObject, original: JsonObject): JsonObject {
 
 /**
  * Adds keys that exist in `newer` (e.g. the live file, saved by a newer editor) but not in `doc`,
- * so publishing an older-shaped draft never drops them. Values in `doc` always win.
+ * so publishing an older-shaped draft never drops them. Values in `doc` always win. Other
+ * designs' extra fields that the editor removed on purpose (switching in demo mode) stay removed.
  */
 export function keepNewerShape(doc: Json, newer: Json): Json {
   if (!isObject(doc) || !isObject(newer)) return doc;
-  return fillMissing(doc, newer);
+  const out = fillMissing(doc, newer) as JsonObject;
+  const had = isObject(doc.templateData) ? doc.templateData : {};
+  if (isObject(out.templateData)) {
+    const kept = Object.entries(out.templateData).filter(([id]) => id in had || !hasTemplate(id));
+    if (kept.length === 0 && !('templateData' in doc)) delete out.templateData;
+    else out.templateData = Object.fromEntries(kept);
+  }
+  return out;
 }
 
 /** The palette the kit currently renders with (null when the design has no palette choice). */

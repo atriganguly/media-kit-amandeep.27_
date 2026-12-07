@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { defineConfig, loadEnv, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import { getTemplateMeta, kitColors } from './src/templates/meta.ts';
+import { contentSecurityPolicy } from './src/utils/csp.ts';
 import { normalizeSiteUrl } from './src/utils/siteUrl.ts';
 
 const DATA_FILE = new URL('./src/data/kit.data.json', import.meta.url);
@@ -22,7 +23,7 @@ const esc = (v: string): string =>
 function kitHeadMeta(siteUrlOverride?: string): Plugin {
   return {
     name: 'kit-head-meta',
-    transformIndexHtml(html) {
+    transformIndexHtml(html, ctx) {
       const kit = JSON.parse(readFileSync(DATA_FILE, 'utf-8'));
       const { meta, creator, headlineMetrics } = kit;
       const template = getTemplateMeta(meta.template);
@@ -56,6 +57,10 @@ function kitHeadMeta(siteUrlOverride?: string): Plugin {
         );
 
       const tags = [
+        // Builds only: the dev server relies on inline scripts for live reload.
+        ctx.server
+          ? ''
+          : `<meta http-equiv="Content-Security-Policy" content="${esc(contentSecurityPolicy(kit.pricing?.remoteFlagUrl))}" />`,
         `<meta name="theme-color" content="${esc(colors.themeColor)}" />`,
         `<title>${esc(title)}</title>`,
         `<meta name="description" content="${esc(description)}" />`,

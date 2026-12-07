@@ -1,6 +1,6 @@
 # Selectable template system: plan
 
-Status: implemented on `dev` (all phases), uncommitted. Branch: `dev`.
+Status: implemented and merged into `main` (PRs 12 and 13). Kept as a record of the design decisions; the current rules are in AGENTS.md and [DATA_AND_EDITOR.md](DATA_AND_EDITOR.md).
 
 ## 1. Goal and rules it must respect
 A **template** = theme (colours, fonts, print tokens) + layout (which sections, in what order) + template-owned copy (section headings) + demo data. The creator picks one in the editor.
@@ -115,7 +115,7 @@ src/templates/
 | Extension defaults leak demo-flavoured copy into a real kit | Neutral defaults or markers so the launch gate flags them |
 | Bundle size from extra fonts | Only `latin` subsets, only weights actually used; lazy-fetched by the browser |
 | Remote demo images unavailable in CI | Pre-existing (`generate-pdf.mjs:81-87`); unchanged |
-| Editor overwrites a concurrent remote edit | Pre-existing (no content-level conflict check); out of scope, noted |
+| Editor overwrites a concurrent remote edit | Fixed later: `src/admin/lib/publishGuard.ts` |
 
 ## 7. Decisions I made (change if you disagree)
 1. **Core + extensions schema** (confirmed by you): shared core plus typed per-template blocks under `templateData.<id>`; no per-template files.
@@ -125,4 +125,4 @@ src/templates/
 5. **Template-defined QR colours** (confirmed by you), with a 7:1 contrast guard.
 
 ## 8. Out of scope
-Fully separate per-template files/schemas, user-uploaded or custom templates, per-creator colour/font pickers, a backend, widening the editor's commit allowlist, fixing the editor's pre-existing conflict handling.
+Fully separate per-template files/schemas, user-uploaded or custom templates, per-creator colour/font pickers, a backend, widening the editor's commit allowlist.
