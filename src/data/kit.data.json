@@ -1,752 +1,763 @@
 {
   "meta": {
     "demoMode": true,
-    "template": "editorial",
+    "template": "maison",
+    "palette": "bordeaux-noir",
     "lastUpdated": "December 2026",
     "liveUrl": "https://atriganguly.github.io/media-kit-builder-plus/",
     "canonicalPdfPath": "./media-kit.pdf",
     "pdfFileName": "Isabella-Moretti-Media-Kit.pdf",
-    "editionLabel": "Issue No. 07 · Winter 2026"
+    "ogImage": "",
+    "editionLabel": "Media kit 2026 / 27"
   },
   "creator": {
-    "fullName": "Isabella Moretti",
-    "initials": "IM",
-    "handle": "@isabellamoretti.journal",
-    "instagramUrl": "https://instagram.com/isabellamoretti.journal",
-    "tiktokHandle": "@isabellamoretti",
-    "tagline": "Skin rituals, considered wardrobes and the quiet hotels worth crossing a continent for.",
-    "editorialBio": "Isabella Moretti is a Milan-based beauty and style editor turned creator. Her slow, daylight-lit films on prestige skincare, investment dressing and boutique hotels reach a loyal, design-literate audience of women across Italy, the UK, France and the Gulf, who save her posts as shopping lists and book the rooms she sleeps in.",
+    "fullName": "Amandeep",
+    "initials": "AO",
+    "handle": "@amandeep.27_",
+    "instagramUrl": "https://www.instagram.com/amandeep.27_?evlk=a20xNnlrN210YWZ1&utm_source=qr",
+    "tiktokHandle": "",
+    "tagline": "Your Brand's Story, My Creative Vision   Fashion, Beauty & Lifestyle Content Creator.",
+    "editorialBio": "Amara styles the space between the Lagos market and the London runway: one investment bag, ten ways to wear it, and the young African designers worth your money. Her audience of style-literate women, 18 to 34, shares her looks in group chats and buys the pieces the same week.",
     "pillarsList": [
-      "Skin: overnight rituals and prestige skincare, filmed in natural light",
-      "Atelier: quiet-luxury wardrobes, fine jewellery and the pieces worth keeping",
-      "Stays: boutique hotels, thermal spas and slow weekends in Europe and the Gulf"
+      "Bag styling & the one-bag edit",
+      "Afro-luxe designers & jewellery",
+      "Street-style OOTDs, Lagos and London",
+      "Resale, archive and smart buying"
     ],
     "locations": [
-      "Milan",
-      "Paris",
-      "London",
-      "Dubai"
+      "Lagos",
+      "London"
     ],
-    "heroPortraitUrl": "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?fm=jpg&fit=crop&w=1200&q=82",
-    "heroPortraitAlt": "Isabella Moretti in a sheer black blouse against a soft grey backdrop"
+    "heroPortraitUrl": "https://images.unsplash.com/photo-1531123897727-8f129e1688ce?fm=jpg&fit=crop&w=1000&q=80",
+    "heroPortraitAlt": "Amara in a printed collar top against a deep red wall, looking into the camera"
   },
   "verticals": [
     {
       "id": "all",
-      "label": "The complete kit",
-      "shortLabel": "Everything",
-      "description": "Skin, atelier and stays: every campaign, number and rate."
+      "label": "Everything I style",
+      "shortLabel": "All",
+      "description": "Bags, jewellery, street style and resale, together."
     },
     {
-      "id": "skin",
-      "label": "Skin & fragrance",
-      "shortLabel": "Skin",
-      "description": "Prestige skincare, fragrance and salon rituals."
+      "id": "bags",
+      "label": "Bags & leather goods",
+      "shortLabel": "Bags",
+      "description": "Handbags, small leather goods and the one-bag edit."
     },
     {
-      "id": "atelier",
-      "label": "Fashion & fine jewellery",
-      "shortLabel": "Atelier",
-      "description": "Investment dressing, leather goods and fine jewellery."
+      "id": "jewellery",
+      "label": "Jewellery & accessories",
+      "shortLabel": "Jewellery",
+      "description": "Gold, stacking, eyewear and finishing pieces."
     },
     {
-      "id": "stays",
-      "label": "Hotels & spas",
-      "shortLabel": "Stays",
-      "description": "Boutique hotels, thermal spas and destination weekends."
+      "id": "resale",
+      "label": "Resale & street style",
+      "shortLabel": "Resale",
+      "description": "Archive finds, resale apps, sneakers and outerwear."
     }
   ],
   "headlineMetrics": [
     {
-      "id": "community",
-      "label": "Instagram community",
-      "value": "312K",
-      "sublabel": "+18% in the last 12 months",
-      "benchmarkNote": "Plus 96K on TikTok"
+      "id": "ig-followers",
+      "label": "Instagram followers",
+      "value": "412K",
+      "sublabel": "+54% in 12 months",
+      "benchmarkNote": "All organic growth"
+    },
+    {
+      "id": "tiktok-followers",
+      "label": "TikTok followers",
+      "value": "286K",
+      "sublabel": "188K avg. views",
+      "benchmarkNote": "71% watch-through"
     },
     {
       "id": "reel-views",
-      "label": "Average Reel views",
-      "value": "164K",
-      "sublabel": "52% from non-followers",
-      "benchmarkNote": "Median of the last 30 Reels"
+      "label": "Avg. Reel views",
+      "value": "214K",
+      "sublabel": "0.52 views per follower",
+      "benchmarkNote": "Last 90 days"
     },
     {
       "id": "engagement",
       "label": "Engagement rate",
-      "value": "3.4%",
-      "sublabel": "Median, last 90 days",
-      "benchmarkNote": "Likes, comments, saves and shares"
+      "value": "4.6%",
+      "sublabel": "By followers",
+      "benchmarkNote": "Fashion median is about 1.5%"
     },
     {
-      "id": "saves",
-      "label": "Saves per reach",
-      "value": "4.2%",
-      "sublabel": "Posts kept as shopping lists",
+      "id": "sends",
+      "label": "Sends per reach",
+      "value": "3.1%",
+      "sublabel": "Shared in DMs and group chats",
+      "benchmarkNote": "Strongest buying signal"
+    },
+    {
+      "id": "link-ctr",
+      "label": "Story link CTR",
+      "value": "2.3%",
+      "sublabel": "41K avg. Story views",
       "benchmarkNote": "Last 90 days"
-    },
-    {
-      "id": "women",
-      "label": "Women in audience",
-      "value": "86%",
-      "sublabel": "66% aged 25–44",
-      "benchmarkNote": "Instagram, December 2026"
     }
   ],
   "formatPerformance": [
     {
-      "format": "Reels",
-      "avgViewsOrReach": "164K average views",
-      "primaryKpiLabel": "Watched to the end",
-      "primaryKpiValue": "41%",
-      "secondaryKpiLabel": "Average saves",
-      "secondaryKpiValue": "6.9K",
-      "editorialNote": "Slow, daylight-lit rituals and hotel arrivals, 30 to 60 seconds."
+      "format": "TikTok styling videos",
+      "avgViewsOrReach": "188K avg. views",
+      "primaryKpiLabel": "Watch-through",
+      "primaryKpiValue": "71%",
+      "secondaryKpiLabel": "Shares per video",
+      "secondaryKpiValue": "3.9K",
+      "editorialNote": "Fast try-ons and one-bag-five-ways edits that put a product in front of new eyes."
+    },
+    {
+      "format": "Instagram Reels",
+      "avgViewsOrReach": "214K avg. views",
+      "primaryKpiLabel": "Sends per Reel",
+      "primaryKpiValue": "6.6K",
+      "secondaryKpiLabel": "Saves per Reel",
+      "secondaryKpiValue": "5.1K",
+      "editorialNote": "Street-style looks shot on location in Lagos and London, sent straight to group chats."
     },
     {
       "format": "Carousels",
-      "avgViewsOrReach": "118K average reach",
-      "primaryKpiLabel": "Engagement rate",
-      "primaryKpiValue": "4.1%",
-      "secondaryKpiLabel": "Average saves",
-      "secondaryKpiValue": "5.2K",
-      "editorialNote": "Ten-frame edits: a capsule wardrobe, a routine, a weekend."
+      "avgViewsOrReach": "168K avg. reach",
+      "primaryKpiLabel": "Saves per carousel",
+      "primaryKpiValue": "7.9K",
+      "secondaryKpiLabel": "Engagement",
+      "secondaryKpiValue": "5.2%",
+      "editorialNote": "Outfit breakdowns with every piece tagged and priced, saved as a shopping list."
     },
     {
-      "format": "Stories",
-      "avgViewsOrReach": "38K average views",
-      "primaryKpiLabel": "Link taps",
-      "primaryKpiValue": "3.1%",
-      "secondaryKpiLabel": "Sticker replies",
+      "format": "Stories with links",
+      "avgViewsOrReach": "41K avg. views",
+      "primaryKpiLabel": "Link click rate",
+      "primaryKpiValue": "2.3%",
+      "secondaryKpiLabel": "Code uses per campaign",
       "secondaryKpiValue": "2.4K",
-      "editorialNote": "Unfiltered check-ins, shade matches and booking codes."
-    },
-    {
-      "format": "TikTok",
-      "avgViewsOrReach": "71K average views",
-      "primaryKpiLabel": "Watched to the end",
-      "primaryKpiValue": "38%",
-      "secondaryKpiLabel": "Average shares",
-      "secondaryKpiValue": "1.1K",
-      "editorialNote": "Short versions of the Reels, cut for a younger beauty audience."
+      "editorialNote": "Daily outfit notes, polls and drop alerts with a link and a personal code."
     }
   ],
   "audience": {
     "genderSplit": {
-      "female": 86,
-      "male": 13,
-      "other": 1
+      "female": 78,
+      "male": 20,
+      "other": 2
     },
     "ageBrackets": [
       {
-        "range": "18–24",
-        "percentage": 13
+        "range": "18-24",
+        "percentage": 29
       },
       {
-        "range": "25–34",
-        "percentage": 41
+        "range": "25-34",
+        "percentage": 42
       },
       {
-        "range": "35–44",
-        "percentage": 25
+        "range": "35-44",
+        "percentage": 20
       },
       {
-        "range": "45–54",
-        "percentage": 14
-      },
-      {
-        "range": "55+",
-        "percentage": 7
+        "range": "45+",
+        "percentage": 9
       }
     ],
     "topCountries": [
       {
-        "country": "Italy",
-        "code": "IT",
+        "country": "Nigeria",
+        "code": "NG",
         "percentage": 31
       },
       {
         "country": "United Kingdom",
         "code": "GB",
-        "percentage": 17
-      },
-      {
-        "country": "France",
-        "code": "FR",
-        "percentage": 12
+        "percentage": 24
       },
       {
         "country": "United States",
         "code": "US",
-        "percentage": 11
+        "percentage": 17
       },
       {
-        "country": "United Arab Emirates",
-        "code": "AE",
-        "percentage": 7
+        "country": "Ghana",
+        "code": "GH",
+        "percentage": 8
+      },
+      {
+        "country": "South Africa",
+        "code": "ZA",
+        "percentage": 6
       }
     ],
     "topCities": [
-      "Milan",
+      "Lagos",
       "London",
-      "Rome",
-      "Paris",
-      "Dubai",
-      "New York"
+      "Accra",
+      "Abuja",
+      "New York",
+      "Johannesburg"
     ],
     "purchasingPowerSignals": [
       {
-        "label": "Bought prestige skincare in the last 6 months",
-        "value": "71%"
+        "label": "Bought a bag or jewellery piece I styled this year",
+        "value": "61%"
       },
       {
-        "label": "Stayed in a five-star hotel in the last year",
-        "value": "46%"
+        "label": "Spend over $150 a month on fashion",
+        "value": "48%"
       },
       {
-        "label": "Household income above €100K",
-        "value": "38%"
+        "label": "Buy or sell on resale apps",
+        "value": "54%"
       },
       {
-        "label": "Plan a fine jewellery purchase this year",
-        "value": "29%"
+        "label": "Shop African designers at least twice a year",
+        "value": "67%"
       }
     ]
   },
   "caseStudies": [
     {
-      "id": "cs-skin-01",
-      "vertical": "skin",
-      "verticalBadge": "Skin",
-      "brandName": "Velluto Skin Atelier",
-      "campaignTitle": "The Overnight Ritual",
-      "deliverablesSummary": "One 45-second Reel, three Stories with a tracked code, 30 days of paid usage",
-      "heroImage": "https://images.unsplash.com/photo-1573461160327-b450ce3d8e7f?fm=jpg&fit=crop&w=1200&q=80",
-      "imageAlt": "A dropper of golden facial oil above an open palm in warm evening light",
-      "summary": "A single, unhurried evening routine filmed by lamplight in her Milan apartment, built around the serum launch. The Reel became the brand's best-performing paid asset of the season.",
-      "metrics": [
-        {
-          "label": "Reel views",
-          "value": "412K"
-        },
-        {
-          "label": "Saves",
-          "value": "9.8K"
-        },
-        {
-          "label": "Code redemptions",
-          "value": "2,140"
-        }
-      ],
-      "clientQuote": "Isabella made a serum launch feel like a private ritual. It outsold our previous three launches combined."
-    },
-    {
-      "id": "cs-stays-01",
-      "vertical": "stays",
-      "verticalBadge": "Stays",
-      "brandName": "Villa Serenella",
-      "campaignTitle": "Three Days on the Lake",
-      "deliverablesSummary": "Two Reels, one ten-frame carousel and a Story series across a three-night stay",
-      "heroImage": "https://images.unsplash.com/photo-1564501049412-61c2a3083791?fm=jpg&fit=crop&w=1200&q=80",
-      "imageAlt": "A pale hotel facade reflected in a still swimming pool at dusk",
-      "summary": "A slow-weekend diary of a lakeside villa hotel out of season: breakfast on the terrace, the thermal pool at dusk, a boat to dinner. A booking code ran in Stories for two weeks.",
-      "metrics": [
-        {
-          "label": "Total reach",
-          "value": "1.1M"
-        },
-        {
-          "label": "Room nights booked",
-          "value": "86"
-        },
-        {
-          "label": "Stories watched through",
-          "value": "92%"
-        }
-      ],
-      "clientQuote": "Our quietest month became our most-booked shoulder season. Guests still arrive quoting her Stories."
-    },
-    {
-      "id": "cs-atelier-01",
-      "vertical": "atelier",
-      "verticalBadge": "Atelier",
-      "brandName": "Casa Ferrandi",
-      "campaignTitle": "The Winter Coat Edit",
-      "deliverablesSummary": "One carousel, one Reel styled in Milan, stills for the brand's own channels",
-      "heroImage": "https://images.unsplash.com/photo-1539109136881-3be0616acf4b?fm=jpg&fit=crop&w=1200&q=80",
-      "imageAlt": "A woman in a long pale-blue coat in the cathedral square in Milan",
-      "summary": "One coat, worn five ways across a week in Milan, styled with pieces her audience already owns. The featured colourway sold out online within two days.",
+      "id": "cs-oba-tote",
+      "vertical": "bags",
+      "verticalBadge": "Bags",
+      "brandName": "Ìlú Atelier",
+      "campaignTitle": "The Oba Tote drop",
+      "deliverablesSummary": "2 Reels, 1 TikTok, 1 carousel and a launch-day Story countdown",
+      "heroImage": "https://images.unsplash.com/photo-1584917865442-de89df76afd3?fm=jpg&fit=crop&w=900&q=80",
+      "imageAlt": "A red leather top-handle bag on a white plinth",
+      "summary": "A one-bag, five-looks launch for a Lagos leather house. Each Reel styled the tote for a different day of the week, and the Story countdown opened a waiting list a week before the drop.",
       "metrics": [
         {
           "label": "Sold out in",
-          "value": "48 hrs"
+          "value": "72 hrs"
         },
         {
-          "label": "Carousel saves",
-          "value": "14.6K"
+          "label": "Code redemptions",
+          "value": "3,180"
         },
         {
-          "label": "Link taps",
-          "value": "6.2%"
+          "label": "Views across the drop",
+          "value": "1.2M"
         }
       ],
-      "clientQuote": ""
+      "clientQuote": "The waiting list Amara built sold the first run before it reached the shop floor."
+    },
+    {
+      "id": "cs-stacked",
+      "vertical": "jewellery",
+      "verticalBadge": "Jewellery",
+      "brandName": "Sankofa & Gold",
+      "campaignTitle": "Stacked: the gold edit",
+      "deliverablesSummary": "3 Reels, 2 carousels and 6 Stories with a personal code",
+      "heroImage": "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?fm=jpg&fit=crop&w=900&q=80",
+      "imageAlt": "Crystal drop earrings laid on a green leaf",
+      "summary": "A three-week stacking series for an Accra jeweller, from everyday hoops to evening drops. Every carousel priced the full stack, so saves turned into baskets.",
+      "metrics": [
+        {
+          "label": "Code redemptions",
+          "value": "2,640"
+        },
+        {
+          "label": "Link click rate",
+          "value": "3.4%"
+        },
+        {
+          "label": "New customers",
+          "value": "48%"
+        }
+      ],
+      "clientQuote": "Our best month online, and almost half the buyers were new to us."
+    },
+    {
+      "id": "cs-archive-hunt",
+      "vertical": "resale",
+      "verticalBadge": "Resale",
+      "brandName": "Loop Archive",
+      "campaignTitle": "Archive Hunt",
+      "deliverablesSummary": "4-part TikTok and Reels series, Stories and an app-only edit",
+      "heroImage": "https://images.unsplash.com/photo-1490481651871-ab68de25d43d?fm=jpg&fit=crop&w=900&q=80",
+      "imageAlt": "A rail of neutral shirts and knits on wooden hangers",
+      "summary": "A four-episode resale series: one budget, one city, one archive look. Each episode ended inside the app with Amara’s own edit of pre-loved pieces.",
+      "metrics": [
+        {
+          "label": "App installs",
+          "value": "18.4K"
+        },
+        {
+          "label": "Cost per install",
+          "value": "-38%"
+        },
+        {
+          "label": "Series views",
+          "value": "2.1M"
+        }
+      ],
+      "clientQuote": "Archive Hunt brought us our youngest, most active buyers to date."
     }
   ],
   "brandPartners": [
     {
-      "name": "Velluto Skin Atelier",
-      "vertical": "skin",
-      "tier": "Skin"
+      "name": "Ìlú Atelier",
+      "vertical": "bags",
+      "tier": "Bags"
     },
     {
-      "name": "Maison Albane",
-      "vertical": "skin",
-      "tier": "Fragrance"
-    },
-    {
-      "name": "Cèdre & Lune",
-      "vertical": "skin",
-      "tier": "Skin"
-    },
-    {
-      "name": "Casa Ferrandi",
-      "vertical": "atelier",
-      "tier": "Fashion"
-    },
-    {
-      "name": "Atelier Noemi",
-      "vertical": "atelier",
-      "tier": "Fashion"
-    },
-    {
-      "name": "Ricci Orafi",
-      "vertical": "atelier",
+      "name": "Sankofa & Gold",
+      "vertical": "jewellery",
       "tier": "Jewellery"
     },
     {
-      "name": "Villa Serenella",
-      "vertical": "stays",
-      "tier": "Hotels"
+      "name": "Loop Archive",
+      "vertical": "resale",
+      "tier": "Resale"
     },
     {
-      "name": "Hôtel Lisière",
-      "vertical": "stays",
-      "tier": "Hotels"
+      "name": "Maison Adire",
+      "vertical": "bags",
+      "tier": "Bags"
     },
     {
-      "name": "Qasr Amara Residences",
-      "vertical": "stays",
-      "tier": "Hotels"
+      "name": "Oríkì Eyewear",
+      "vertical": "jewellery",
+      "tier": "Accessories"
+    },
+    {
+      "name": "Harmattan Studio",
+      "vertical": "resale",
+      "tier": "Street style"
+    },
+    {
+      "name": "Coral & Cowrie",
+      "vertical": "jewellery",
+      "tier": "Jewellery"
+    },
+    {
+      "name": "Northbank Denim",
+      "vertical": "resale",
+      "tier": "Street style"
+    },
+    {
+      "name": "Velour Lagos",
+      "vertical": "bags",
+      "tier": "Bags"
     }
   ],
   "pricing": {
     "defaultPublicVisible": true,
     "remoteFlagUrl": "",
-    "currencySymbol": "€",
+    "currencySymbol": "$",
     "packages": [
       {
-        "id": "pkg-feature",
-        "name": "The Feature",
+        "id": "pkg-drop-reel",
+        "name": "The Drop Reel",
         "verticalFit": [
-          "skin",
-          "atelier"
+          "all",
+          "bags",
+          "jewellery",
+          "resale"
         ],
         "startingPriceUsd": 4800,
-        "turnaroundDays": 10,
+        "turnaroundDays": 7,
         "deliverables": [
-          "One Reel, 30 to 60 seconds",
-          "Three Stories with a link or code",
-          "Organic posting on Instagram and TikTok"
+          "1 styled Reel, shot on location",
+          "Cross-post to TikTok",
+          "3 Stories with your link and my code"
         ],
-        "idealFor": "A single launch or a hero product."
+        "idealFor": "A single launch, colourway or hero piece."
       },
       {
-        "id": "pkg-edit",
-        "name": "The Edit",
+        "id": "pkg-street-edit",
+        "name": "The Street Edit",
         "verticalFit": [
-          "skin",
-          "atelier"
+          "all",
+          "bags",
+          "jewellery",
+          "resale"
         ],
-        "startingPriceUsd": 7900,
+        "startingPriceUsd": 3200,
+        "turnaroundDays": 5,
+        "deliverables": [
+          "1 outfit carousel, up to 8 photos",
+          "Every piece tagged and priced",
+          "2 Stories with your link"
+        ],
+        "idealFor": "Collections, accessories and gifting edits."
+      },
+      {
+        "id": "pkg-launch-week",
+        "name": "Launch Week",
+        "verticalFit": [
+          "all",
+          "bags",
+          "jewellery"
+        ],
+        "startingPriceUsd": 11500,
         "turnaroundDays": 14,
         "deliverables": [
-          "One Reel and one ten-frame carousel",
-          "Six Stories across two weeks",
-          "Five edited stills for your channels"
+          "2 Reels and 1 TikTok across launch week",
+          "1 carousel and 6 Stories with countdown",
+          "Waiting-list link and personal code",
+          "Live styling session on launch day"
         ],
-        "idealFor": "A collection, a routine or a seasonal edit."
+        "idealFor": "Drops and seasonal launches that need a build-up."
       },
       {
-        "id": "pkg-residency",
-        "name": "The Residency",
+        "id": "pkg-ambassador",
+        "name": "Season Ambassador",
         "verticalFit": [
-          "stays",
-          "skin"
+          "all",
+          "bags",
+          "jewellery",
+          "resale"
         ],
-        "startingPriceUsd": 12500,
-        "turnaroundDays": 21,
+        "startingPriceUsd": 24000,
+        "turnaroundDays": 30,
         "deliverables": [
-          "Two Reels and one carousel from a two- to three-night stay",
-          "A Story series with a booking code",
-          "Ten edited stills, plus one TikTok"
+          "6 Reels and 3 TikToks over 3 months",
+          "Monthly carousel and weekly Stories",
+          "Event appearance in Lagos or London",
+          "Quarterly results report"
         ],
-        "idealFor": "Hotels, spas and destination launches."
+        "idealFor": "Brands building a long-term face in West Africa and the UK."
       }
     ],
     "usageRightsMultipliers": [
       {
-        "id": "organic",
+        "id": "usage-organic",
         "label": "Organic only",
         "multiplier": 1,
-        "description": "Posted on Isabella's channels; you may reshare with credit."
+        "description": "Posted on my channels. You may repost with credit."
       },
       {
-        "id": "paid-3m",
-        "label": "Paid usage, 3 months",
-        "multiplier": 1.35,
-        "description": "Run the content as ads from your account or hers."
+        "id": "usage-30d",
+        "label": "30 days paid use",
+        "multiplier": 1.25,
+        "description": "Run the content as ads from your handle or mine (whitelisting) for 30 days."
       },
       {
-        "id": "paid-12m",
-        "label": "Paid usage, 12 months",
-        "multiplier": 1.75,
-        "description": "Ads, website and email for a full year."
+        "id": "usage-90d",
+        "label": "90 days paid use",
+        "multiplier": 1.6,
+        "description": "Ads, your website and email for 90 days, whitelisting included."
       }
     ],
     "exclusivityMultipliers": [
       {
-        "id": "none",
+        "id": "excl-none",
         "label": "No exclusivity",
         "multiplier": 1,
-        "description": "Standard terms."
+        "description": "I may work with other brands in your category."
       },
       {
-        "id": "excl-30",
-        "label": "30 days in your category",
+        "id": "excl-30d",
+        "label": "30 days in category",
         "multiplier": 1.2,
         "description": "No competing brand in your category for 30 days."
       },
       {
-        "id": "excl-90",
-        "label": "90 days in your category",
-        "multiplier": 1.5,
+        "id": "excl-90d",
+        "label": "90 days in category",
+        "multiplier": 1.45,
         "description": "No competing brand in your category for 90 days."
       }
     ],
-    "privateInquiryMessage": "Rates are shared privately for each project. Write to the studio with your dates and scope, and we will reply within two working days."
+    "privateInquiryMessage": "Rates are shared per brief. Email me with your launch date and I will send a quote within two working days."
   },
   "contact": {
-    "representationLabel": "Represented by Studio Sartori, Milan",
-    "managerName": "Giulia Sartori",
-    "bookingEmail": "giulia@studiosartori.example",
-    "pressEmail": "press@isabellamoretti.example",
-    "phoneDisplay": "+39 02 5550 0417",
-    "giftingCityNote": "Gifting and press samples to the studio in Milan (Brera). Please write before sending."
+    "representationLabel": "Partnerships",
+    "managerName": "Tobi Adeyemi, Okafor Studio",
+    "bookingEmail": "bookings@amaraokafor.example",
+    "pressEmail": "press@amaraokafor.example",
+    "phoneDisplay": "+44 20 7946 0318",
+    "giftingCityNote": "Gifting: Okafor Studio, Shoreditch, London and Lekki, Lagos"
   },
   "expanded": {
-    "storyHeadline": "A slower, more considered kind of luxury.",
+    "storyHeadline": "Lagos taught me the rules. London taught me how to break them.",
     "storyParagraphs": [
-      "Isabella spent six years on the beauty desk of a Milan fashion monthly before she picked up her own camera. She still works like an editor: fewer posts, better light, and nothing she would not buy herself.",
-      "Her films are deliberately unhurried. A serum is shown at the end of a long day, not on a turntable; a hotel is shown at breakfast, not from a drone. Her audience, mostly women between 25 and 44, follows her for that restraint, and trusts the few things she recommends.",
-      "Today she works with a small circle of skincare houses, ateliers and independent hotels each year, usually over several seasons rather than one post."
+      "I started posting outfits from Yaba market in 2019: one secondhand blazer, one good bag, and a phone propped on a stall. Friends kept asking where things were from, so I started telling them, with prices.",
+      "Today my audience is 700,000 style-literate women across Lagos, London, Accra and New York. They do not follow me for perfect pictures. They follow me because I show how to wear one investment piece ten ways, and which African designers are worth the money.",
+      "Every partnership is styled by me, shot on the street and tested in my own wardrobe first. If I would not wear it twice, I will not post it once."
     ],
-    "pullQuote": "I only film what I would keep on my own shelf, wear for ten years, or fly back for.",
+    "pullQuote": "Buy less, style it louder, and know exactly who made it.",
     "values": [
       {
-        "title": "Fewer, better",
-        "text": "Around twelve partnerships a year, so each one gets her full attention."
+        "title": "Styled, not sold",
+        "text": "Every product gets a real outfit, a real street and a real price in the caption."
       },
       {
-        "title": "Natural light",
-        "text": "No ring lights or heavy filters. Products look the way they will at home."
+        "title": "Receipts over reach",
+        "text": "I report sends, saves, clicks and code uses, not just views."
       },
       {
-        "title": "Honest edits",
-        "text": "Every review is her own opinion, clearly marked as a partnership."
+        "title": "Afro-luxe first",
+        "text": "At least half of what I style each month comes from African designers."
       }
     ],
     "milestones": [
       {
         "year": "2019",
-        "title": "Leaves the beauty desk",
-        "text": "Starts the journal after six years as a magazine beauty editor."
+        "title": "Yaba market OOTDs",
+        "text": "First street-style posts on a borrowed phone. 2,000 followers in a month."
       },
       {
         "year": "2021",
-        "title": "First maison commission",
-        "text": "A fragrance launch film, later used in the brand's own boutiques."
+        "title": "100K and the first bag collab",
+        "text": "A one-bag-five-ways Reel for a Lagos leather brand sold out its colourway."
       },
       {
         "year": "2023",
-        "title": "100K readers",
-        "text": "Reaches 100,000 followers with no paid growth."
-      },
-      {
-        "year": "2024",
-        "title": "Milan Fashion Week",
-        "text": "Daily diary coverage of the women's shows, seen by 2.3M accounts."
+        "title": "London Fashion Week",
+        "text": "Street-style pick on day one; moved between Lagos and London full-time."
       },
       {
         "year": "2025",
-        "title": "The hotel series",
-        "text": "Launches 'Slow Weekends', a monthly series on independent hotels."
+        "title": "The Oba Tote",
+        "text": "Co-launched with Ìlú Atelier. Sold out in 72 hours."
       },
       {
         "year": "2026",
-        "title": "300K community",
-        "text": "Crosses 300,000 on Instagram and opens a studio in Brera."
+        "title": "Archive Hunt",
+        "text": "My first resale series passed 2 million views."
       }
     ],
     "extendedMetrics": [
       {
-        "id": "reach-30",
-        "label": "Accounts reached, 30 days",
-        "value": "1.9M",
-        "note": "Instagram and TikTok"
+        "id": "sends-reel",
+        "label": "Sends per Reel",
+        "value": "6.6K",
+        "note": "Shared in DMs and group chats"
       },
       {
-        "id": "story-views",
-        "label": "Average Story views",
-        "value": "38K",
-        "note": "12% of followers"
-      },
-      {
-        "id": "story-ctr",
-        "label": "Story link taps",
-        "value": "3.1%",
-        "note": "Per Story with a link"
-      },
-      {
-        "id": "carousel-reach",
-        "label": "Average carousel reach",
-        "value": "118K",
-        "note": "Ten-frame edits"
-      },
-      {
-        "id": "shares",
-        "label": "Shares per Reel",
-        "value": "2.6K",
-        "note": "Sent to a friend"
-      },
-      {
-        "id": "tiktok-views",
-        "label": "Average TikTok views",
-        "value": "71K",
-        "note": "96K followers"
+        "id": "saves-carousel",
+        "label": "Saves per carousel",
+        "value": "7.9K",
+        "note": "Outfit breakdowns, priced"
       },
       {
         "id": "watch-time",
-        "label": "Average watch time",
-        "value": "18s",
-        "note": "On 30–60s Reels"
+        "label": "Avg. watch time",
+        "value": "14.2s",
+        "note": "Reels, last 90 days"
       },
       {
-        "id": "tier1",
-        "label": "Audience in top-5 markets",
-        "value": "78%",
-        "note": "IT, UK, FR, US, UAE"
+        "id": "profile-visits",
+        "label": "Profile visits a month",
+        "value": "186K",
+        "note": "Instagram and TikTok"
+      },
+      {
+        "id": "code-uses",
+        "label": "Code uses per campaign",
+        "value": "2.4K",
+        "note": "Average of last 6 campaigns"
+      },
+      {
+        "id": "repeat-brands",
+        "label": "Brands who book again",
+        "value": "68%",
+        "note": "Since 2024"
+      },
+      {
+        "id": "drop-list",
+        "label": "Drop alerts channel",
+        "value": "32K",
+        "note": "Members, WhatsApp"
+      },
+      {
+        "id": "story-views",
+        "label": "Avg. Story views",
+        "value": "41K",
+        "note": "Per Story frame"
       }
     ],
     "growthLabel": "Instagram followers, last 12 months",
     "growth": [
       {
         "label": "Jan",
-        "value": 264000
-      },
-      {
-        "label": "Feb",
         "value": 268000
       },
       {
-        "label": "Mar",
-        "value": 273000
-      },
-      {
-        "label": "Apr",
+        "label": "Feb",
         "value": 279000
       },
       {
+        "label": "Mar",
+        "value": 293000
+      },
+      {
+        "label": "Apr",
+        "value": 301000
+      },
+      {
         "label": "May",
-        "value": 283000
+        "value": 318000
       },
       {
         "label": "Jun",
-        "value": 288000
+        "value": 335000
       },
       {
         "label": "Jul",
-        "value": 291000
+        "value": 346000
       },
       {
         "label": "Aug",
-        "value": 295000
+        "value": 359000
       },
       {
         "label": "Sep",
-        "value": 299000
+        "value": 374000
       },
       {
         "label": "Oct",
-        "value": 304000
+        "value": 388000
       },
       {
         "label": "Nov",
-        "value": 308000
+        "value": 399000
       },
       {
         "label": "Dec",
-        "value": 312000
+        "value": 412000
       }
     ],
-    "growthNote": "Organic growth only. No giveaways, follow trains or paid followers.",
+    "growthNote": "+54% in twelve months, with no paid growth.",
     "testimonials": [
       {
-        "id": "t-velluto",
-        "quote": "Every frame looked like our own campaign, yet it sounded like her. Our team still uses the film in boutiques.",
-        "name": "Chiara Valenti",
-        "role": "Head of Brand",
-        "brand": "Velluto Skin Atelier",
-        "avatar": ""
+        "id": "testimonial-1",
+        "quote": "The waiting list Amara built sold our first run before it reached the shop floor. She styles like an editor and reports like a strategist.",
+        "name": "Kemi Balogun",
+        "role": "Founder",
+        "brand": "Ìlú Atelier",
+        "avatar": "https://images.unsplash.com/photo-1530785602389-07594beb8b73?fm=jpg&fit=crop&w=200&q=80"
       },
       {
-        "id": "t-serenella",
-        "quote": "She understood the house in an afternoon. The booking code is still in use a year later.",
-        "name": "Marco Bellandi",
-        "role": "General Manager",
-        "brand": "Villa Serenella",
-        "avatar": ""
+        "id": "testimonial-2",
+        "quote": "Our best month online, and almost half the buyers were new to us. Her audience trusts her taste and acts on it.",
+        "name": "Efua Mensah",
+        "role": "Head of E-commerce",
+        "brand": "Sankofa & Gold",
+        "avatar": "https://images.unsplash.com/photo-1611432579699-484f7990b127?fm=jpg&fit=crop&w=200&q=80"
       },
       {
-        "id": "t-albane",
-        "quote": "She briefs like an editor and delivers like a production house. We have worked with her for four seasons.",
-        "name": "Anaïs Ferrer",
-        "role": "Communications Director",
-        "brand": "Maison Albane",
-        "avatar": ""
-      },
-      {
-        "id": "t-ferrandi",
-        "quote": "Calm, exact and on time. The coat sold out before the carousel had finished its first day.",
-        "name": "Lorenzo Ferrandi",
-        "role": "Creative Director",
-        "brand": "Casa Ferrandi",
-        "avatar": ""
+        "id": "testimonial-3",
+        "quote": "Archive Hunt brought us our youngest, most active buyers. Amara made resale feel like the smartest look in the room.",
+        "name": "Hannah Clarke",
+        "role": "Brand Partnerships Lead",
+        "brand": "Loop Archive",
+        "avatar": "https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?fm=jpg&fit=crop&w=200&q=80"
       }
     ],
     "process": [
       {
         "title": "Brief",
-        "text": "Send your product, dates and goals. Isabella replies within two working days."
+        "text": "Send your product, launch date and goal. I reply within two working days."
       },
       {
-        "title": "Concept",
-        "text": "A one-page treatment with the story, shot list and timings for your approval."
+        "title": "Treatment",
+        "text": "A one-page styling plan: looks, locations, hooks and posting dates."
       },
       {
-        "title": "Production",
-        "text": "Filmed in natural light in Milan or on location. One round of edits is included."
+        "title": "Shoot & approve",
+        "text": "Shot on location in Lagos or London. One round of edits included."
       },
       {
-        "title": "Publish",
-        "text": "Posted at her audience's peak hours, with Stories and a tracked link or code."
-      },
-      {
-        "title": "Report",
-        "text": "Full results at 7 and 30 days: reach, saves, clicks and code sales."
+        "title": "Go live & report",
+        "text": "Posting, Story links and codes, then a results report at 7 and 30 days."
       }
     ],
     "faqs": [
       {
-        "question": "How far ahead should we book?",
-        "answer": "Four to six weeks for most projects, eight weeks around fashion weeks and the holiday season."
+        "question": "Where do you shoot?",
+        "answer": "On the street and in my studio in Lagos or London. Other cities can be added as a travel day."
       },
       {
-        "question": "Do you accept gifted products?",
-        "answer": "Gifts are welcome but never guarantee coverage. Write to the studio before sending."
+        "question": "Can we run the content as ads?",
+        "answer": "Yes. Paid usage and whitelisting are priced as add-ons for 30 or 90 days."
       },
       {
-        "question": "Can we use the content in our ads?",
-        "answer": "Yes. Paid usage is licensed per project; see the add-ons for three- and twelve-month terms."
+        "question": "Do you accept gifted product?",
+        "answer": "Gifting is welcome but never guarantees a post. I only post pieces I would wear twice."
       },
       {
-        "question": "Do you travel for hotel stays?",
-        "answer": "Yes, across Europe and the Gulf. Travel and accommodation are covered by the partner."
+        "question": "How soon can we go live?",
+        "answer": "Single posts in 5 to 7 days. Launch campaigns need about two weeks."
       },
       {
-        "question": "Which languages do you post in?",
-        "answer": "English and Italian. Captions and Stories can be written in either, or both."
+        "question": "What do you report?",
+        "answer": "Views, reach, sends, saves, link clicks and code uses, at 7 and 30 days."
       }
     ],
     "recognition": [
-      "Rivista Lusso, 'Ten voices of quiet luxury', 2025",
-      "Milan Digital Week, speaker on slow content, 2025",
-      "Hotel Journal Awards, Best Hotel Storyteller, shortlist 2026",
-      "Beauty desk alumna, six years at a Milan fashion monthly"
+      "Street-style pick, London Fashion Week, day one (2023)",
+      "30 African Creators to Watch, The Style Ledger (2025)",
+      "Panel speaker, \"Resale is the new retail\", Lagos Fashion Forum (2025)"
     ],
     "contentWall": [
       {
         "id": "wall-1",
-        "image": "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?fm=jpg&fit=crop&w=900&q=80",
-        "imageAlt": "A pearl necklace resting in an open burgundy jewellery box",
+        "image": "https://images.unsplash.com/photo-1509631179647-0177331693ae?fm=jpg&fit=crop&w=800&q=80",
+        "imageAlt": "Striped wide-leg trousers against a teal neon wall",
         "instagramUrl": "",
-        "caption": "Atelier · Pearls, worn every day"
+        "caption": "Neon nights, wide legs"
       },
       {
         "id": "wall-2",
-        "image": "https://images.unsplash.com/photo-1590490360182-c33d57733427?fm=jpg&fit=crop&w=900&q=80",
-        "imageAlt": "A classic hotel suite with a linen sofa, red cushions and tall windows",
+        "image": "https://images.unsplash.com/photo-1483985988355-763728e1935b?fm=jpg&fit=crop&w=800&q=80",
+        "imageAlt": "A woman in a burgundy coat and sunglasses carrying shopping bags",
         "instagramUrl": "",
-        "caption": "Stays · Hôtel Lisière, Paris"
+        "caption": "Burgundy, head to toe"
       },
       {
         "id": "wall-3",
-        "image": "https://images.unsplash.com/photo-1515377905703-c4788e51af15?fm=jpg&fit=crop&w=900&q=80",
-        "imageAlt": "Hands opening a small amber bottle of facial oil",
+        "image": "https://images.unsplash.com/photo-1584917865442-de89df76afd3?fm=jpg&fit=crop&w=800&q=80",
+        "imageAlt": "A red leather top-handle bag on a white plinth",
         "instagramUrl": "",
-        "caption": "Skin · The evening oil"
+        "caption": "The Oba Tote, launch day"
       },
       {
         "id": "wall-4",
-        "image": "https://images.unsplash.com/photo-1558769132-cb1aea458c5e?fm=jpg&fit=crop&w=900&q=80",
-        "imageAlt": "A rail of cream, camel and brown knitwear beside dried pampas grass",
+        "image": "https://images.unsplash.com/photo-1522512115668-c09775d6f424?fm=jpg&fit=crop&w=800&q=80",
+        "imageAlt": "A woman in an oversized denim jacket with flowers in her hair",
         "instagramUrl": "",
-        "caption": "Atelier · The winter capsule"
+        "caption": "Denim on denim, Accra"
       },
       {
         "id": "wall-5",
-        "image": "https://images.unsplash.com/photo-1445019980597-93fa8acb246c?fm=jpg&fit=crop&w=900&q=80",
-        "imageAlt": "A sunlit hotel terrace with loungers overlooking mountains",
+        "image": "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?fm=jpg&fit=crop&w=800&q=80",
+        "imageAlt": "Crystal drop earrings on a green leaf",
         "instagramUrl": "",
-        "caption": "Stays · Morning on the terrace"
+        "caption": "Evening drops"
       },
       {
         "id": "wall-6",
-        "image": "https://images.unsplash.com/photo-1485968579580-b6d095142e6e?fm=jpg&fit=crop&w=900&q=80",
-        "imageAlt": "A woman in a checked wool coat walking down a city street",
+        "image": "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?fm=jpg&fit=crop&w=800&q=80",
+        "imageAlt": "A woman in a bright yellow tracksuit on a basketball court",
         "instagramUrl": "",
-        "caption": "Atelier · Milan, between shows"
+        "caption": "Court-side colour"
       },
       {
         "id": "wall-7",
-        "image": "https://images.unsplash.com/photo-1540555700478-4be289fbecef?fm=jpg&fit=crop&w=900&q=80",
-        "imageAlt": "A white pump bottle, folded towels and pink tulips in a spa",
+        "image": "https://images.unsplash.com/photo-1554412933-514a83d2f3c8?fm=jpg&fit=crop&w=800&q=80",
+        "imageAlt": "A woman in a black coat and wide-brim hat against red and white stripes",
         "instagramUrl": "",
-        "caption": "Skin · Spa day, at home"
+        "caption": "Tailoring, sharpened"
       },
       {
         "id": "wall-8",
-        "image": "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?fm=jpg&fit=crop&w=900&q=80",
-        "imageAlt": "A fine gold necklace with a crescent pendant in warm light",
+        "image": "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?fm=jpg&fit=crop&w=800&q=80",
+        "imageAlt": "A pearl necklace in an open box",
         "instagramUrl": "",
-        "caption": "Atelier · Ricci Orafi, the crescent"
+        "caption": "Pearls, but street"
       },
       {
         "id": "wall-9",
-        "image": "https://images.unsplash.com/photo-1600334129128-685c5582fd35?fm=jpg&fit=crop&w=900&q=80",
-        "imageAlt": "A hot-stone massage in a softly lit spa",
+        "image": "https://images.unsplash.com/photo-1492707892479-7bc8d5a4ee93?fm=jpg&fit=crop&w=800&q=80",
+        "imageAlt": "A flat lay of a quilted bag, sunglasses, a watch and jewellery",
         "instagramUrl": "",
-        "caption": "Stays · The thermal ritual"
+        "caption": "What is in the bag"
       }
     ]
   }
