@@ -44,7 +44,7 @@
     "@fontsource/space-grotesk": "^5.3.1",
     "@fontsource/syne": "^5.3.1",
     "@fontsource/young-serif": "^5.3.1",
-    "lucide-react": "^1.86.0",
+    "lucide-react": "^1.87.0",
     "qrcode.react": "^4.1.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
