@@ -35,6 +35,17 @@ Images: put files in `public/images/` and reference them as `"./images/photo.jpg
 
 Pull requests run a build + PDF check and attach the PDF as a downloadable artifact.
 
+## Updating personal copies
+
+Personal kits are copies of this repository. [`sync-template.yml`](.github/workflows/sync-template.yml) runs in each copy (daily, or **Actions -> Sync from template -> Run workflow**) and applies the latest **release** of this repository. It replaces all code but keeps `src/data/kit.data.json`, `public/images/` and `public/CNAME`, and publishes only if the checks and build pass with that kit's content.
+
+- Each copy needs a `SYNC_TOKEN` secret: a fine-grained token for that copy with **Contents** and **Workflows** read and write. Renew it before it expires.
+- Make code changes here only; edits to code in a copy are overwritten.
+- New data fields must be optional or have defaults, or older kits will fail the checks and stay on their current version.
+- GitHub may pause the daily schedule after 60 days without repository activity; re-enable it in the Actions tab.
+
+To ship an update, publish a release with a new tag, for example `gh release create v1.0.0 --generate-notes`.
+
 ## PDF export
 
 | Need | How |
