@@ -1,10 +1,12 @@
-import { useId, type ReactNode } from 'react';
+import { useId, useState, type ReactNode } from 'react';
+import { parseInstagramUrl } from '../utils/instagram.ts';
 import type { TreeEditorProps } from './types.ts';
 import {
   appendTo,
-  cloneTemplate,
   isImageField,
+  isLongTextPath,
   moveItem,
+  newListItem,
   removeAt,
   setAt,
   type Json,
@@ -21,6 +23,7 @@ interface Ctx {
   imageChoices: string[];
   idPrefix: string;
   isHidden?: (path: Path) => boolean;
+  itemSamples: Json[];
 }
 
 const LONG_TEXT_LENGTH = 80;
@@ -53,6 +56,11 @@ function parentKeyOf(path: Path): string | undefined {
   return undefined;
 }
 
+// Design whose extra fields a path belongs to (`templateData.<id>...`), for its own labels.
+function scopeOf(path: Path): string | undefined {
+  return path[0] === 'templateData' && typeof path[1] === 'string' ? path[1] : undefined;
+}
+
 export function TreeEditor(props: TreeEditorProps) {
   const idPrefix = useId();
   const ctx: Ctx = {
@@ -61,6 +69,7 @@ export function TreeEditor(props: TreeEditorProps) {
     imageChoices: props.imageChoices,
     idPrefix,
     isHidden: props.isHidden,
+    itemSamples: props.itemSamples ?? [],
   };
   return (
     <div className="space-y-4">
@@ -79,7 +88,7 @@ function renderObjectBody(ctx: Ctx, obj: JsonObject, path: Path, label: string):
         .filter((key) => !ctx.isHidden?.([...path, key]))
         .map((key) => (
         <div key={key}>
-          {renderNode(ctx, friendlyKey(key, parentKeyOf(path)), obj[key], [...path, key])}
+          {renderNode(ctx, friendlyKey(key, parentKeyOf(path), scopeOf([...path, key])), obj[key], [...path, key])}
         </div>
       ))}
     </fieldset>
@@ -152,7 +161,7 @@ function renderArray(ctx: Ctx, label: string, arr: Json[], path: Path): ReactNod
       <button
         type="button"
         className={buttonClass}
-        onClick={() => ctx.onChange(appendTo(ctx.doc, path, arr.length > 0 ? cloneTemplate(arr[0]) : ''))}
+        onClick={() => ctx.onChange(appendTo(ctx.doc, path, newListItem(ctx.doc, path, ctx.itemSamples)))}
       >
         Add another
       </button>
@@ -207,36 +216,67 @@ function renderScalar(ctx: Ctx, label: string, value: Json, path: Path): ReactNo
   if (typeof value === 'string') {
     if (isImageField(path)) return renderImageField(ctx, value, path, id);
 
-    if (value.length > LONG_TEXT_LENGTH || value.includes('\n')) {
-      return (
-        <div className="grid gap-1">
-          <label htmlFor={id} className={labelClass}>{label}</label>
-          <textarea
-            id={id}
-            rows={3}
-            className={inputClass}
-            value={value}
-            onChange={(e) => commit(ctx, path, e.currentTarget.value)}
-          />
-        </div>
-      );
-    }
-
     return (
-      <div className="grid gap-1">
-        <label htmlFor={id} className={labelClass}>{label}</label>
-        <input
-          id={id}
-          type="text"
-          className={inputClass}
-          value={value}
-          onChange={(e) => commit(ctx, path, e.currentTarget.value)}
-        />
-      </div>
+      <TextField
+        key={id}
+        id={id}
+        label={label}
+        value={value}
+        path={path}
+        onCommit={(next) => commit(ctx, path, next)}
+      />
     );
   }
 
   return null;
+}
+
+interface TextFieldProps {
+  id: string;
+  label: string;
+  value: string;
+  path: Path;
+  onCommit: (next: string) => void;
+}
+
+// One line or several is decided once, when the box first appears (by the kind of text, or
+// because it is already long), so the box never swaps while someone is typing.
+function TextField({ id, label, value, path, onCommit }: TextFieldProps) {
+  const [multiline] = useState(
+    () => isLongTextPath(path) || value.length > LONG_TEXT_LENGTH || value.includes('\n'),
+  );
+  const isPostLink = path[path.length - 1] === 'instagramUrl' && path.includes('contentWall');
+  const hintId = `${id}-hint`;
+  const hint =
+    !isPostLink || value.trim() === ''
+      ? null
+      : parseInstagramUrl(value)
+        ? { ok: true, text: 'Looks good: this post will show on your page.' }
+        : {
+            ok: false,
+            text: 'This doesn’t look like a link to an Instagram post or reel. On Instagram, open the post, tap Share, then Copy link, and paste it here.',
+          };
+  const shared = {
+    id,
+    className: inputClass,
+    value,
+    'aria-describedby': hint ? hintId : undefined,
+  };
+  return (
+    <div className="grid gap-1">
+      <label htmlFor={id} className={labelClass}>{label}</label>
+      {multiline ? (
+        <textarea {...shared} rows={3} onChange={(e) => onCommit(e.currentTarget.value)} />
+      ) : (
+        <input {...shared} type="text" onChange={(e) => onCommit(e.currentTarget.value)} />
+      )}
+      {hint && (
+        <p id={hintId} className={`text-xs ${hint.ok ? 'text-ink-secondary' : 'text-amber-700'}`}>
+          {hint.text}
+        </p>
+      )}
+    </div>
+  );
 }
 
 function renderImageField(ctx: Ctx, value: string, path: Path, id: string): ReactNode {

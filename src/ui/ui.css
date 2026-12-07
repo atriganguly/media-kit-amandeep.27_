@@ -1,0 +1,303 @@
+/*
+ * Shared UI primitives (src/ui). Neutral defaults; every design restyles through variables:
+ *   --chart-1..6, --chart-line, --chart-area, --chart-track, --chart-label
+ *   --bar-fill, --bar-track, --bar-height, --donut-size
+ *   --font-numeric (stat values), --font-script (ScriptAccent), --script-scale
+ * Hidden/start states for draw-in live ONLY in the motion gate at the bottom (see motion.css).
+ */
+:root {
+  --chart-1: var(--wine, var(--accent-bronze));
+  --chart-2: var(--accent-wine, var(--ink-primary));
+  --chart-3: var(--wine-mid, var(--ink-secondary));
+  --chart-4: var(--blush, var(--border-hairline));
+  --chart-5: var(--ink-wine-soft, var(--ink-secondary));
+  --chart-6: var(--wine-deep, var(--ink-primary));
+}
+
+/* ---- SectionHead ---- */
+.ui-section-head {
+  display: grid;
+  gap: 0.75rem;
+  margin-bottom: 2rem;
+}
+.ui-section-head--center {
+  text-align: center;
+  justify-items: center;
+}
+@media (min-width: 768px), print {
+  .ui-section-head--split {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    align-items: end;
+    gap: 2rem;
+  }
+}
+.ui-section-head__eyebrow {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--section-eyebrow-color, var(--accent-bronze));
+}
+.ui-section-head__title {
+  margin-top: 0.35rem;
+  font-family: var(--font-display);
+  font-size: var(--section-title-size, clamp(1.875rem, 4vw, 3rem));
+  line-height: 1.05;
+  color: var(--section-title-color, inherit);
+}
+.ui-section-head__blurb {
+  max-width: 38rem;
+  font-size: 0.875rem;
+  line-height: 1.65;
+  color: var(--section-blurb-color, var(--ink-secondary));
+}
+
+/* ---- StatTile ---- */
+.stat-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: var(--stat-padding, 1.25rem);
+  border-radius: var(--stat-radius, 0);
+  background: var(--stat-bg, transparent);
+  color: var(--stat-fg, inherit);
+}
+.stat-tile__value {
+  font-family: var(--font-numeric);
+  font-size: var(--stat-value-size, clamp(2rem, 4.5vw, 3rem));
+  line-height: 1;
+  letter-spacing: -0.01em;
+  color: var(--stat-value-color, inherit);
+}
+.stat-tile__label {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--stat-label-color, inherit);
+  opacity: var(--stat-label-opacity, 0.8);
+}
+.stat-tile__note {
+  font-size: 0.75rem;
+  line-height: 1.5;
+  opacity: 0.75;
+}
+
+/* ---- ScriptAccent ---- */
+.script-accent {
+  font-family: var(--font-script);
+  font-weight: 400;
+  font-style: normal;
+  font-size: var(--script-scale, 1.25em);
+  line-height: 0.8;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--script-color, inherit);
+}
+
+/* ---- AreaChart / Sparkline ---- */
+.ui-chart {
+  margin: 0;
+  color: var(--chart-line, var(--chart-1));
+}
+.ui-chart__plot {
+  position: relative;
+}
+.ui-chart__svg,
+.ui-spark__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.ui-chart__line {
+  stroke: currentColor;
+  stroke-width: var(--chart-stroke, 3);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.ui-spark {
+  display: inline-block;
+  width: var(--spark-width, 6rem);
+  color: var(--spark-color, currentColor);
+  vertical-align: middle;
+}
+.ui-spark .ui-chart__line {
+  stroke-width: 2;
+}
+.ui-chart__stop-top {
+  stop-color: var(--chart-area, var(--chart-1));
+  stop-opacity: var(--chart-area-opacity, 0.28);
+}
+.ui-chart__stop-bottom {
+  stop-color: var(--chart-area, var(--chart-1));
+  stop-opacity: 0;
+}
+.ui-spark__area {
+  fill: currentColor;
+  opacity: 0.12;
+}
+.ui-chart__dot {
+  fill: var(--chart-dot-fill, var(--bg-canvas));
+  stroke: currentColor;
+  stroke-width: 2.5;
+}
+.ui-chart__values,
+.ui-chart__labels {
+  position: relative;
+  pointer-events: none;
+}
+.ui-chart__values {
+  position: absolute;
+  inset: 0;
+}
+.ui-chart__value {
+  position: absolute;
+  translate: -50% calc(-100% - 10px);
+  font-family: var(--font-numeric);
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--chart-value-color, var(--ink-primary));
+}
+.ui-chart__value:last-child {
+  translate: -100% calc(-100% - 10px);
+}
+.ui-chart__labels {
+  height: 1.5rem;
+  margin-top: 0.4rem;
+}
+.ui-chart__label {
+  position: absolute;
+  top: 0;
+  translate: -50% 0;
+  font-size: 0.6875rem;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  color: var(--chart-label, var(--ink-secondary));
+}
+.ui-chart__label:first-child {
+  translate: 0 0;
+}
+.ui-chart__label:last-child {
+  translate: -100% 0;
+}
+
+/* ---- BarList ---- */
+.ui-barlist {
+  display: grid;
+  gap: 0.85rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ui-bar {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.35rem 1rem;
+  font-size: 0.8125rem;
+}
+.ui-bar__value {
+  font-family: var(--font-numeric);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+.ui-bar__track {
+  grid-column: 1 / -1;
+  height: var(--bar-height, 6px);
+  border-radius: 999px;
+  background: var(--bar-track, color-mix(in srgb, currentColor 12%, transparent));
+  overflow: hidden;
+}
+.ui-bar__fill {
+  display: block;
+  height: 100%;
+  width: var(--bar);
+  border-radius: inherit;
+  background: var(--bar-fill, var(--chart-1));
+  transform-origin: 0 50%;
+}
+
+/* ---- Donut ---- */
+.ui-donut {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.25rem 1.75rem;
+  margin: 0;
+}
+.ui-donut__ring {
+  position: relative;
+  flex: none;
+  width: var(--donut-size, 9rem);
+  aspect-ratio: 1;
+}
+.ui-donut__ring svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.ui-donut__track {
+  stroke: var(--chart-track, color-mix(in srgb, currentColor 12%, transparent));
+}
+.ui-donut__center {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  text-align: center;
+}
+.ui-donut__legend {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.8125rem;
+}
+.ui-donut__key {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 0.6rem;
+}
+.ui-donut__swatch {
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50%;
+}
+.ui-donut__key-value {
+  font-family: var(--font-numeric);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ===== MOTION-GATE (same contract as motion.css) ===== */
+@media screen and (prefers-reduced-motion: no-preference) {
+  html.js-motion:not([data-motion='off']) .ui-chart .ui-chart__line {
+    stroke-dasharray: 1;
+    transition: stroke-dashoffset 1400ms var(--reveal-ease, ease-out);
+  }
+  html.js-motion:not([data-motion='off']) .ui-chart:not(.is-drawn) .ui-chart__line {
+    stroke-dashoffset: 1;
+  }
+  html.js-motion:not([data-motion='off']) .ui-chart :is(.ui-chart__area, .ui-chart__dot, .ui-chart__value) {
+    transition: opacity 600ms ease 700ms;
+  }
+  html.js-motion:not([data-motion='off']) .ui-chart:not(.is-drawn) :is(.ui-chart__area, .ui-chart__dot, .ui-chart__value) {
+    opacity: 0;
+  }
+  html.js-motion:not([data-motion='off']) .ui-barlist .ui-bar__fill {
+    transition: scale 900ms var(--reveal-ease, ease-out) calc(var(--i, 0) * 80ms);
+  }
+  html.js-motion:not([data-motion='off']) .ui-barlist:not(.is-drawn) .ui-bar__fill {
+    scale: 0 1;
+  }
+  html.js-motion:not([data-motion='off']) .ui-donut .ui-donut__seg {
+    transition: stroke-dasharray 900ms var(--reveal-ease, ease-out) calc(var(--i, 0) * 120ms);
+  }
+  html.js-motion:not([data-motion='off']) .ui-donut:not(.is-drawn) .ui-donut__seg {
+    stroke-dasharray: 0 100 !important;
+  }
+}
+/* ===== /MOTION-GATE ===== */

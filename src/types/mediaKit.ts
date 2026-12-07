@@ -93,6 +93,8 @@ export interface MediaKitData {
     demoMode: boolean;
     /** Design id (see src/templates). Missing or unknown falls back to the default design. */
     template?: string;
+    /** Wine palette id (see src/templates/palettes.ts). Missing or unknown falls back to the default palette. */
+    palette?: string;
     lastUpdated: string;
     liveUrl: string;
     canonicalPdfPath: string;
@@ -129,6 +131,49 @@ export interface MediaKitData {
     phoneDisplay: string;
     giftingCityNote: string;
   };
+  /**
+   * Shared "expanded" content used by pages 2+ of every design (story, extra numbers, proof, wall of
+   * content). Optional so older files still load; the editor fills missing pieces with blanks.
+   * Blank items are hidden everywhere, so a blank block never invents claims.
+   */
+  expanded?: ExpandedData;
   /** Extra fields owned by individual designs, keyed by design id. Optional. */
   templateData?: TemplateDataMap;
+}
+
+/** One tile of the content wall: an uploaded image, or an Instagram post/reel link (link wins when both are set). */
+export interface ContentWallItem {
+  id: string;
+  /** Local `./images/...` path or remote URL. May be empty when `instagramUrl` is set. */
+  image: string;
+  imageAlt: string;
+  /** instagram.com/p/…, /reel/… or /tv/… link. Empty for plain images. */
+  instagramUrl: string;
+  caption: string;
+}
+export interface StoryMilestone { year: string; title: string; text: string }
+export interface ExtendedMetric { id: string; label: string; value: string; note: string }
+export interface GrowthPoint { label: string; value: number }
+export interface Testimonial { id: string; quote: string; name: string; role: string; brand: string; avatar: string }
+export interface ProcessStep { title: string; text: string }
+export interface FaqItem { question: string; answer: string }
+
+export interface ExpandedData {
+  storyHeadline: string;
+  /** Short paragraphs, 2-4 recommended. */
+  storyParagraphs: string[];
+  pullQuote: string;
+  values: Array<{ title: string; text: string }>;
+  milestones: StoryMilestone[];
+  extendedMetrics: ExtendedMetric[];
+  /** What the growth numbers measure, e.g. "Instagram followers (thousands)". */
+  growthLabel: string;
+  growth: GrowthPoint[];
+  growthNote: string;
+  testimonials: Testimonial[];
+  process: ProcessStep[];
+  faqs: FaqItem[];
+  /** Press, features and awards, one line each. */
+  recognition: string[];
+  contentWall: ContentWallItem[];
 }

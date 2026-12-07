@@ -36,7 +36,7 @@ describe('validateKit rules', () => {
   });
 
   it('flags duplicate and missing ids', () => {
-    hasError(run((d) => d.caseStudies.push({ ...d.caseStudies[0] })).errors, 'duplicate id "cs-beauty-01"');
+    hasError(run((d) => d.caseStudies.push({ ...d.caseStudies[0] })).errors, `duplicate id "${fresh().caseStudies[0].id}"`);
     hasError(run((d) => (d.pricing.packages[1].id = d.pricing.packages[0].id)).errors, 'pricing.packages: duplicate');
     hasError(run((d) => (d.verticals[1].id = '')).errors, 'verticals[1].id must be a non-empty string');
     hasError(run((d) => (d.headlineMetrics[0].id = d.headlineMetrics[1].id)).errors, 'headlineMetrics: duplicate');
@@ -45,7 +45,7 @@ describe('validateKit rules', () => {
   it('flags unknown vertical references', () => {
     hasError(run((d) => (d.caseStudies[0].vertical = 'beauty')).errors, 'unknown vertical "beauty"');
     hasError(run((d) => (d.brandPartners[0].vertical = 'nope')).errors, 'brandPartners[0].vertical');
-    hasError(run((d) => d.pricing.packages[0].verticalFit.push('typo')).errors, 'verticalFit[4]');
+    hasError(run((d) => d.pricing.packages[0].verticalFit.push('typo')).errors, `verticalFit[${fresh().pricing.packages[0].verticalFit.length}]`);
   });
 
   it('requires the reserved "all" vertical when filters exist, but allows zero verticals', () => {
@@ -60,12 +60,13 @@ describe('validateKit rules', () => {
   });
 
   it('warns when a filter vertical has no rate package', () => {
+    const filter: string = fresh().verticals[1].id;
     const { warnings } = run((d) =>
       d.pricing.packages.forEach(
-        (p: any) => (p.verticalFit = p.verticalFit.filter((v: string) => v !== 'beauty-grwm'))
+        (p: any) => (p.verticalFit = p.verticalFit.filter((v: string) => v !== filter))
       )
     );
-    assert.ok(warnings.some((w) => w.includes('"beauty-grwm"')));
+    assert.ok(warnings.some((w) => w.includes(`"${filter}"`)));
   });
 
   it('checks percentages', () => {

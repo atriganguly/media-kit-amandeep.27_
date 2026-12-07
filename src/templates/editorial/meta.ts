@@ -8,14 +8,27 @@ const demo: MediaKitData = demoJson;
 export const editorialMeta: TemplateMeta = {
   id: 'editorial',
   label: 'Editorial',
-  description: 'Warm ivory, elegant serif headings and bronze accents. Magazine-style and calm.',
-  themeColor: '#FAF9F6',
-  faviconBg: '#141413',
-  faviconFg: '#C9A978',
-  qr: { fg: '#141413', bg: '#FFFFFF' },
-  swatch: ['#FAF9F6', '#F3F1EC', '#141413', '#9A7B4F'],
-  fonts: { heading: '"Cormorant Garamond", Georgia, serif', body: '"Plus Jakarta Sans", system-ui, sans-serif' },
+  description: 'A magazine cover in ivory, ink and bronze: oversized serif name, hairline rules and press-kit spreads.',
+  niche: 'Luxury beauty, fashion & hospitality',
+  pages: [
+    { id: 'overview', label: 'Cover' },
+    { id: 'story', label: 'The Story' },
+    { id: 'numbers', label: 'The Numbers' },
+    { id: 'reader', label: 'The Reader' },
+    { id: 'features', label: 'Features' },
+    { id: 'portfolio', label: 'Portfolio' },
+    { id: 'collaborate', label: 'Collaborate' },
+    { id: 'contact', label: 'Contact' },
+  ],
+  themeColor: '#F7F3EC',
+  faviconBg: '#17130E',
+  faviconFg: '#C8A876',
+  qr: { fg: '#17130E', bg: '#FFFFFF' },
+  swatch: ['#F7F3EC', '#EDE5D6', '#17130E', '#8A6A3F'],
+  fonts: { heading: '"Playfair Display", Georgia, serif', body: '"Plus Jakarta Sans", system-ui, sans-serif' },
   demo,
+  // The current sample persona (Isabella Moretti) is detected from demo.json automatically.
+  // These extra patterns also catch the previous sample persona in older kits.
   markers: [
     {
       pattern: /elena[-_\s]?vance/i,

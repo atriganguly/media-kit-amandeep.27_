@@ -6,7 +6,9 @@
 // tsc already checks the *shape* of the JSON; this module stays defensive anyway so the
 // CLI gives readable output even on data that would not typecheck.
 
-import { getTemplateMeta, hasTemplate, TEMPLATE_METAS } from '../src/templates/meta.ts';
+import { getTemplateMeta, hasTemplate, TEMPLATE_METAS, templatePalettes } from '../src/templates/meta.ts';
+import { hasPalette } from '../src/templates/palettes.ts';
+import { parseInstagramUrl } from '../src/utils/instagram.ts';
 
 export interface ValidationResult {
   errors: string[];
@@ -33,6 +35,7 @@ export const IMAGE_KEYS = [
   'logoUrl',
   'image',
   'imageUrl',
+  'avatar',
 ];
 
 /** Every [path, value] under `node` whose key is an image key and whose value is a string. */
@@ -233,6 +236,16 @@ export function validateKit(data: Json, { fileExists }: ValidateOptions): Valida
   };
   checkAsset(creator.heroPortraitUrl, 'creator.heroPortraitUrl');
   caseStudies.forEach((cs, i) => checkAsset(cs?.heroImage, `caseStudies[${i}].heroImage`));
+  // Every other photo anywhere in the kit (brand logos, extra pages, any design's extra fields,
+  // whether or not that design is active) is optional but must exist when it is set. Page
+  // settings are covered above (ogImage) or are not photos.
+  const required = new Set(['creator.heroPortraitUrl', ...caseStudies.map((_, i) => `caseStudies[${i}].heroImage`)]);
+  for (const key of Object.keys(data)) {
+    if (key === 'meta') continue;
+    for (const [where, value] of imageRefs(data[key], key)) {
+      if (!required.has(where)) checkAsset(value, where, { optional: true });
+    }
+  }
   // Generated at build time by scripts/generate-pdf.mjs, so it is not in public/.
   checkAsset(meta.canonicalPdfPath, 'meta.canonicalPdfPath', { mustExist: false });
   checkAsset(meta.ogImage, 'meta.ogImage', {
@@ -258,9 +271,15 @@ export function validateKit(data: Json, { fileExists }: ValidateOptions): Valida
       warnings.push(`templateData.${id} belongs to a design that no longer exists.`);
     }
   }
-  // Images inside any design's extra fields must exist, whether or not that design is active.
-  for (const [where, value] of imageRefs(templateData, 'templateData')) {
-    checkAsset(value, where, { optional: true });
+  if (meta.palette !== undefined) {
+    const offered = templatePalettes(activeTemplate.id);
+    if (!hasPalette(meta.palette)) {
+      errors.push(`meta.palette "${String(meta.palette)}" is not a known colour palette.`);
+    } else if (offered.length > 0 && !offered.includes(meta.palette)) {
+      warnings.push(
+        `meta.palette "${meta.palette}" is not offered by the ${activeTemplate.label} design, so its default colours are used.`
+      );
+    }
   }
   if (activeTemplate.validateExtension) {
     const ext = templateData[activeTemplate.id];
@@ -273,6 +292,9 @@ export function validateKit(data: Json, { fileExists }: ValidateOptions): Valida
       });
     }
   }
+
+  // --- Extra pages (shared by every design) --------------------------------------
+  if (data.expanded !== undefined) validateExpanded(data.expanded, errors, warnings, uniqueIds);
 
   // --- Required text & contact ------------------------------------------------
   for (const [value, where] of [
@@ -288,4 +310,98 @@ export function validateKit(data: Json, { fileExists }: ValidateOptions): Valida
   }
 
   return { errors, warnings };
+}
+
+type Obj = Record<string, Json>;
+const isObj = (v: Json): v is Obj => v !== null && typeof v === 'object' && !Array.isArray(v);
+
+/** Text keys every item of each list in `expanded` must have (they can be empty). */
+const EXPANDED_LISTS: Record<string, string[]> = {
+  values: ['title', 'text'],
+  milestones: ['year', 'title', 'text'],
+  extendedMetrics: ['id', 'label', 'value', 'note'],
+  testimonials: ['id', 'quote', 'name', 'role', 'brand', 'avatar'],
+  process: ['title', 'text'],
+  faqs: ['question', 'answer'],
+  contentWall: ['id', 'image', 'imageAlt', 'instagramUrl', 'caption'],
+};
+const EXPANDED_TEXT = ['storyHeadline', 'pullQuote', 'growthLabel', 'growthNote'];
+const EXPANDED_TEXT_LISTS = ['storyParagraphs', 'recognition'];
+const filled = (item: Obj, keys: string[]) => keys.some((k) => k !== 'id' && nonEmpty(item[k]));
+
+/**
+ * `expanded`: the shared extra pages. Blank values and blank items are allowed everywhere (they
+ * are hidden), so the editor's blank defaults always validate. Images are checked with the rest.
+ */
+function validateExpanded(
+  ex: Json,
+  errors: string[],
+  warnings: string[],
+  uniqueIds: (items: Json[], where: string) => void
+): void {
+  if (!isObj(ex)) {
+    errors.push('expanded must be a group of fields.');
+    return;
+  }
+  for (const key of EXPANDED_TEXT) {
+    if (ex[key] !== undefined && !isStr(ex[key])) errors.push(`expanded.${key} must be text (it can be empty).`);
+  }
+  for (const key of EXPANDED_TEXT_LISTS) {
+    if (ex[key] === undefined) continue;
+    if (!Array.isArray(ex[key]) || ex[key].some((v: Json) => !isStr(v))) {
+      errors.push(`expanded.${key} must be a list of text lines.`);
+    }
+  }
+  for (const [key, fields] of Object.entries(EXPANDED_LISTS)) {
+    const items = ex[key];
+    if (items === undefined) continue;
+    if (!Array.isArray(items)) {
+      errors.push(`expanded.${key} must be a list.`);
+      continue;
+    }
+    items.forEach((item: Json, i: number) => {
+      if (!isObj(item)) {
+        errors.push(`expanded.${key}[${i}] must be a group of fields.`);
+        return;
+      }
+      for (const f of fields) {
+        if (!isStr(item[f])) errors.push(`expanded.${key}[${i}].${f} must be text (it can be empty).`);
+      }
+    });
+    if (fields.includes('id')) uniqueIds(items.filter(isObj), `expanded.${key}`);
+  }
+
+  list(ex.contentWall).forEach((item: Json, i: number) => {
+    if (!isObj(item)) return;
+    const where = `expanded.contentWall[${i}]`;
+    if (nonEmpty(item.instagramUrl) && !parseInstagramUrl(item.instagramUrl)) {
+      errors.push(
+        `${where}.instagramUrl must be a link to an Instagram post or reel, like https://www.instagram.com/p/ABC123/ (got ${JSON.stringify(item.instagramUrl)}).`
+      );
+    }
+    if (nonEmpty(item.caption) && !nonEmpty(item.image) && !nonEmpty(item.instagramUrl)) {
+      warnings.push(`${where} has a caption but no photo or Instagram link, so it is hidden.`);
+    }
+    if (nonEmpty(item.image) && !nonEmpty(item.instagramUrl) && !nonEmpty(item.imageAlt)) {
+      warnings.push(`${where}.imageAlt is empty: describe the photo for screen readers.`);
+    }
+  });
+  list(ex.testimonials).forEach((t: Json, i: number) => {
+    if (isObj(t) && nonEmpty(t.quote) && !nonEmpty(t.name) && !nonEmpty(t.brand)) {
+      warnings.push(`expanded.testimonials[${i}] has a quote but no name or brand.`);
+    }
+  });
+  if (ex.growth !== undefined) {
+    if (!Array.isArray(ex.growth)) errors.push('expanded.growth must be a list.');
+    else
+      ex.growth.forEach((g: Json, i: number) => {
+        if (!isObj(g) || !isStr(g.label) || !isNum(g.value) || g.value < 0) {
+          errors.push(`expanded.growth[${i}] needs a label (text) and a value of 0 or more.`);
+        }
+      });
+    const points = list(ex.growth).filter((g: Json) => isObj(g) && nonEmpty(g.label));
+    if (points.length === 1) warnings.push('expanded.growth has a single point; add at least two to draw a trend.');
+  }
+  const tiles = list(ex.contentWall).filter((item: Json) => isObj(item) && filled(item, EXPANDED_LISTS.contentWall));
+  if (tiles.length > 12) warnings.push(`expanded.contentWall has ${tiles.length} tiles; 12 or fewer print best.`);
 }

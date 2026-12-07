@@ -1,0 +1,782 @@
+{
+  "meta": {
+    "demoMode": true,
+    "template": "hearth",
+    "palette": "burgundy-rouge",
+    "lastUpdated": "December 2026",
+    "liveUrl": "https://atriganguly.github.io/media-kit-builder-plus/",
+    "canonicalPdfPath": "./media-kit.pdf",
+    "pdfFileName": "Valentina-Rios-Media-Kit.pdf",
+    "editionLabel": "Media kit 2026 / 27"
+  },
+  "creator": {
+    "fullName": "Valentina Ríos",
+    "initials": "VR",
+    "handle": "@lamesadevale",
+    "instagramUrl": "https://instagram.com/lamesadevale",
+    "tiktokHandle": "@lamesadevale",
+    "tagline": "Recipes, tablescapes and slow Sunday hosting from a small kitchen in Mexico City.",
+    "editorialBio": "I cook the food I grew up with, set the table like it matters and show people how to host without the stress. My community saves my recipes, shares them with their families and actually cooks them, which is why brands in food, tableware and home come back season after season.",
+    "pillarsList": [
+      "Weeknight Mexican recipes",
+      "Tablescapes & hosting",
+      "Small-batch kitchen goods",
+      "Home & seasonal décor"
+    ],
+    "locations": [
+      "Mexico City",
+      "Spanish & English"
+    ],
+    "heroPortraitUrl": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?fm=jpg&fit=crop&w=1000&q=80",
+    "heroPortraitAlt": "Valentina Ríos smiling in a red top"
+  },
+  "verticals": [
+    {
+      "id": "all",
+      "label": "Everything I make",
+      "shortLabel": "All",
+      "description": "Recipes, hosting and home, together."
+    },
+    {
+      "id": "cook",
+      "label": "Recipes & cooking",
+      "shortLabel": "Cook",
+      "description": "Weeknight Mexican recipes, pantry staples and kitchen tools."
+    },
+    {
+      "id": "host",
+      "label": "Hosting & tablescapes",
+      "shortLabel": "Host",
+      "description": "Dinner parties, holiday tables, drinks and serveware."
+    },
+    {
+      "id": "home",
+      "label": "Home & kitchen goods",
+      "shortLabel": "Home",
+      "description": "Cookware, linens, candles and seasonal décor."
+    }
+  ],
+  "headlineMetrics": [
+    {
+      "id": "ig-community",
+      "label": "Instagram community",
+      "value": "286K",
+      "sublabel": "+41% in 12 months",
+      "benchmarkNote": "Plus 194K on TikTok"
+    },
+    {
+      "id": "reel-views",
+      "label": "Avg. Reel views",
+      "value": "142K",
+      "sublabel": "Last 90 days",
+      "benchmarkNote": "Half my followers watch every Reel"
+    },
+    {
+      "id": "save-rate",
+      "label": "Saves per reach",
+      "value": "8.4%",
+      "sublabel": "Recipe Reels, last 90 days",
+      "benchmarkNote": "People cook from my posts"
+    },
+    {
+      "id": "engagement",
+      "label": "Engagement rate",
+      "value": "5.8%",
+      "sublabel": "By reach, last 90 days",
+      "benchmarkNote": "Comments, saves, sends and likes"
+    },
+    {
+      "id": "pinterest",
+      "label": "Pinterest monthly views",
+      "value": "3.8M",
+      "sublabel": "Evergreen recipe pins",
+      "benchmarkNote": "Traffic that keeps coming"
+    },
+    {
+      "id": "sends",
+      "label": "Sends per Reel",
+      "value": "4.2K",
+      "sublabel": "Shared to family chats",
+      "benchmarkNote": "The strongest reach signal"
+    }
+  ],
+  "formatPerformance": [
+    {
+      "format": "Recipe Reels",
+      "avgViewsOrReach": "142K avg. views",
+      "primaryKpiLabel": "Saves per Reel",
+      "primaryKpiValue": "11.8K",
+      "secondaryKpiLabel": "Sends per Reel",
+      "secondaryKpiValue": "4.2K",
+      "editorialNote": "60-second recipes with the steam, the sizzle and the full ingredient list in the caption."
+    },
+    {
+      "format": "Tablescape carousels",
+      "avgViewsOrReach": "88K avg. reach",
+      "primaryKpiLabel": "Engagement rate",
+      "primaryKpiValue": "7.1%",
+      "secondaryKpiLabel": "Saves per post",
+      "secondaryKpiValue": "6.9K",
+      "editorialNote": "Step-by-step table settings with shoppable product tags on every slide."
+    },
+    {
+      "format": "Stories",
+      "avgViewsOrReach": "38K avg. views",
+      "primaryKpiLabel": "Link click rate",
+      "primaryKpiValue": "3.4%",
+      "secondaryKpiLabel": "Sticker taps",
+      "secondaryKpiValue": "2.1K",
+      "editorialNote": "Grocery runs, prep days and the honest mess behind every dinner party."
+    },
+    {
+      "format": "TikTok",
+      "avgViewsOrReach": "96K avg. views",
+      "primaryKpiLabel": "Watch to the end",
+      "primaryKpiValue": "41%",
+      "secondaryKpiLabel": "Shares per video",
+      "secondaryKpiValue": "1.6K",
+      "editorialNote": "Fast kitchen hacks and family recipes told in Spanish and English."
+    }
+  ],
+  "audience": {
+    "genderSplit": {
+      "female": 82,
+      "male": 17,
+      "other": 1
+    },
+    "ageBrackets": [
+      {
+        "range": "18–24",
+        "percentage": 14
+      },
+      {
+        "range": "25–34",
+        "percentage": 41
+      },
+      {
+        "range": "35–44",
+        "percentage": 27
+      },
+      {
+        "range": "45+",
+        "percentage": 18
+      }
+    ],
+    "topCountries": [
+      {
+        "country": "Mexico",
+        "code": "MX",
+        "percentage": 46
+      },
+      {
+        "country": "United States",
+        "code": "US",
+        "percentage": 24
+      },
+      {
+        "country": "Spain",
+        "code": "ES",
+        "percentage": 9
+      },
+      {
+        "country": "Colombia",
+        "code": "CO",
+        "percentage": 7
+      },
+      {
+        "country": "Argentina",
+        "code": "AR",
+        "percentage": 5
+      }
+    ],
+    "topCities": [
+      "Mexico City",
+      "Guadalajara",
+      "Monterrey",
+      "Los Angeles",
+      "Madrid",
+      "Bogotá"
+    ],
+    "purchasingPowerSignals": [
+      {
+        "label": "Host friends or family at least once a month",
+        "value": "71%"
+      },
+      {
+        "label": "Cook dinner at home five or more nights a week",
+        "value": "64%"
+      },
+      {
+        "label": "Bought something they saw in my posts this year",
+        "value": "58%"
+      },
+      {
+        "label": "Own their home",
+        "value": "47%"
+      }
+    ]
+  },
+  "caseStudies": [
+    {
+      "id": "cs-masa-mondays",
+      "vertical": "cook",
+      "verticalBadge": "Recipes",
+      "brandName": "Molino Dorado",
+      "campaignTitle": "Masa Mondays",
+      "deliverablesSummary": "6 recipe Reels, 6 Pinterest pins, a printable recipe card and weekly Stories",
+      "heroImage": "https://images.unsplash.com/photo-1551504734-5ee1c4a1479b?fm=jpg&fit=crop&w=1100&q=80",
+      "imageAlt": "Plate of tacos with salsa on a pale blue wooden table",
+      "summary": "A six-week series turning one bag of masa into six weeknight dinners. Every Reel ended with a printable recipe card and a store finder, so saves turned into shopping lists.",
+      "metrics": [
+        {
+          "label": "Views across the series",
+          "value": "1.9M"
+        },
+        {
+          "label": "Saves",
+          "value": "214K"
+        },
+        {
+          "label": "Recipe card downloads",
+          "value": "41K"
+        }
+      ],
+      "clientQuote": "Our best-selling month on record came straight out of Masa Mondays."
+    },
+    {
+      "id": "cs-sunday-table",
+      "vertical": "host",
+      "verticalBadge": "Hosting",
+      "brandName": "Casa Talavera",
+      "campaignTitle": "The Sunday Table",
+      "deliverablesSummary": "3 tablescape carousels, 2 Reels, a live dinner in Stories and a holiday gift guide",
+      "heroImage": "https://images.unsplash.com/photo-1481931098730-318b6f776db0?fm=jpg&fit=crop&w=1100&q=80",
+      "imageAlt": "Overhead view of plates of pasta and red wine on a white tablecloth",
+      "summary": "A Día de Muertos dinner for twelve, set entirely with the new hand-painted collection. Each carousel tagged every plate, glass and runner on the table.",
+      "metrics": [
+        {
+          "label": "Accounts reached",
+          "value": "860K"
+        },
+        {
+          "label": "Product link clicks",
+          "value": "9.4K"
+        },
+        {
+          "label": "Collection sold out in",
+          "value": "72 hrs"
+        }
+      ],
+      "clientQuote": "Valentina styles a table the way our customers dream of hosting."
+    },
+    {
+      "id": "cs-one-pan",
+      "vertical": "home",
+      "verticalBadge": "Home",
+      "brandName": "Brasa Cookware",
+      "campaignTitle": "One-Pan Sobremesa",
+      "deliverablesSummary": "4 Reels, 90 days of paid usage from my handle and a discount code",
+      "heroImage": "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?fm=jpg&fit=crop&w=1100&q=80",
+      "imageAlt": "Candlelit dinner table with plated food and wine glasses",
+      "summary": "Four one-pan dinners cooked, served and cleaned up in the same enamel braiser. We ran the best Reel as a paid ad from my account for 90 days.",
+      "metrics": [
+        {
+          "label": "Views",
+          "value": "1.2M"
+        },
+        {
+          "label": "Code redemptions",
+          "value": "2,380"
+        },
+        {
+          "label": "Return on ad spend",
+          "value": "4.1x"
+        }
+      ],
+      "clientQuote": ""
+    }
+  ],
+  "brandPartners": [
+    {
+      "name": "Molino Dorado",
+      "vertical": "cook",
+      "tier": "Ongoing"
+    },
+    {
+      "name": "Casa Talavera",
+      "vertical": "host",
+      "tier": "Ongoing"
+    },
+    {
+      "name": "Brasa Cookware",
+      "vertical": "home",
+      "tier": "Seasonal"
+    },
+    {
+      "name": "Huerta Viva",
+      "vertical": "cook",
+      "tier": "Seasonal"
+    },
+    {
+      "name": "Lino & Barro",
+      "vertical": "host",
+      "tier": "Ongoing"
+    },
+    {
+      "name": "Café Altura",
+      "vertical": "cook",
+      "tier": "Seasonal"
+    },
+    {
+      "name": "Velas Ocaso",
+      "vertical": "home",
+      "tier": "Seasonal"
+    },
+    {
+      "name": "Agua Clara",
+      "vertical": "host",
+      "tier": "Seasonal"
+    },
+    {
+      "name": "Hogar Norte",
+      "vertical": "home",
+      "tier": "Ongoing"
+    }
+  ],
+  "expanded": {
+    "storyHeadline": "I cook for the people I love. Brands get a seat at the table.",
+    "storyParagraphs": [
+      "I learned to cook in my grandmother's kitchen in Puebla, standing on a chair next to the comal. Ten years later I was making the same dishes in a tiny Mexico City apartment and filming them on my phone for friends who kept asking for the recipes.",
+      "Today La Mesa de Vale is a community of more than half a million home cooks and hosts. They come for weeknight recipes that work, stay for the tables I set on Sundays, and trust me to tell them which pan, plate or candle is worth their money.",
+      "Every collaboration is cooked, styled and photographed in my own kitchen. If a product does not earn a place on my table, it does not go on my feed."
+    ],
+    "pullQuote": "A good table is not about perfect plates. It is about who stays for sobremesa.",
+    "values": [
+      {
+        "title": "Cooked for real",
+        "text": "Every recipe is tested three times in a home kitchen before it is posted."
+      },
+      {
+        "title": "Made to be saved",
+        "text": "Clear steps, full ingredient lists and printable cards, so posts keep working for months."
+      },
+      {
+        "title": "Honest hosting",
+        "text": "I show the mess, the budget and the shortcuts, which is why people believe the rest."
+      }
+    ],
+    "milestones": [
+      {
+        "year": "2019",
+        "title": "The first Sunday Table",
+        "text": "A phone video of my grandmother's mole for six friends. It was saved 3,000 times."
+      },
+      {
+        "year": "2021",
+        "title": "100K and the first series",
+        "text": "Launched Weeknight Mesa, my first paid recipe series with a pantry brand."
+      },
+      {
+        "year": "2023",
+        "title": "Pinterest takes off",
+        "text": "Recipe pins passed 1M monthly views and started sending steady traffic all year."
+      },
+      {
+        "year": "2025",
+        "title": "Supper club in Roma Norte",
+        "text": "Monthly ticketed dinners for 24 guests, sold out every month since the first."
+      },
+      {
+        "year": "2026",
+        "title": "Masa Mondays",
+        "text": "Six-week series with Molino Dorado, now my most-saved project ever."
+      }
+    ],
+    "extendedMetrics": [
+      {
+        "id": "saves-per-reel",
+        "label": "Saves per recipe Reel",
+        "value": "11.8K",
+        "note": "Average, last 90 days"
+      },
+      {
+        "id": "sends-per-reel",
+        "label": "Sends per Reel",
+        "value": "4.2K",
+        "note": "Shared in private chats"
+      },
+      {
+        "id": "story-views",
+        "label": "Story views",
+        "value": "38K",
+        "note": "Average per Story"
+      },
+      {
+        "id": "link-clicks",
+        "label": "Link clicks a month",
+        "value": "21K",
+        "note": "Stories, bio and pins"
+      },
+      {
+        "id": "newsletter",
+        "label": "Newsletter readers",
+        "value": "24K",
+        "note": "Sobremesa, every Friday, 52% open rate"
+      },
+      {
+        "id": "recipe-cards",
+        "label": "Recipe card downloads",
+        "value": "9.6K",
+        "note": "A month, from my website"
+      },
+      {
+        "id": "watch-time",
+        "label": "Avg. Reel watch time",
+        "value": "21s",
+        "note": "On 30 to 60 second Reels"
+      },
+      {
+        "id": "repeat-partners",
+        "label": "Partners who rebook",
+        "value": "68%",
+        "note": "Since 2023"
+      }
+    ],
+    "growthLabel": "Instagram followers (thousands)",
+    "growth": [
+      {
+        "label": "Jan",
+        "value": 203
+      },
+      {
+        "label": "Feb",
+        "value": 209
+      },
+      {
+        "label": "Mar",
+        "value": 216
+      },
+      {
+        "label": "Apr",
+        "value": 224
+      },
+      {
+        "label": "May",
+        "value": 231
+      },
+      {
+        "label": "Jun",
+        "value": 239
+      },
+      {
+        "label": "Jul",
+        "value": 247
+      },
+      {
+        "label": "Aug",
+        "value": 254
+      },
+      {
+        "label": "Sep",
+        "value": 262
+      },
+      {
+        "label": "Oct",
+        "value": 269
+      },
+      {
+        "label": "Nov",
+        "value": 278
+      },
+      {
+        "label": "Dec",
+        "value": 286
+      }
+    ],
+    "growthNote": "Steady growth with no giveaways or paid follower campaigns. The biggest jumps came with Día de Muertos and the holiday hosting season.",
+    "testimonials": [
+      {
+        "id": "testimonial-1",
+        "quote": "Masa Mondays gave us our best month on record. Valentina's audience does not just watch, they go to the store.",
+        "name": "Mariana Solís",
+        "role": "Brand Manager",
+        "brand": "Molino Dorado",
+        "avatar": ""
+      },
+      {
+        "id": "testimonial-2",
+        "quote": "She styled our new collection better than our own shoot. The whole range sold out in three days.",
+        "name": "Daniela Ferrer",
+        "role": "Founder",
+        "brand": "Casa Talavera",
+        "avatar": ""
+      },
+      {
+        "id": "testimonial-3",
+        "quote": "Clear brief, early drafts, zero chasing. Her Reel beat every paid ad we ran that quarter.",
+        "name": "Tomás Aguirre",
+        "role": "Growth Lead",
+        "brand": "Brasa Cookware",
+        "avatar": ""
+      },
+      {
+        "id": "testimonial-4",
+        "quote": "Our candles finally looked like they belong in a real home. We rebooked her for every season.",
+        "name": "Lucía Medina",
+        "role": "Marketing Director",
+        "brand": "Velas Ocaso",
+        "avatar": ""
+      }
+    ],
+    "process": [
+      {
+        "title": "Brief",
+        "text": "Tell me the product, the goal and the dates. I reply within two working days."
+      },
+      {
+        "title": "Menu & moodboard",
+        "text": "A short plan with the recipe or table idea, shot list and posting dates."
+      },
+      {
+        "title": "Cook & shoot",
+        "text": "Everything is tested, styled and filmed in my kitchen. You see drafts first."
+      },
+      {
+        "title": "Publish",
+        "text": "Posts go live on the agreed dates with your tags, links and code."
+      },
+      {
+        "title": "Report",
+        "text": "Views, saves, sends, clicks and sales within 14 days of posting."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "How far ahead should we book?",
+        "answer": "Four weeks is ideal. Holiday and Día de Muertos slots fill by August."
+      },
+      {
+        "question": "Can we use the content in our ads?",
+        "answer": "Yes. Paid usage and ads from my handle are priced as add-ons below."
+      },
+      {
+        "question": "Do you create recipes with our product?",
+        "answer": "Yes. Every recipe is developed and tested for your product, and you approve it first."
+      },
+      {
+        "question": "Do you host events or workshops?",
+        "answer": "Yes. Supper clubs, cooking classes and launch dinners in Mexico City, or as a guest host elsewhere."
+      },
+      {
+        "question": "Which languages do you post in?",
+        "answer": "Spanish and English. Captions and voiceovers can be in either or both."
+      }
+    ],
+    "recognition": [
+      "Featured in Sobremesa Magazine, Holiday Hosting issue, 2025",
+      "Best Home Cooking Creator, Premios Cocina Digital, 2024",
+      "Guest host, Festival de Sabores CDMX, 2024 and 2025"
+    ],
+    "contentWall": [
+      {
+        "id": "wall-1",
+        "image": "https://images.unsplash.com/photo-1565299585323-38d6b0865b47?fm=jpg&fit=crop&w=800&q=80",
+        "imageAlt": "Hands squeezing lime over a tray of tacos",
+        "instagramUrl": "",
+        "caption": "Taco night, the easy way"
+      },
+      {
+        "id": "wall-2",
+        "image": "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?fm=jpg&fit=crop&w=800&q=80",
+        "imageAlt": "Overhead view of grilled skewers, peppers and salsas",
+        "instagramUrl": "",
+        "caption": "Sunday asado for twelve"
+      },
+      {
+        "id": "wall-3",
+        "image": "https://images.unsplash.com/photo-1517686469429-8bdb88b9f907?fm=jpg&fit=crop&w=800&q=80",
+        "imageAlt": "Hands kneading dough on a floured counter",
+        "instagramUrl": "",
+        "caption": "Pan de muerto, step by step"
+      },
+      {
+        "id": "wall-4",
+        "image": "https://images.unsplash.com/photo-1547573854-74d2a71d0826?fm=jpg&fit=crop&w=800&q=80",
+        "imageAlt": "Friends reaching for shared plates on a wooden table",
+        "instagramUrl": "",
+        "caption": "Supper club, Roma Norte"
+      },
+      {
+        "id": "wall-5",
+        "image": "https://images.unsplash.com/photo-1528712306091-ed0763094c98?fm=jpg&fit=crop&w=800&q=80",
+        "imageAlt": "Stirring a pan of rice on the stove by a window",
+        "instagramUrl": "",
+        "caption": "Arroz rojo, weeknight edition"
+      },
+      {
+        "id": "wall-6",
+        "image": "https://images.unsplash.com/photo-1551024709-8f23befc6f87?fm=jpg&fit=crop&w=800&q=80",
+        "imageAlt": "Three colourful drinks lined up on a bar",
+        "instagramUrl": "",
+        "caption": "Aguas frescas bar"
+      },
+      {
+        "id": "wall-7",
+        "image": "https://images.unsplash.com/photo-1493770348161-369560ae357d?fm=jpg&fit=crop&w=800&q=80",
+        "imageAlt": "Overhead breakfast spread with fruit, bowls and coffee",
+        "instagramUrl": "",
+        "caption": "Slow Saturday breakfast"
+      },
+      {
+        "id": "wall-8",
+        "image": "https://images.unsplash.com/photo-1509440159596-0249088772ff?fm=jpg&fit=crop&w=800&q=80",
+        "imageAlt": "Rustic loaves of bread with wheat stalks",
+        "instagramUrl": "",
+        "caption": "Weekend baking"
+      },
+      {
+        "id": "wall-9",
+        "image": "https://images.unsplash.com/photo-1592417817098-8fd3d9eb14a5?fm=jpg&fit=crop&w=800&q=80",
+        "imageAlt": "Tomato and bread salad on a white plate in sunlight",
+        "instagramUrl": "",
+        "caption": "Market tomatoes, three ways"
+      },
+      {
+        "id": "wall-10",
+        "image": "https://images.unsplash.com/photo-1565958011703-44f9829ba187?fm=jpg&fit=crop&w=800&q=80",
+        "imageAlt": "Slice of layered raspberry cake on a dark plate",
+        "instagramUrl": "",
+        "caption": "Tres leches, berry season"
+      }
+    ]
+  },
+  "pricing": {
+    "defaultPublicVisible": true,
+    "remoteFlagUrl": "",
+    "currencySymbol": "$",
+    "packages": [
+      {
+        "id": "pkg-recipe-reel",
+        "name": "The Recipe Reel",
+        "verticalFit": [
+          "all",
+          "cook",
+          "home"
+        ],
+        "startingPriceUsd": 3200,
+        "turnaroundDays": 7,
+        "deliverables": [
+          "1 recipe Reel, 30 to 60 seconds, developed for your product",
+          "Full recipe in the caption and on a printable card",
+          "3 Stories with your link",
+          "1 Pinterest pin"
+        ],
+        "idealFor": "Pantry products, ingredients, kitchen tools and appliances."
+      },
+      {
+        "id": "pkg-sunday-table",
+        "name": "The Sunday Table",
+        "verticalFit": [
+          "all",
+          "host",
+          "home"
+        ],
+        "startingPriceUsd": 2600,
+        "turnaroundDays": 5,
+        "deliverables": [
+          "1 styled tablescape carousel, up to 8 photos",
+          "Every product tagged on every slide",
+          "3 Stories from the dinner",
+          "5 edited photos for your own social"
+        ],
+        "idealFor": "Tableware, linens, candles, drinks and holiday collections."
+      },
+      {
+        "id": "pkg-signature-series",
+        "name": "Signature Series",
+        "verticalFit": [
+          "all",
+          "cook",
+          "host",
+          "home"
+        ],
+        "startingPriceUsd": 8900,
+        "turnaroundDays": 14,
+        "deliverables": [
+          "3 Reels released weekly as a named series",
+          "1 carousel and 6 Pinterest pins",
+          "Weekly Stories with your link and code",
+          "Feature in my Friday newsletter"
+        ],
+        "idealFor": "Launches and seasonal moments that need more than one post."
+      },
+      {
+        "id": "pkg-supper-club",
+        "name": "Supper Club or Workshop",
+        "verticalFit": [
+          "all",
+          "host",
+          "cook"
+        ],
+        "startingPriceUsd": 5400,
+        "turnaroundDays": 21,
+        "deliverables": [
+          "A hosted dinner or cooking class for up to 24 guests",
+          "Menu built around your product",
+          "1 recap Reel and Stories on the night",
+          "Guest list shared with your team"
+        ],
+        "idealFor": "Product launches, press dinners and community events."
+      }
+    ],
+    "usageRightsMultipliers": [
+      {
+        "id": "usage-organic",
+        "label": "Organic only",
+        "multiplier": 1,
+        "description": "Posted on my channels. You can repost with credit."
+      },
+      {
+        "id": "usage-30d",
+        "label": "30 days of paid use",
+        "multiplier": 1.25,
+        "description": "Run the content as ads from your handle or mine for 30 days."
+      },
+      {
+        "id": "usage-90d",
+        "label": "90 days of paid use",
+        "multiplier": 1.6,
+        "description": "Ads, your website and Pinterest ads for 90 days."
+      }
+    ],
+    "exclusivityMultipliers": [
+      {
+        "id": "excl-none",
+        "label": "No exclusivity",
+        "multiplier": 1,
+        "description": "I may work with other brands in your category."
+      },
+      {
+        "id": "excl-30d",
+        "label": "30 days",
+        "multiplier": 1.2,
+        "description": "No competing brands in your category for 30 days."
+      },
+      {
+        "id": "excl-90d",
+        "label": "90 days",
+        "multiplier": 1.45,
+        "description": "No competing brands in your category for 90 days."
+      }
+    ],
+    "privateInquiryMessage": "Rates depend on the recipe, the season and how you want to use the content. Send me a short brief and I will reply with a quote within two working days."
+  },
+  "contact": {
+    "representationLabel": "Partnerships",
+    "managerName": "Sofía Navarro, La Mesa Studio",
+    "bookingEmail": "colabs@lamesadevale.com",
+    "pressEmail": "prensa@lamesadevale.com",
+    "phoneDisplay": "+52 55 4010 2468",
+    "giftingCityNote": "Product deliveries to the studio kitchen in Roma Norte, Mexico City"
+  }
+}

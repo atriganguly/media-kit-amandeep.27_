@@ -15,6 +15,23 @@ export const IMAGE_FIELD_KEYS = [
   'logoUrl',
   'image',
   'imageUrl',
+  'avatar',
+];
+
+/** Text that is usually longer than one line: always edited in a multi-line box. */
+export const LONG_TEXT_KEYS = [
+  'bio',
+  'editorialBio',
+  'editorialNote',
+  'summary',
+  'description',
+  'clientQuote',
+  'quote',
+  'text',
+  'answer',
+  'pullQuote',
+  'storyParagraphs',
+  'privateInquiryMessage',
 ];
 
 function isContainer(v: Json | undefined): v is Container {
@@ -131,6 +148,85 @@ export function cloneTemplate(sample: Json): Json {
     out[key] = cloneTemplate(sample[key]);
   }
   return out;
+}
+
+function isPlainObject(v: Json | undefined): v is { [k: string]: Json } {
+  return v !== null && v !== undefined && typeof v === 'object' && !Array.isArray(v);
+}
+
+// First non-empty list at `path` inside `node`. A list position in the path matches that
+// position first, then any other, so a sibling's list can serve as the sample.
+function firstFilledList(node: Json | undefined, path: Path): Json[] | undefined {
+  if (path.length === 0) return Array.isArray(node) && node.length > 0 ? node : undefined;
+  const [head, ...rest] = path;
+  if (typeof head === 'number') {
+    if (!Array.isArray(node)) return undefined;
+    const order = [head, ...node.keys()].filter((i, n, all) => i < node.length && all.indexOf(i) === n);
+    for (const i of order) {
+      const hit = firstFilledList(node[i], rest);
+      if (hit) return hit;
+    }
+    return undefined;
+  }
+  if (!isPlainObject(node) || !hasOwn(node, head)) return undefined;
+  return firstFilledList(node[head], rest);
+}
+
+/**
+ * A sample item for the list at `arrayPath`: its own first item, else the first item of the
+ * same list elsewhere in `doc` (e.g. another campaign's metrics), else in `samples` (e.g. the
+ * published kit and the designs' sample kits). Undefined when no example exists anywhere.
+ */
+export function findItemSample(doc: Json, arrayPath: Path, samples: Json[] = []): Json | undefined {
+  for (const source of [doc, ...samples]) {
+    const hit = firstFilledList(source, arrayPath);
+    if (hit) return hit[0];
+  }
+  return undefined;
+}
+
+/** A short code not used by any item of `list`, e.g. `metric-3` next to `metric-1`, `metric-2`. */
+export function uniqueItemId(list: Json[], arrayPath: Path): string {
+  const taken = new Set(
+    list.map((item) => (isPlainObject(item) && typeof item.id === 'string' ? item.id : '')).filter(Boolean),
+  );
+  const firstId = [...taken][0];
+  let base = firstId?.replace(/-?\d+$/, '') ?? '';
+  if (!base) {
+    const named = [...arrayPath].reverse().find((p): p is string => typeof p === 'string') ?? 'item';
+    base = named
+      .replace(/([a-z0-9])([A-Z])/g, '$1-$2')
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '')
+      .replace(/(ie)?s$/, (_m, ie) => (ie ? 'y' : '')) || 'item';
+  }
+  let n = list.length + 1;
+  while (taken.has(`${base}-${n}`)) n++;
+  return `${base}-${n}`;
+}
+
+/**
+ * A blank new item for the list at `arrayPath`, shaped like an existing example (see
+ * findItemSample), with a fresh short code when items have one. Plain text when there is no
+ * example anywhere.
+ */
+export function newListItem(doc: Json, arrayPath: Path, samples: Json[] = []): Json {
+  const list = getAt(doc, arrayPath);
+  if (!Array.isArray(list)) throw new Error(`Not an array at ${formatPath(arrayPath)}`);
+  const sample = findItemSample(doc, arrayPath, samples);
+  if (sample === undefined) return '';
+  const item = cloneTemplate(sample);
+  if (isPlainObject(item) && hasOwn(item, 'id') && typeof item.id === 'string') {
+    item.id = uniqueItemId(list, arrayPath);
+  }
+  return item;
+}
+
+/** Should the text at `path` use a multi-line box? Decided by name, so it never flips mid-typing. */
+export function isLongTextPath(path: Path): boolean {
+  const named = [...path].reverse().find((p): p is string => typeof p === 'string');
+  return named !== undefined && LONG_TEXT_KEYS.includes(named);
 }
 
 export function kindOf(v: Json): 'string' | 'number' | 'boolean' | 'null' | 'array' | 'object' {

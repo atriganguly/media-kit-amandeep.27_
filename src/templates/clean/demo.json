@@ -5,440 +5,437 @@
     "lastUpdated": "December 2026",
     "liveUrl": "https://atriganguly.github.io/media-kit-builder-plus/",
     "canonicalPdfPath": "./media-kit.pdf",
-    "pdfFileName": "Priya-Nair-Media-Kit.pdf",
-    "editionLabel": "Partnership Overview"
+    "pdfFileName": "Freya-Lindqvist-Media-Kit.pdf",
+    "editionLabel": "Partnerships 2027"
   },
   "creator": {
-    "fullName": "Priya Nair",
-    "initials": "PN",
-    "handle": "@priya.makes",
-    "instagramUrl": "https://instagram.com/priya.makes",
-    "tiktokHandle": "@priyamakes",
-    "tagline": "Slow Mornings, Mindful Travel & Everyday Style",
-    "editorialBio": "Priya Nair makes calm, practical content about slowing down. She shares simple self-care rituals, thoughtful trips that leave room to rest, and everyday outfits that feel easy to wear. Her warm, honest voice has built a friendly community of readers who save her routines and try them at home.",
+    "fullName": "Freya Lindqvist",
+    "initials": "FL",
+    "handle": "@freya.slowmornings",
+    "instagramUrl": "https://instagram.com/freya.slowmornings",
+    "tiktokHandle": "@freya.slowmornings",
+    "tagline": "Gentle movement, honest food, deep rest and a calmer home.",
+    "editorialBio": "Freya is a Copenhagen pilates teacher turned writer who makes slow, saveable content about feeling well without the noise. Her community of mostly women aged 25 to 44 comes back for her morning flows, simple seasonal recipes, wind-down rituals and low-waste home ideas, and they try what she shares.",
     "pillarsList": [
-      "Simple Self-Care Rituals",
-      "Mindful Travel & Slow Itineraries",
-      "Everyday Style & Easy Outfits"
+      "Move: pilates and gentle strength",
+      "Nourish: seasonal, simple food",
+      "Rest: sleep and wind-down rituals",
+      "Home: calm, low-waste living"
     ],
     "locations": [
-      "Toronto",
-      "Vancouver",
-      "Austin"
+      "Copenhagen",
+      "Stockholm",
+      "London"
     ],
-    "heroPortraitUrl": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1200&q=85",
-    "heroPortraitAlt": "Portrait of Priya Nair"
+    "heroPortraitUrl": "https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?fm=jpg&fit=crop&w=900&h=1125&q=80&crop=focalpoint&fp-x=0.37&fp-y=0.52&fp-z=1.12",
+    "heroPortraitAlt": "Freya smiling in warm evening light outdoors"
   },
   "verticals": [
     {
       "id": "all",
       "label": "Everything",
       "shortLabel": "All",
-      "description": "A full view of Priya's self-care, travel, and everyday style content."
+      "description": "The full picture: movement, food, rest and home."
     },
     {
-      "id": "self-care",
-      "label": "Self-Care Rituals",
-      "shortLabel": "Self-Care",
-      "description": "Easy skincare routines, bath rituals, and calm evening habits."
+      "id": "move",
+      "label": "Move",
+      "shortLabel": "Move",
+      "description": "Pilates flows, mobility and gentle strength for real schedules."
     },
     {
-      "id": "mindful-travel",
-      "label": "Mindful Travel",
-      "shortLabel": "Travel",
-      "description": "Slow trips, rest-first itineraries, and stays that feel restorative."
+      "id": "nourish",
+      "label": "Nourish",
+      "shortLabel": "Nourish",
+      "description": "Seasonal recipes, teas and mindful everyday eating."
     },
     {
-      "id": "everyday-style",
-      "label": "Everyday Style",
-      "shortLabel": "Style",
-      "description": "Simple outfits, knitwear, and accessories that work for real life."
+      "id": "rest",
+      "label": "Rest",
+      "shortLabel": "Rest",
+      "description": "Sleep, evening rituals and recovery."
+    },
+    {
+      "id": "home",
+      "label": "Home",
+      "shortLabel": "Home",
+      "description": "Natural materials, low-waste habits and a calmer home."
     }
   ],
   "headlineMetrics": [
     {
-      "id": "reach",
-      "label": "30-Day Accounts Reached",
-      "value": "1.2M",
-      "sublabel": "+28% Year over Year",
-      "benchmarkNote": "210K Core Community"
+      "id": "instagram",
+      "label": "Instagram",
+      "value": "142K",
+      "sublabel": "followers",
+      "benchmarkNote": "Up 61% this year"
     },
     {
-      "id": "reel-views",
-      "label": "Avg. Reel Views",
+      "id": "youtube",
+      "label": "YouTube",
+      "value": "61K",
+      "sublabel": "subscribers",
+      "benchmarkNote": "9:40 average watch time"
+    },
+    {
+      "id": "newsletter",
+      "label": "Sunday Letter",
+      "value": "28K",
+      "sublabel": "newsletter readers",
+      "benchmarkNote": "58% open rate"
+    },
+    {
+      "id": "engagement",
+      "label": "Engagement",
+      "value": "4.9%",
+      "sublabel": "average per post",
+      "benchmarkNote": "About twice the wellness average"
+    },
+    {
+      "id": "saves",
+      "label": "Saves",
+      "value": "6.8%",
+      "sublabel": "of people reached",
+      "benchmarkNote": "Routines people keep"
+    },
+    {
+      "id": "reels",
+      "label": "Reels",
       "value": "96K",
-      "sublabel": "61% Watched to the End",
-      "benchmarkNote": "Top 5% Lifestyle Creators"
-    },
-    {
-      "id": "save-rate",
-      "label": "Save-to-Reach Ratio",
-      "value": "5.1%",
-      "sublabel": "Readers Save to Try Later",
-      "benchmarkNote": "2.4x Lifestyle Average"
-    },
-    {
-      "id": "community",
-      "label": "Community Replies",
-      "value": "18K",
-      "sublabel": "Average Monthly Comments",
-      "benchmarkNote": "Warm, Engaged Audience"
+      "sublabel": "average views",
+      "benchmarkNote": "Last 90 days"
     }
   ],
   "formatPerformance": [
     {
-      "format": "Reels (9:16)",
-      "avgViewsOrReach": "96,000 Avg. Plays",
-      "primaryKpiLabel": "Avg. Watch Completion",
-      "primaryKpiValue": "41.2%",
-      "secondaryKpiLabel": "Avg. Shares + Saves",
-      "secondaryKpiValue": "7,850",
-      "editorialNote": "Step-by-step routines, slow travel walkthroughs, and quick outfit ideas."
+      "format": "Instagram Reels",
+      "avgViewsOrReach": "96K",
+      "primaryKpiLabel": "Saves",
+      "primaryKpiValue": "6.8%",
+      "secondaryKpiLabel": "Shares",
+      "secondaryKpiValue": "1.2K",
+      "editorialNote": "Short flows and recipes people save to come back to."
     },
     {
-      "format": "Carousels (4:5)",
-      "avgViewsOrReach": "52,000 Avg. Reach",
-      "primaryKpiLabel": "Engagement Rate",
-      "primaryKpiValue": "6.3%",
-      "secondaryKpiLabel": "Avg. Bookmarks / Saves",
-      "secondaryKpiValue": "4,200",
-      "editorialNote": "Printable checklists, packing lists, and simple outfit formulas."
-    },
-    {
-      "format": "Story Check-Ins",
-      "avgViewsOrReach": "21,300 Avg. Views",
-      "primaryKpiLabel": "Link Tap Rate",
-      "primaryKpiValue": "3.8%",
-      "secondaryKpiLabel": "Poll & Question Replies",
+      "format": "Carousels",
+      "avgViewsOrReach": "71K",
+      "primaryKpiLabel": "Saves",
+      "primaryKpiValue": "8.1%",
+      "secondaryKpiLabel": "Swipe-through",
       "secondaryKpiValue": "74%",
-      "editorialNote": "Daily check-ins, quick rituals, and friendly Q&A about products she uses."
+      "editorialNote": "Step-by-step routines and weekly meal plans."
+    },
+    {
+      "format": "Stories",
+      "avgViewsOrReach": "18K",
+      "primaryKpiLabel": "Link taps",
+      "primaryKpiValue": "3.6%",
+      "secondaryKpiLabel": "Replies",
+      "secondaryKpiValue": "410",
+      "editorialNote": "Everyday, unpolished and where most questions arrive."
+    },
+    {
+      "format": "YouTube long-form",
+      "avgViewsOrReach": "44K",
+      "primaryKpiLabel": "Watch time",
+      "primaryKpiValue": "9:40",
+      "secondaryKpiLabel": "Retention",
+      "secondaryKpiValue": "52%",
+      "editorialNote": "Full 20-minute classes people follow along with."
+    },
+    {
+      "format": "Sunday Letter",
+      "avgViewsOrReach": "28K",
+      "primaryKpiLabel": "Opens",
+      "primaryKpiValue": "58%",
+      "secondaryKpiLabel": "Clicks",
+      "secondaryKpiValue": "7.4%",
+      "editorialNote": "A weekly letter with one recipe, one ritual and one idea."
     }
   ],
   "audience": {
     "genderSplit": {
-      "female": 84,
-      "male": 14,
-      "other": 2
+      "female": 88,
+      "male": 11,
+      "other": 1
     },
     "ageBrackets": [
-      {
-        "range": "18–24",
-        "percentage": 12
-      },
-      {
-        "range": "25–34",
-        "percentage": 38
-      },
-      {
-        "range": "35–44",
-        "percentage": 31
-      },
-      {
-        "range": "45+",
-        "percentage": 14
-      }
+      { "range": "18-24", "percentage": 12 },
+      { "range": "25-34", "percentage": 44 },
+      { "range": "35-44", "percentage": 27 },
+      { "range": "45-54", "percentage": 12 },
+      { "range": "55+", "percentage": 5 }
     ],
     "topCountries": [
-      {
-        "country": "United States",
-        "code": "US",
-        "percentage": 41
-      },
-      {
-        "country": "Canada",
-        "code": "CA",
-        "percentage": 22
-      },
-      {
-        "country": "United Kingdom",
-        "code": "GB",
-        "percentage": 11
-      },
-      {
-        "country": "Australia",
-        "code": "AU",
-        "percentage": 8
-      },
-      {
-        "country": "New Zealand",
-        "code": "NZ",
-        "percentage": 4
-      }
+      { "country": "Denmark", "code": "DK", "percentage": 31 },
+      { "country": "Sweden", "code": "SE", "percentage": 17 },
+      { "country": "United Kingdom", "code": "GB", "percentage": 14 },
+      { "country": "Germany", "code": "DE", "percentage": 11 },
+      { "country": "United States", "code": "US", "percentage": 9 }
     ],
     "topCities": [
-      "Toronto",
-      "Vancouver",
-      "Austin",
-      "Portland",
-      "Melbourne",
-      "Auckland"
+      "Copenhagen",
+      "Stockholm",
+      "London",
+      "Aarhus",
+      "Berlin"
     ],
     "purchasingPowerSignals": [
-      {
-        "label": "Household Income Over $90K",
-        "value": "58%"
-      },
-      {
-        "label": "Bought a Skincare or Wellness Product (12m)",
-        "value": "71%"
-      },
-      {
-        "label": "Planned a Trip in the Past Year",
-        "value": "64%"
-      }
+      { "label": "Practise yoga or pilates weekly", "value": "64%" },
+      { "label": "Buy organic or local food", "value": "71%" },
+      { "label": "Have tried a product she shared", "value": "1 in 3" },
+      { "label": "Household income above national median", "value": "58%" }
     ]
   },
   "caseStudies": [
     {
-      "id": "cs-self-care-01",
-      "vertical": "self-care",
-      "verticalBadge": "Self-Care",
-      "brandName": "Willow & Sprig Tea Co.",
-      "campaignTitle": "A Slow Evening Routine with Calming Tea",
-      "deliverablesSummary": "1x 45s Reel + 4-Frame Story Sequence + 30-Day Partnership Post Boost",
-      "heroImage": "https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=900&q=80",
-      "imageAlt": "Vanity table with skincare bottles and makeup brushes",
-      "summary": "Shared an unhurried evening routine, from skincare to a warm cup of tea, filmed in soft natural light. Readers asked for the full routine in the comments.",
+      "id": "saltholm-reset",
+      "vertical": "move",
+      "verticalBadge": "Move",
+      "brandName": "Saltholm Studio",
+      "campaignTitle": "The 28-Day Gentle Reset",
+      "deliverablesSummary": "4 Reels, 1 YouTube class, 4 Sunday Letter features, 28 days of Stories",
+      "heroImage": "https://images.unsplash.com/photo-1552196563-55cd4e45efb3?fm=jpg&fit=crop&w=1200&q=80",
+      "imageAlt": "A woman sitting cross-legged on a pilates mat in a bright studio",
+      "summary": "A free four-week pilates programme for Saltholm's new app. Freya filmed the classes at home, shared her own progress honestly and answered questions every evening.",
       "metrics": [
-        {
-          "label": "Reel Plays",
-          "value": "280K"
-        },
-        {
-          "label": "Link Clicks",
-          "value": "6,300"
-        },
-        {
-          "label": "Saves",
-          "value": "9,100"
-        }
+        { "label": "Programme sign-ups", "value": "4,200" },
+        { "label": "Finished all 28 days", "value": "61%" },
+        { "label": "Saves across the series", "value": "38K" }
       ],
-      "clientQuote": "Priya's routine video brought in more new customers than any post we had run before. The comments felt genuinely warm."
+      "clientQuote": "Our best-retained cohort ever. People trusted her pace."
     },
     {
-      "id": "cs-everyday-style-01",
-      "vertical": "everyday-style",
-      "verticalBadge": "Everyday Style",
-      "brandName": "Harbor Lane Timepieces",
-      "campaignTitle": "Easy Days in Knitwear and a Simple Watch",
-      "deliverablesSummary": "1x Reel + 5-Slide Outfit Carousel + Dual-Use Product Stills",
-      "heroImage": "https://images.unsplash.com/photo-1524592094714-0f0654e20314?auto=format&fit=crop&w=900&q=80",
-      "imageAlt": "Wristwatch styled with a knitted sweater",
-      "summary": "Paired a simple everyday watch with soft knitwear and relaxed trousers, showing how one accessory can turn a basic outfit into a complete look.",
+      "id": "nattro-wind-down",
+      "vertical": "rest",
+      "verticalBadge": "Rest",
+      "brandName": "Nattro Sleep",
+      "campaignTitle": "The Wind-Down Hour",
+      "deliverablesSummary": "3 Reels, 1 carousel, a Sunday Letter essay, 90-day usage",
+      "heroImage": "https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?fm=jpg&fit=crop&w=1200&q=80",
+      "imageAlt": "A calm bedroom with linen bedding and a warm bedside lamp",
+      "summary": "An evening routine series built around Nattro's linen bedding and sleep mask, filmed in Freya's own bedroom in real evening light.",
       "metrics": [
-        {
-          "label": "Carousel Saves",
-          "value": "5,400"
-        },
-        {
-          "label": "Store Visits Tracked",
-          "value": "310"
-        },
-        {
-          "label": "Campaign Reach",
-          "value": "142K"
-        }
-      ]
+        { "label": "Reel views", "value": "640K" },
+        { "label": "Code sales", "value": "1,180" },
+        { "label": "Link click-through", "value": "3.4%" }
+      ],
+      "clientQuote": "The calmest launch we have done, and the most sold."
     },
     {
-      "id": "cs-mindful-travel-01",
-      "vertical": "mindful-travel",
-      "verticalBadge": "Mindful Travel",
-      "brandName": "Lantern Hill Retreats",
-      "campaignTitle": "Two Slow Days by the Water",
-      "deliverablesSummary": "2x Travel Reels + 1x Slow Itinerary Carousel + 12-Frame Story Diary",
-      "heroImage": "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=900&q=80",
-      "imageAlt": "Hotel terrace with a pool overlooking the water",
-      "summary": "Documented a slow weekend of morning walks, quiet breakfasts, and an afternoon by the pool, with a simple itinerary readers could copy for their own trip.",
+      "id": "rolig-ritual",
+      "vertical": "nourish",
+      "verticalBadge": "Nourish",
+      "brandName": "Rolig Tea Co.",
+      "campaignTitle": "A Slower Afternoon",
+      "deliverablesSummary": "2 Reels, 1 recipe carousel, Stories with link, newsletter recipe",
+      "heroImage": "https://images.unsplash.com/photo-1558160074-4d7d8bdf4256?fm=jpg&fit=crop&w=1200&q=80",
+      "imageAlt": "A clay teapot and a glass of amber tea on a wooden tray",
+      "summary": "Three seasonal tea rituals for Rolig's autumn blend, from a four-minute pause at the desk to a Sunday tea with friends.",
       "metrics": [
-        {
-          "label": "Total Campaign Reach",
-          "value": "430K"
-        },
-        {
-          "label": "Booking Enquiries",
-          "value": "88"
-        },
-        {
-          "label": "Story Completion Rate",
-          "value": "87%"
-        }
-      ]
+        { "label": "Link clicks", "value": "9,800" },
+        { "label": "Blend sold out", "value": "2x" },
+        { "label": "Carousel saves", "value": "12K" }
+      ],
+      "clientQuote": ""
     }
   ],
   "brandPartners": [
-    {
-      "name": "WILLOW & SPRIG TEA CO.",
-      "vertical": "self-care",
-      "tier": "Core"
-    },
-    {
-      "name": "MOSS LANE SKINCARE",
-      "vertical": "self-care",
-      "tier": "Growth"
-    },
-    {
-      "name": "BRIGHTWATER BATH CO.",
-      "vertical": "self-care",
-      "tier": "Select"
-    },
-    {
-      "name": "NORTHBROOK TRAVEL KITS",
-      "vertical": "mindful-travel",
-      "tier": "Core"
-    },
-    {
-      "name": "LANTERN HILL RETREATS",
-      "vertical": "mindful-travel",
-      "tier": "Growth"
-    },
-    {
-      "name": "DRIFTWOOD JOURNAL CO.",
-      "vertical": "mindful-travel",
-      "tier": "Select"
-    },
-    {
-      "name": "HARBOR LANE TIMEPIECES",
-      "vertical": "everyday-style",
-      "tier": "Core"
-    },
-    {
-      "name": "SUNNYSIDE KNITWEAR",
-      "vertical": "everyday-style",
-      "tier": "Growth"
-    },
-    {
-      "name": "TALLOW & THREAD LINENS",
-      "vertical": "everyday-style",
-      "tier": "Select"
-    }
+    { "name": "Saltholm Studio", "vertical": "move", "tier": "Long-term" },
+    { "name": "Fjordmat Mats", "vertical": "move", "tier": "Partner" },
+    { "name": "Rolig Tea Co.", "vertical": "nourish", "tier": "Long-term" },
+    { "name": "Ellevik Oat Mill", "vertical": "nourish", "tier": "Partner" },
+    { "name": "Nattro Sleep", "vertical": "rest", "tier": "Long-term" },
+    { "name": "Vinterbad Spa", "vertical": "rest", "tier": "Partner" },
+    { "name": "Halmgaard Linen", "vertical": "home", "tier": "Long-term" },
+    { "name": "Kalkvaerk Ceramics", "vertical": "home", "tier": "Partner" }
   ],
   "pricing": {
     "defaultPublicVisible": true,
     "remoteFlagUrl": "",
-    "currencySymbol": "$",
+    "currencySymbol": "€",
     "packages": [
       {
-        "id": "pkg-reel",
-        "name": "The Everyday Reel",
-        "verticalFit": [
-          "all",
-          "self-care",
-          "mindful-travel",
-          "everyday-style"
-        ],
-        "startingPriceUsd": 3500,
-        "turnaroundDays": 7,
-        "deliverables": [
-          "1x 30–45s vertical Reel (filmed and edited)",
-          "Cross-post to TikTok included upon request",
-          "3-Frame Story mention with a tracked link",
-          "14-day post-campaign summary report"
-        ],
-        "idealFor": "Product launches, routine demos, and quick travel or outfit ideas."
-      },
-      {
-        "id": "pkg-story-series",
-        "name": "The Slow Story Series",
-        "verticalFit": [
-          "all",
-          "self-care",
-          "everyday-style"
-        ],
+        "id": "single-story",
+        "name": "One Gentle Story",
+        "verticalFit": ["move", "nourish", "rest", "home"],
         "startingPriceUsd": 2400,
-        "turnaroundDays": 5,
-        "deliverables": [
-          "Up to 5x photos in a 4:5 carousel",
-          "Detailed caption with product details and how-to steps",
-          "2-Frame Story spotlight with product tags",
-          "3 photos licensed for brand social use"
-        ],
-        "idealFor": "Everyday styling, skincare routines, and seasonal wardrobe edits."
-      },
-      {
-        "id": "pkg-travel-feature",
-        "name": "The Travel & Ritual Feature",
-        "verticalFit": [
-          "all",
-          "mindful-travel"
-        ],
-        "startingPriceUsd": 7800,
         "turnaroundDays": 10,
         "deliverables": [
-          "2x travel Reels + 1x slow itinerary carousel",
-          "10-Frame Story diary across a two-day stay",
-          "12 photos for your own website and brochures",
-          "30-Day Partnership Post boost included"
+          "1 Instagram Reel or carousel",
+          "3-frame Story set with link",
+          "30 days of organic usage"
         ],
-        "idealFor": "Hotel stays, retreat weekends, and destination features."
+        "idealFor": "Launching one product with a clear, honest demo."
+      },
+      {
+        "id": "ritual-series",
+        "name": "The Ritual Series",
+        "verticalFit": ["move", "nourish", "rest", "home"],
+        "startingPriceUsd": 6800,
+        "turnaroundDays": 21,
+        "deliverables": [
+          "3 Reels built as a short series",
+          "1 Sunday Letter feature",
+          "Stories across 2 weeks",
+          "90 days of organic usage"
+        ],
+        "idealFor": "Building a habit around your product."
+      },
+      {
+        "id": "programme",
+        "name": "Programme Partner",
+        "verticalFit": ["move", "rest"],
+        "startingPriceUsd": 14500,
+        "turnaroundDays": 35,
+        "deliverables": [
+          "A 2-4 week programme or challenge",
+          "1 YouTube class and 4 Reels",
+          "Weekly newsletter features",
+          "Live Q&A and community support"
+        ],
+        "idealFor": "Apps, studios and sleep brands that want sign-ups."
       }
     ],
     "usageRightsMultipliers": [
-      {
-        "id": "usage-organic",
-        "label": "Organic Posts & Reposts Only",
-        "multiplier": 1,
-        "description": "Standard organic posting plus reposts on the brand's social accounts."
-      },
-      {
-        "id": "usage-30d",
-        "label": "30-Day Partnership Ads",
-        "multiplier": 1.3,
-        "description": "Brand can run the post as a partnership ad for 30 days."
-      },
-      {
-        "id": "usage-90d",
-        "label": "90-Day Paid Social Licensing",
-        "multiplier": 1.7,
-        "description": "Use of the content in paid social and on the brand's website for 90 days."
-      }
+      { "id": "organic", "label": "Organic only", "multiplier": 1, "description": "Posted on my channels; you may reshare." },
+      { "id": "paid-90", "label": "Paid ads, 90 days", "multiplier": 1.35, "description": "Whitelisting or use in your paid social." },
+      { "id": "paid-365", "label": "Paid ads, 12 months", "multiplier": 1.75, "description": "Paid social, web and email for a year." }
     ],
     "exclusivityMultipliers": [
-      {
-        "id": "excl-none",
-        "label": "No Category Exclusivity",
-        "multiplier": 1,
-        "description": "Standard calendar with no restrictions on other brands."
-      },
-      {
-        "id": "excl-30d",
-        "label": "30-Day Category Lock",
-        "multiplier": 1.2,
-        "description": "No competing brands in the same category for 30 days."
-      },
-      {
-        "id": "excl-90d",
-        "label": "90-Day Category Exclusivity",
-        "multiplier": 1.45,
-        "description": "Category protection across all channels for 90 days."
-      }
+      { "id": "none", "label": "No exclusivity", "multiplier": 1, "description": "Standard terms." },
+      { "id": "30-day", "label": "30-day category hold", "multiplier": 1.15, "description": "No competing brand in your category for 30 days." },
+      { "id": "90-day", "label": "90-day category hold", "multiplier": 1.4, "description": "No competing brand in your category for 90 days." }
     ],
-    "privateInquiryMessage": "Multi-post campaigns, longer partnerships, and custom packages are planned around each brand's goals. Reach out with a short note about your product and timing, and we'll put a plan together."
+    "privateInquiryMessage": "My current rates are shared on request so every proposal fits the brief. Write to me with your timing and I will reply within two working days."
   },
   "contact": {
-    "representationLabel": "Booking & partnerships",
-    "managerName": "Fieldnote Creative Management",
-    "bookingEmail": "hello@fieldnote.example",
-    "pressEmail": "press@fieldnote.example",
-    "phoneDisplay": "+1 (555) 010-0177",
-    "giftingCityNote": "Gifting & PR mail: Toronto • Vancouver • Austin"
+    "representationLabel": "Partnerships",
+    "managerName": "Astrid Holm, Stille Talent",
+    "bookingEmail": "hello@freya-lindqvist.example",
+    "pressEmail": "press@freya-lindqvist.example",
+    "phoneDisplay": "+45 31 00 47 00",
+    "giftingCityNote": "Gifting to Copenhagen only, by agreement. Plastic-free packaging, please."
+  },
+  "expanded": {
+    "storyHeadline": "Feeling well should feel calm, not like another job.",
+    "storyParagraphs": [
+      "I started sharing short pilates flows from my small Copenhagen flat in 2019, after years of teaching classes that promised quick results. I wanted to show the slower version: ten minutes on the floor, a proper breakfast, an early night.",
+      "Today my community is mostly women between 25 and 44 who are tired of being told to do more. They save my routines, cook the recipes on Sunday and write back every week. That trust is the reason I say no to most offers.",
+      "I only work with brands I would use without being paid: natural materials, honest claims and products that make an ordinary day a little gentler."
+    ],
+    "pullQuote": "I would rather a thousand people keep a habit than a million people watch it once.",
+    "values": [
+      { "title": "Honest claims", "text": "No miracle language, no before-and-after. I test every product for at least three weeks." },
+      { "title": "Kind to the planet", "text": "Natural or recycled materials, low-waste packaging and repairable over replaceable." },
+      { "title": "Real pace", "text": "Routines that fit a working week, shown in real time and real light." }
+    ],
+    "milestones": [
+      { "year": "2019", "title": "First floor flow", "text": "Ten-minute pilates videos filmed on a phone in a Copenhagen flat." },
+      { "year": "2021", "title": "Sunday Letter begins", "text": "A weekly letter with one recipe, one ritual and one idea." },
+      { "title": "Slow Pilates on YouTube", "year": "2022", "text": "Full-length classes; 61K subscribers today." },
+      { "year": "2024", "title": "The 28-Day Reset", "text": "First programme with Saltholm Studio: 4,200 sign-ups." },
+      { "year": "2025", "title": "100K on Instagram", "text": "Reached organically, without giveaways." },
+      { "year": "2026", "title": "Wind-down workshops", "text": "Sold-out evening workshops in Copenhagen and Stockholm." }
+    ],
+    "extendedMetrics": [
+      { "id": "reach", "label": "Monthly reach", "value": "1.9M", "note": "Instagram, last 90 days" },
+      { "id": "watch", "label": "Average watch time", "value": "9:40", "note": "YouTube classes" },
+      { "id": "retention", "label": "Class retention", "value": "52%", "note": "Watched past the halfway mark" },
+      { "id": "open", "label": "Newsletter opens", "value": "58%", "note": "Sunday Letter, 28K readers" },
+      { "id": "clicks", "label": "Newsletter clicks", "value": "7.4%", "note": "Industry average is about 2%" },
+      { "id": "returning", "label": "Returning viewers", "value": "64%", "note": "Watched three or more Reels" },
+      { "id": "shares", "label": "Shares per Reel", "value": "1.2K", "note": "Sent to a friend" },
+      { "id": "signups", "label": "Programme sign-ups", "value": "4,200", "note": "28-Day Gentle Reset" }
+    ],
+    "growthLabel": "Instagram followers (thousands), 2026",
+    "growth": [
+      { "label": "Jan", "value": 88 },
+      { "label": "Feb", "value": 92 },
+      { "label": "Mar", "value": 97 },
+      { "label": "Apr", "value": 101 },
+      { "label": "May", "value": 106 },
+      { "label": "Jun", "value": 111 },
+      { "label": "Jul", "value": 115 },
+      { "label": "Aug", "value": 120 },
+      { "label": "Sep", "value": 126 },
+      { "label": "Oct", "value": 131 },
+      { "label": "Nov", "value": 137 },
+      { "label": "Dec", "value": 142 }
+    ],
+    "growthNote": "Steady, organic growth: no giveaways and no paid follower campaigns.",
+    "testimonials": [
+      {
+        "id": "t-saltholm",
+        "quote": "Freya treats our members like her own community. The reset brought us our best-retained group of new members ever.",
+        "name": "Mette Halvorsen",
+        "role": "Head of Brand",
+        "brand": "Saltholm Studio",
+        "avatar": ""
+      },
+      {
+        "id": "t-nattro",
+        "quote": "She turned a bedding launch into an evening ritual people actually adopted. Calm content, very real sales.",
+        "name": "Jonas Aagaard",
+        "role": "Partnerships Lead",
+        "brand": "Nattro Sleep",
+        "avatar": ""
+      },
+      {
+        "id": "t-rolig",
+        "quote": "Thoughtful from the first call. She pushed back on one claim, and she was right.",
+        "name": "Clara Wessel",
+        "role": "Founder",
+        "brand": "Rolig Tea Co.",
+        "avatar": ""
+      },
+      {
+        "id": "t-reader",
+        "quote": "The Sunday Letter is the one email I read slowly, with tea. I have kept the morning flow for two years.",
+        "name": "Ingrid S.",
+        "role": "Reader since 2021",
+        "brand": "",
+        "avatar": ""
+      }
+    ],
+    "process": [
+      { "title": "Hello", "text": "Send your brief, timing and budget. I reply within two working days." },
+      { "title": "Try it", "text": "I use the product for at least three weeks before we agree on a plan." },
+      { "title": "Shape the idea", "text": "A short concept with formats, dates and what success looks like." },
+      { "title": "Create slowly", "text": "Filmed in natural light at home; one round of feedback included." },
+      { "title": "Share the results", "text": "A results report 14 and 30 days after posting." }
+    ],
+    "faqs": [
+      { "question": "How far ahead should we book?", "answer": "Four to six weeks for single posts, eight weeks for programmes." },
+      { "question": "Can we use the content in ads?", "answer": "Yes, with a paid usage add-on. Organic resharing is always included." },
+      { "question": "Do you accept gifted products?", "answer": "Only with no obligation to post, and only things I would genuinely use." },
+      { "question": "Which categories do you not work with?", "answer": "Diet pills, detox teas, fast fashion and anything with miracle claims." },
+      { "question": "Do you work in Danish and English?", "answer": "Yes. Content can be filmed in either, with subtitles in both." }
+    ],
+    "recognition": [
+      "Columnist, 'Slow Sundays', Hygge Quarterly (2025-26)",
+      "Shortlisted, Nordic Wellness Creator of the Year 2026",
+      "Guest teacher, Stille Retreat, Bornholm"
+    ],
+    "contentWall": [
+      { "id": "w1", "image": "https://images.unsplash.com/photo-1510894347713-fc3ed6fdf539?fm=jpg&fit=crop&w=900&q=80", "imageAlt": "A woman stretching with hands joined behind her back on a teal mat", "instagramUrl": "", "caption": "Morning flow, ten minutes" },
+      { "id": "w2", "image": "https://images.unsplash.com/photo-1517487881594-2787fef5ebf7?fm=jpg&fit=crop&w=900&q=80", "imageAlt": "A cup of coffee on white linen with dried flowers", "instagramUrl": "", "caption": "Slow Sunday, linen and coffee" },
+      { "id": "w3", "image": "https://images.unsplash.com/photo-1490645935967-10de6ba17061?fm=jpg&fit=crop&w=900&q=80", "imageAlt": "A bright bowl of greens, eggs and tomatoes on a wooden table", "instagramUrl": "", "caption": "The Tuesday bowl" },
+      { "id": "w4", "image": "https://images.unsplash.com/photo-1507652313519-d4e9174996dd?fm=jpg&fit=crop&w=900&q=80", "imageAlt": "A pale stone bathtub beside a plant against a textured wall", "instagramUrl": "", "caption": "Evening bath ritual" },
+      { "id": "w5", "image": "https://images.unsplash.com/photo-1593811167562-9cef47bfc4d7?fm=jpg&fit=crop&w=900&q=80", "imageAlt": "Hands holding a brass singing bowl and wooden striker", "instagramUrl": "", "caption": "Five minutes of sound" },
+      { "id": "w6", "image": "https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?fm=jpg&fit=crop&w=900&q=80", "imageAlt": "A stack of pale blue handmade ceramic plates on a wooden table", "instagramUrl": "", "caption": "Kalkvaerk ceramics at home" },
+      { "id": "w7", "image": "https://images.unsplash.com/photo-1600881333168-2ef49b341f30?fm=jpg&fit=crop&w=900&q=80", "imageAlt": "A woman in a downward dog pose on a mat in a calm studio", "instagramUrl": "", "caption": "Saltholm reset, day 12" },
+      { "id": "w8", "image": "https://images.unsplash.com/photo-1547592180-85f173990554?fm=jpg&fit=crop&w=900&q=80", "imageAlt": "A plate of green beans, quinoa and roasted vegetables", "instagramUrl": "", "caption": "Sunday batch cooking" },
+      { "id": "w9", "image": "https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?fm=jpg&fit=crop&w=900&q=80", "imageAlt": "A light living room with a linen sofa, round mirror and wooden table", "instagramUrl": "", "caption": "A calmer living room" }
+    ]
   },
   "templateData": {
     "clean": {
-      "availability": "Currently booking collaborations",
+      "availability": "Booking partnerships for spring 2027",
       "values": [
-        {
-          "title": "Honest reviews",
-          "text": "I only share what I would use myself."
-        },
-        {
-          "title": "Calm, clear content",
-          "text": "Simple storytelling with plenty of white space."
-        },
-        {
-          "title": "Reliable delivery",
-          "text": "On time, every time, with a short recap."
-        }
+        { "title": "Three weeks first", "text": "I use every product for at least three weeks before I share it." },
+        { "title": "Clear labels", "text": "Every paid post is marked as an ad, in both languages." },
+        { "title": "Results report", "text": "You get the real numbers 14 and 30 days after posting." }
       ]
     }
   }

@@ -1,0 +1,764 @@
+{
+  "meta": {
+    "demoMode": true,
+    "template": "maison",
+    "palette": "claret",
+    "lastUpdated": "December 2026",
+    "liveUrl": "https://atriganguly.github.io/media-kit-builder-plus/",
+    "canonicalPdfPath": "./media-kit.pdf",
+    "pdfFileName": "Amara-Okafor-Media-Kit.pdf",
+    "ogImage": "",
+    "editionLabel": "Media kit 2026 / 27"
+  },
+  "creator": {
+    "fullName": "Amara Okafor",
+    "initials": "AO",
+    "handle": "@amara.okafor.style",
+    "instagramUrl": "https://instagram.com/amara.okafor.style",
+    "tiktokHandle": "@amaraokafor.style",
+    "tagline": "Street-luxury styling, statement bags and Afro-luxe jewellery, from Lagos to London.",
+    "editorialBio": "Amara styles the space between the Lagos market and the London runway: one investment bag, ten ways to wear it, and the young African designers worth your money. Her audience of style-literate women, 18 to 34, shares her looks in group chats and buys the pieces the same week.",
+    "pillarsList": [
+      "Bag styling & the one-bag edit",
+      "Afro-luxe designers & jewellery",
+      "Street-style OOTDs, Lagos and London",
+      "Resale, archive and smart buying"
+    ],
+    "locations": [
+      "Lagos",
+      "London"
+    ],
+    "heroPortraitUrl": "https://images.unsplash.com/photo-1531123897727-8f129e1688ce?fm=jpg&fit=crop&w=1000&q=80",
+    "heroPortraitAlt": "Amara in a printed collar top against a deep red wall, looking into the camera"
+  },
+  "verticals": [
+    {
+      "id": "all",
+      "label": "Everything I style",
+      "shortLabel": "All",
+      "description": "Bags, jewellery, street style and resale, together."
+    },
+    {
+      "id": "bags",
+      "label": "Bags & leather goods",
+      "shortLabel": "Bags",
+      "description": "Handbags, small leather goods and the one-bag edit."
+    },
+    {
+      "id": "jewellery",
+      "label": "Jewellery & accessories",
+      "shortLabel": "Jewellery",
+      "description": "Gold, stacking, eyewear and finishing pieces."
+    },
+    {
+      "id": "resale",
+      "label": "Resale & street style",
+      "shortLabel": "Resale",
+      "description": "Archive finds, resale apps, sneakers and outerwear."
+    }
+  ],
+  "headlineMetrics": [
+    {
+      "id": "ig-followers",
+      "label": "Instagram followers",
+      "value": "412K",
+      "sublabel": "+54% in 12 months",
+      "benchmarkNote": "All organic growth"
+    },
+    {
+      "id": "tiktok-followers",
+      "label": "TikTok followers",
+      "value": "286K",
+      "sublabel": "188K avg. views",
+      "benchmarkNote": "71% watch-through"
+    },
+    {
+      "id": "reel-views",
+      "label": "Avg. Reel views",
+      "value": "214K",
+      "sublabel": "0.52 views per follower",
+      "benchmarkNote": "Last 90 days"
+    },
+    {
+      "id": "engagement",
+      "label": "Engagement rate",
+      "value": "4.6%",
+      "sublabel": "By followers",
+      "benchmarkNote": "Fashion median is about 1.5%"
+    },
+    {
+      "id": "sends",
+      "label": "Sends per reach",
+      "value": "3.1%",
+      "sublabel": "Shared in DMs and group chats",
+      "benchmarkNote": "Strongest buying signal"
+    },
+    {
+      "id": "link-ctr",
+      "label": "Story link CTR",
+      "value": "2.3%",
+      "sublabel": "41K avg. Story views",
+      "benchmarkNote": "Last 90 days"
+    }
+  ],
+  "formatPerformance": [
+    {
+      "format": "TikTok styling videos",
+      "avgViewsOrReach": "188K avg. views",
+      "primaryKpiLabel": "Watch-through",
+      "primaryKpiValue": "71%",
+      "secondaryKpiLabel": "Shares per video",
+      "secondaryKpiValue": "3.9K",
+      "editorialNote": "Fast try-ons and one-bag-five-ways edits that put a product in front of new eyes."
+    },
+    {
+      "format": "Instagram Reels",
+      "avgViewsOrReach": "214K avg. views",
+      "primaryKpiLabel": "Sends per Reel",
+      "primaryKpiValue": "6.6K",
+      "secondaryKpiLabel": "Saves per Reel",
+      "secondaryKpiValue": "5.1K",
+      "editorialNote": "Street-style looks shot on location in Lagos and London, sent straight to group chats."
+    },
+    {
+      "format": "Carousels",
+      "avgViewsOrReach": "168K avg. reach",
+      "primaryKpiLabel": "Saves per carousel",
+      "primaryKpiValue": "7.9K",
+      "secondaryKpiLabel": "Engagement",
+      "secondaryKpiValue": "5.2%",
+      "editorialNote": "Outfit breakdowns with every piece tagged and priced, saved as a shopping list."
+    },
+    {
+      "format": "Stories with links",
+      "avgViewsOrReach": "41K avg. views",
+      "primaryKpiLabel": "Link click rate",
+      "primaryKpiValue": "2.3%",
+      "secondaryKpiLabel": "Code uses per campaign",
+      "secondaryKpiValue": "2.4K",
+      "editorialNote": "Daily outfit notes, polls and drop alerts with a link and a personal code."
+    }
+  ],
+  "audience": {
+    "genderSplit": {
+      "female": 78,
+      "male": 20,
+      "other": 2
+    },
+    "ageBrackets": [
+      {
+        "range": "18-24",
+        "percentage": 29
+      },
+      {
+        "range": "25-34",
+        "percentage": 42
+      },
+      {
+        "range": "35-44",
+        "percentage": 20
+      },
+      {
+        "range": "45+",
+        "percentage": 9
+      }
+    ],
+    "topCountries": [
+      {
+        "country": "Nigeria",
+        "code": "NG",
+        "percentage": 31
+      },
+      {
+        "country": "United Kingdom",
+        "code": "GB",
+        "percentage": 24
+      },
+      {
+        "country": "United States",
+        "code": "US",
+        "percentage": 17
+      },
+      {
+        "country": "Ghana",
+        "code": "GH",
+        "percentage": 8
+      },
+      {
+        "country": "South Africa",
+        "code": "ZA",
+        "percentage": 6
+      }
+    ],
+    "topCities": [
+      "Lagos",
+      "London",
+      "Accra",
+      "Abuja",
+      "New York",
+      "Johannesburg"
+    ],
+    "purchasingPowerSignals": [
+      {
+        "label": "Bought a bag or jewellery piece I styled this year",
+        "value": "61%"
+      },
+      {
+        "label": "Spend over $150 a month on fashion",
+        "value": "48%"
+      },
+      {
+        "label": "Buy or sell on resale apps",
+        "value": "54%"
+      },
+      {
+        "label": "Shop African designers at least twice a year",
+        "value": "67%"
+      }
+    ]
+  },
+  "caseStudies": [
+    {
+      "id": "cs-oba-tote",
+      "vertical": "bags",
+      "verticalBadge": "Bags",
+      "brandName": "Ìlú Atelier",
+      "campaignTitle": "The Oba Tote drop",
+      "deliverablesSummary": "2 Reels, 1 TikTok, 1 carousel and a launch-day Story countdown",
+      "heroImage": "https://images.unsplash.com/photo-1584917865442-de89df76afd3?fm=jpg&fit=crop&w=900&q=80",
+      "imageAlt": "A red leather top-handle bag on a white plinth",
+      "summary": "A one-bag, five-looks launch for a Lagos leather house. Each Reel styled the tote for a different day of the week, and the Story countdown opened a waiting list a week before the drop.",
+      "metrics": [
+        {
+          "label": "Sold out in",
+          "value": "72 hrs"
+        },
+        {
+          "label": "Code redemptions",
+          "value": "3,180"
+        },
+        {
+          "label": "Views across the drop",
+          "value": "1.2M"
+        }
+      ],
+      "clientQuote": "The waiting list Amara built sold the first run before it reached the shop floor."
+    },
+    {
+      "id": "cs-stacked",
+      "vertical": "jewellery",
+      "verticalBadge": "Jewellery",
+      "brandName": "Sankofa & Gold",
+      "campaignTitle": "Stacked: the gold edit",
+      "deliverablesSummary": "3 Reels, 2 carousels and 6 Stories with a personal code",
+      "heroImage": "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?fm=jpg&fit=crop&w=900&q=80",
+      "imageAlt": "Crystal drop earrings laid on a green leaf",
+      "summary": "A three-week stacking series for an Accra jeweller, from everyday hoops to evening drops. Every carousel priced the full stack, so saves turned into baskets.",
+      "metrics": [
+        {
+          "label": "Code redemptions",
+          "value": "2,640"
+        },
+        {
+          "label": "Link click rate",
+          "value": "3.4%"
+        },
+        {
+          "label": "New customers",
+          "value": "48%"
+        }
+      ],
+      "clientQuote": "Our best month online, and almost half the buyers were new to us."
+    },
+    {
+      "id": "cs-archive-hunt",
+      "vertical": "resale",
+      "verticalBadge": "Resale",
+      "brandName": "Loop Archive",
+      "campaignTitle": "Archive Hunt",
+      "deliverablesSummary": "4-part TikTok and Reels series, Stories and an app-only edit",
+      "heroImage": "https://images.unsplash.com/photo-1490481651871-ab68de25d43d?fm=jpg&fit=crop&w=900&q=80",
+      "imageAlt": "A rail of neutral shirts and knits on wooden hangers",
+      "summary": "A four-episode resale series: one budget, one city, one archive look. Each episode ended inside the app with Amara’s own edit of pre-loved pieces.",
+      "metrics": [
+        {
+          "label": "App installs",
+          "value": "18.4K"
+        },
+        {
+          "label": "Cost per install",
+          "value": "-38%"
+        },
+        {
+          "label": "Series views",
+          "value": "2.1M"
+        }
+      ],
+      "clientQuote": "Archive Hunt brought us our youngest, most active buyers to date."
+    }
+  ],
+  "brandPartners": [
+    {
+      "name": "Ìlú Atelier",
+      "vertical": "bags",
+      "tier": "Bags"
+    },
+    {
+      "name": "Sankofa & Gold",
+      "vertical": "jewellery",
+      "tier": "Jewellery"
+    },
+    {
+      "name": "Loop Archive",
+      "vertical": "resale",
+      "tier": "Resale"
+    },
+    {
+      "name": "Maison Adire",
+      "vertical": "bags",
+      "tier": "Bags"
+    },
+    {
+      "name": "Oríkì Eyewear",
+      "vertical": "jewellery",
+      "tier": "Accessories"
+    },
+    {
+      "name": "Harmattan Studio",
+      "vertical": "resale",
+      "tier": "Street style"
+    },
+    {
+      "name": "Coral & Cowrie",
+      "vertical": "jewellery",
+      "tier": "Jewellery"
+    },
+    {
+      "name": "Northbank Denim",
+      "vertical": "resale",
+      "tier": "Street style"
+    },
+    {
+      "name": "Velour Lagos",
+      "vertical": "bags",
+      "tier": "Bags"
+    }
+  ],
+  "pricing": {
+    "defaultPublicVisible": true,
+    "remoteFlagUrl": "",
+    "currencySymbol": "$",
+    "packages": [
+      {
+        "id": "pkg-drop-reel",
+        "name": "The Drop Reel",
+        "verticalFit": [
+          "all",
+          "bags",
+          "jewellery",
+          "resale"
+        ],
+        "startingPriceUsd": 4800,
+        "turnaroundDays": 7,
+        "deliverables": [
+          "1 styled Reel, shot on location",
+          "Cross-post to TikTok",
+          "3 Stories with your link and my code"
+        ],
+        "idealFor": "A single launch, colourway or hero piece."
+      },
+      {
+        "id": "pkg-street-edit",
+        "name": "The Street Edit",
+        "verticalFit": [
+          "all",
+          "bags",
+          "jewellery",
+          "resale"
+        ],
+        "startingPriceUsd": 3200,
+        "turnaroundDays": 5,
+        "deliverables": [
+          "1 outfit carousel, up to 8 photos",
+          "Every piece tagged and priced",
+          "2 Stories with your link"
+        ],
+        "idealFor": "Collections, accessories and gifting edits."
+      },
+      {
+        "id": "pkg-launch-week",
+        "name": "Launch Week",
+        "verticalFit": [
+          "all",
+          "bags",
+          "jewellery"
+        ],
+        "startingPriceUsd": 11500,
+        "turnaroundDays": 14,
+        "deliverables": [
+          "2 Reels and 1 TikTok across launch week",
+          "1 carousel and 6 Stories with countdown",
+          "Waiting-list link and personal code",
+          "Live styling session on launch day"
+        ],
+        "idealFor": "Drops and seasonal launches that need a build-up."
+      },
+      {
+        "id": "pkg-ambassador",
+        "name": "Season Ambassador",
+        "verticalFit": [
+          "all",
+          "bags",
+          "jewellery",
+          "resale"
+        ],
+        "startingPriceUsd": 24000,
+        "turnaroundDays": 30,
+        "deliverables": [
+          "6 Reels and 3 TikToks over 3 months",
+          "Monthly carousel and weekly Stories",
+          "Event appearance in Lagos or London",
+          "Quarterly results report"
+        ],
+        "idealFor": "Brands building a long-term face in West Africa and the UK."
+      }
+    ],
+    "usageRightsMultipliers": [
+      {
+        "id": "usage-organic",
+        "label": "Organic only",
+        "multiplier": 1,
+        "description": "Posted on my channels. You may repost with credit."
+      },
+      {
+        "id": "usage-30d",
+        "label": "30 days paid use",
+        "multiplier": 1.25,
+        "description": "Run the content as ads from your handle or mine (whitelisting) for 30 days."
+      },
+      {
+        "id": "usage-90d",
+        "label": "90 days paid use",
+        "multiplier": 1.6,
+        "description": "Ads, your website and email for 90 days, whitelisting included."
+      }
+    ],
+    "exclusivityMultipliers": [
+      {
+        "id": "excl-none",
+        "label": "No exclusivity",
+        "multiplier": 1,
+        "description": "I may work with other brands in your category."
+      },
+      {
+        "id": "excl-30d",
+        "label": "30 days in category",
+        "multiplier": 1.2,
+        "description": "No competing brand in your category for 30 days."
+      },
+      {
+        "id": "excl-90d",
+        "label": "90 days in category",
+        "multiplier": 1.45,
+        "description": "No competing brand in your category for 90 days."
+      }
+    ],
+    "privateInquiryMessage": "Rates are shared per brief. Email me with your launch date and I will send a quote within two working days."
+  },
+  "contact": {
+    "representationLabel": "Partnerships",
+    "managerName": "Tobi Adeyemi, Okafor Studio",
+    "bookingEmail": "bookings@amaraokafor.example",
+    "pressEmail": "press@amaraokafor.example",
+    "phoneDisplay": "+44 20 7946 0318",
+    "giftingCityNote": "Gifting: Okafor Studio, Shoreditch, London and Lekki, Lagos"
+  },
+  "expanded": {
+    "storyHeadline": "Lagos taught me the rules. London taught me how to break them.",
+    "storyParagraphs": [
+      "I started posting outfits from Yaba market in 2019: one secondhand blazer, one good bag, and a phone propped on a stall. Friends kept asking where things were from, so I started telling them, with prices.",
+      "Today my audience is 700,000 style-literate women across Lagos, London, Accra and New York. They do not follow me for perfect pictures. They follow me because I show how to wear one investment piece ten ways, and which African designers are worth the money.",
+      "Every partnership is styled by me, shot on the street and tested in my own wardrobe first. If I would not wear it twice, I will not post it once."
+    ],
+    "pullQuote": "Buy less, style it louder, and know exactly who made it.",
+    "values": [
+      {
+        "title": "Styled, not sold",
+        "text": "Every product gets a real outfit, a real street and a real price in the caption."
+      },
+      {
+        "title": "Receipts over reach",
+        "text": "I report sends, saves, clicks and code uses, not just views."
+      },
+      {
+        "title": "Afro-luxe first",
+        "text": "At least half of what I style each month comes from African designers."
+      }
+    ],
+    "milestones": [
+      {
+        "year": "2019",
+        "title": "Yaba market OOTDs",
+        "text": "First street-style posts on a borrowed phone. 2,000 followers in a month."
+      },
+      {
+        "year": "2021",
+        "title": "100K and the first bag collab",
+        "text": "A one-bag-five-ways Reel for a Lagos leather brand sold out its colourway."
+      },
+      {
+        "year": "2023",
+        "title": "London Fashion Week",
+        "text": "Street-style pick on day one; moved between Lagos and London full-time."
+      },
+      {
+        "year": "2025",
+        "title": "The Oba Tote",
+        "text": "Co-launched with Ìlú Atelier. Sold out in 72 hours."
+      },
+      {
+        "year": "2026",
+        "title": "Archive Hunt",
+        "text": "My first resale series passed 2 million views."
+      }
+    ],
+    "extendedMetrics": [
+      {
+        "id": "sends-reel",
+        "label": "Sends per Reel",
+        "value": "6.6K",
+        "note": "Shared in DMs and group chats"
+      },
+      {
+        "id": "saves-carousel",
+        "label": "Saves per carousel",
+        "value": "7.9K",
+        "note": "Outfit breakdowns, priced"
+      },
+      {
+        "id": "watch-time",
+        "label": "Avg. watch time",
+        "value": "14.2s",
+        "note": "Reels, last 90 days"
+      },
+      {
+        "id": "profile-visits",
+        "label": "Profile visits a month",
+        "value": "186K",
+        "note": "Instagram and TikTok"
+      },
+      {
+        "id": "code-uses",
+        "label": "Code uses per campaign",
+        "value": "2.4K",
+        "note": "Average of last 6 campaigns"
+      },
+      {
+        "id": "repeat-brands",
+        "label": "Brands who book again",
+        "value": "68%",
+        "note": "Since 2024"
+      },
+      {
+        "id": "drop-list",
+        "label": "Drop alerts channel",
+        "value": "32K",
+        "note": "Members, WhatsApp"
+      },
+      {
+        "id": "story-views",
+        "label": "Avg. Story views",
+        "value": "41K",
+        "note": "Per Story frame"
+      }
+    ],
+    "growthLabel": "Instagram followers, last 12 months",
+    "growth": [
+      {
+        "label": "Jan",
+        "value": 268000
+      },
+      {
+        "label": "Feb",
+        "value": 279000
+      },
+      {
+        "label": "Mar",
+        "value": 293000
+      },
+      {
+        "label": "Apr",
+        "value": 301000
+      },
+      {
+        "label": "May",
+        "value": 318000
+      },
+      {
+        "label": "Jun",
+        "value": 335000
+      },
+      {
+        "label": "Jul",
+        "value": 346000
+      },
+      {
+        "label": "Aug",
+        "value": 359000
+      },
+      {
+        "label": "Sep",
+        "value": 374000
+      },
+      {
+        "label": "Oct",
+        "value": 388000
+      },
+      {
+        "label": "Nov",
+        "value": 399000
+      },
+      {
+        "label": "Dec",
+        "value": 412000
+      }
+    ],
+    "growthNote": "+54% in twelve months, with no paid growth.",
+    "testimonials": [
+      {
+        "id": "testimonial-1",
+        "quote": "The waiting list Amara built sold our first run before it reached the shop floor. She styles like an editor and reports like a strategist.",
+        "name": "Kemi Balogun",
+        "role": "Founder",
+        "brand": "Ìlú Atelier",
+        "avatar": "https://images.unsplash.com/photo-1530785602389-07594beb8b73?fm=jpg&fit=crop&w=200&q=80"
+      },
+      {
+        "id": "testimonial-2",
+        "quote": "Our best month online, and almost half the buyers were new to us. Her audience trusts her taste and acts on it.",
+        "name": "Efua Mensah",
+        "role": "Head of E-commerce",
+        "brand": "Sankofa & Gold",
+        "avatar": "https://images.unsplash.com/photo-1611432579699-484f7990b127?fm=jpg&fit=crop&w=200&q=80"
+      },
+      {
+        "id": "testimonial-3",
+        "quote": "Archive Hunt brought us our youngest, most active buyers. Amara made resale feel like the smartest look in the room.",
+        "name": "Hannah Clarke",
+        "role": "Brand Partnerships Lead",
+        "brand": "Loop Archive",
+        "avatar": "https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?fm=jpg&fit=crop&w=200&q=80"
+      }
+    ],
+    "process": [
+      {
+        "title": "Brief",
+        "text": "Send your product, launch date and goal. I reply within two working days."
+      },
+      {
+        "title": "Treatment",
+        "text": "A one-page styling plan: looks, locations, hooks and posting dates."
+      },
+      {
+        "title": "Shoot & approve",
+        "text": "Shot on location in Lagos or London. One round of edits included."
+      },
+      {
+        "title": "Go live & report",
+        "text": "Posting, Story links and codes, then a results report at 7 and 30 days."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Where do you shoot?",
+        "answer": "On the street and in my studio in Lagos or London. Other cities can be added as a travel day."
+      },
+      {
+        "question": "Can we run the content as ads?",
+        "answer": "Yes. Paid usage and whitelisting are priced as add-ons for 30 or 90 days."
+      },
+      {
+        "question": "Do you accept gifted product?",
+        "answer": "Gifting is welcome but never guarantees a post. I only post pieces I would wear twice."
+      },
+      {
+        "question": "How soon can we go live?",
+        "answer": "Single posts in 5 to 7 days. Launch campaigns need about two weeks."
+      },
+      {
+        "question": "What do you report?",
+        "answer": "Views, reach, sends, saves, link clicks and code uses, at 7 and 30 days."
+      }
+    ],
+    "recognition": [
+      "Street-style pick, London Fashion Week, day one (2023)",
+      "30 African Creators to Watch, The Style Ledger (2025)",
+      "Panel speaker, \"Resale is the new retail\", Lagos Fashion Forum (2025)"
+    ],
+    "contentWall": [
+      {
+        "id": "wall-1",
+        "image": "https://images.unsplash.com/photo-1509631179647-0177331693ae?fm=jpg&fit=crop&w=800&q=80",
+        "imageAlt": "Striped wide-leg trousers against a teal neon wall",
+        "instagramUrl": "",
+        "caption": "Neon nights, wide legs"
+      },
+      {
+        "id": "wall-2",
+        "image": "https://images.unsplash.com/photo-1483985988355-763728e1935b?fm=jpg&fit=crop&w=800&q=80",
+        "imageAlt": "A woman in a burgundy coat and sunglasses carrying shopping bags",
+        "instagramUrl": "",
+        "caption": "Burgundy, head to toe"
+      },
+      {
+        "id": "wall-3",
+        "image": "https://images.unsplash.com/photo-1584917865442-de89df76afd3?fm=jpg&fit=crop&w=800&q=80",
+        "imageAlt": "A red leather top-handle bag on a white plinth",
+        "instagramUrl": "",
+        "caption": "The Oba Tote, launch day"
+      },
+      {
+        "id": "wall-4",
+        "image": "https://images.unsplash.com/photo-1522512115668-c09775d6f424?fm=jpg&fit=crop&w=800&q=80",
+        "imageAlt": "A woman in an oversized denim jacket with flowers in her hair",
+        "instagramUrl": "",
+        "caption": "Denim on denim, Accra"
+      },
+      {
+        "id": "wall-5",
+        "image": "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?fm=jpg&fit=crop&w=800&q=80",
+        "imageAlt": "Crystal drop earrings on a green leaf",
+        "instagramUrl": "",
+        "caption": "Evening drops"
+      },
+      {
+        "id": "wall-6",
+        "image": "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?fm=jpg&fit=crop&w=800&q=80",
+        "imageAlt": "A woman in a bright yellow tracksuit on a basketball court",
+        "instagramUrl": "",
+        "caption": "Court-side colour"
+      },
+      {
+        "id": "wall-7",
+        "image": "https://images.unsplash.com/photo-1554412933-514a83d2f3c8?fm=jpg&fit=crop&w=800&q=80",
+        "imageAlt": "A woman in a black coat and wide-brim hat against red and white stripes",
+        "instagramUrl": "",
+        "caption": "Tailoring, sharpened"
+      },
+      {
+        "id": "wall-8",
+        "image": "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?fm=jpg&fit=crop&w=800&q=80",
+        "imageAlt": "A pearl necklace in an open box",
+        "instagramUrl": "",
+        "caption": "Pearls, but street"
+      },
+      {
+        "id": "wall-9",
+        "image": "https://images.unsplash.com/photo-1492707892479-7bc8d5a4ee93?fm=jpg&fit=crop&w=800&q=80",
+        "imageAlt": "A flat lay of a quilted bag, sunglasses, a watch and jewellery",
+        "instagramUrl": "",
+        "caption": "What is in the bag"
+      }
+    ]
+  }
+}

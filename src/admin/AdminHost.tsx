@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { launchBlocks, launchFindings } from '../../scripts/launch-rules.ts';
 import { validateKit } from '../../scripts/validate-kit.ts';
+import { EMPTY_EXPANDED } from '../data/expanded.ts';
+import { getTemplateMeta, TEMPLATE_METAS } from '../templates/meta.ts';
 import type { MediaKitData } from '../types/mediaKit.ts';
 import { DesignPicker } from './DesignPicker.tsx';
 import { ImageManager } from './ImageManager.tsx';
@@ -9,7 +11,15 @@ import { PublishPanel, type PublishedSnapshot } from './PublishPanel.tsx';
 import { TreeEditor } from './TreeEditor.tsx';
 import { findImageReferences, sanitizeImageName, uniqueImageName, validateImageFile } from './lib/images.ts';
 import { friendlyPath } from './lib/friendly.ts';
-import { activeTemplateId, isDemoMode, isHiddenPath, switchTemplate } from './lib/templates.ts';
+import {
+  activePaletteId,
+  activeTemplateId,
+  isDemoMode,
+  isHiddenPath,
+  normalizeKit,
+  switchPalette,
+  switchTemplate,
+} from './lib/templates.ts';
 import type { Json } from './lib/jsonTree.ts';
 import type { RemoteImage, StagedImage } from './types.ts';
 
@@ -19,7 +29,10 @@ export interface AdminHostProps {
   onClose: () => void;
 }
 
-const DRAFT_KEY = 'mkbp-admin-draft';
+// Versioned: bump when the kit's shape changes. Older drafts are read once, brought up to the
+// current shape (normalizeKit) and moved to the new key.
+const DRAFT_KEY = 'mkbp-admin-draft-v2';
+const LEGACY_DRAFT_KEYS = ['mkbp-admin-draft'];
 const IMAGE_PREFIX = 'images/';
 const REMOTE_BASE = './images/';
 const BUTTON =
@@ -43,14 +56,24 @@ function errorMessage(err: unknown): string {
 
 function readDraft(): Json | null {
   try {
-    const raw = localStorage.getItem(DRAFT_KEY);
+    let raw = localStorage.getItem(DRAFT_KEY);
+    for (const key of LEGACY_DRAFT_KEYS) {
+      raw ??= localStorage.getItem(key);
+      localStorage.removeItem(key);
+    }
     if (raw === null) return null;
     const parsed = JSON.parse(raw) as Json;
-    return parsed !== null && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : null;
+    return parsed !== null && typeof parsed === 'object' && !Array.isArray(parsed) ? normalizeKit(parsed) : null;
   } catch {
     return null;
   }
 }
+
+/** Example kits that shape new list items when a list is empty (see newListItem). */
+const SAMPLE_KITS: Json[] = [
+  { expanded: EMPTY_EXPANDED } as unknown as Json,
+  ...TEMPLATE_METAS.map((t) => cloneJson(t.demo)),
+];
 
 function readAsBase64(file: File): Promise<string> {
   return new Promise((resolve, reject) => {
@@ -81,10 +104,10 @@ function AdminDrawer({ committed, onDraftChange, onClose }: AdminHostProps) {
     const draft = readDraft();
     return draft
       ? { doc: draft, restored: true }
-      : { doc: cloneJson(committed), restored: false };
+      : { doc: normalizeKit(cloneJson(committed)), restored: false };
   });
   // Last published document: the committed prop only changes after a redeploy.
-  const [baseline, setBaseline] = useState<Json>(() => cloneJson(committed));
+  const [baseline, setBaseline] = useState<Json>(() => normalizeKit(cloneJson(committed)));
   const [doc, setDoc] = useState<Json>(initial.doc);
   const [restored, setRestored] = useState(initial.restored);
 
@@ -167,9 +190,9 @@ function AdminDrawer({ committed, onDraftChange, onClose }: AdminHostProps) {
     // Staged images are not deployed yet: point the preview at their local blob URLs.
     let previewJson = docJson;
     for (const img of stagedRef.current) {
-      previewJson = previewJson
-        .split(JSON.stringify(`./images/${img.name}`))
-        .join(JSON.stringify(img.previewUrl));
+      for (const ref of [`./images/${img.name}`, `images/${img.name}`]) {
+        previewJson = previewJson.split(JSON.stringify(ref)).join(JSON.stringify(img.previewUrl));
+      }
     }
     onDraftChangeRef.current(JSON.parse(previewJson) as MediaKitData);
   }, [doc, docJson, report.errors.length, committedJson, staged]);
@@ -184,6 +207,19 @@ function AdminDrawer({ committed, onDraftChange, onClose }: AdminHostProps) {
 
   const activeDesign = useMemo(() => activeTemplateId(doc), [doc]);
   const demoOn = useMemo(() => isDemoMode(doc), [doc]);
+  const activePalette = useMemo(() => activePaletteId(doc), [doc]);
+  const itemSamples = useMemo(
+    () => [baseline, cloneJson(getTemplateMeta(activeDesign).demo), ...SAMPLE_KITS],
+    [baseline, activeDesign],
+  );
+
+  function choosePalette(id: string) {
+    try {
+      setDoc(switchPalette(doc, id));
+    } catch (err) {
+      window.alert(errorMessage(err));
+    }
+  }
 
   function chooseDesign(id: string) {
     if (id === activeDesign) return;
@@ -395,6 +431,7 @@ function AdminDrawer({ committed, onDraftChange, onClose }: AdminHostProps) {
             onChange={setDoc}
             imageChoices={imageChoices}
             isHidden={(path) => isHiddenPath(path, activeDesign)}
+            itemSamples={itemSamples}
           />
         </div>
 
@@ -404,7 +441,13 @@ function AdminDrawer({ committed, onDraftChange, onClose }: AdminHostProps) {
           aria-labelledby="admin-tab-design"
           hidden={tab !== 'design'}
         >
-          <DesignPicker activeId={activeDesign} demoMode={demoOn} onChoose={chooseDesign} />
+          <DesignPicker
+            activeId={activeDesign}
+            demoMode={demoOn}
+            onChoose={chooseDesign}
+            paletteId={activePalette}
+            onChoosePalette={choosePalette}
+          />
         </div>
 
         <div

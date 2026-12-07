@@ -1,7 +1,7 @@
 // Plain-language labels for the in-page editor. The editor is used by influencers,
 // so nothing returned here should sound like code.
 
-import { TEMPLATE_METAS } from '../../templates/meta.ts';
+import { hasTemplate, TEMPLATE_METAS } from '../../templates/meta.ts';
 
 const KEY_LABELS: Record<string, string> = {
   // Page-level sections
@@ -15,6 +15,7 @@ const KEY_LABELS: Record<string, string> = {
   brandPartners: 'Brands you work with',
   pricing: 'Rates',
   contact: 'Contact',
+  expanded: 'Extra pages (story, proof and more)',
 
   // About you / contact
   fullName: 'Full name',
@@ -44,10 +45,12 @@ const KEY_LABELS: Record<string, string> = {
   ogImage: 'Link preview picture',
   heroPortraitAlt: 'Main photo description',
   imageAlt: 'Photo description',
+  avatar: 'Their photo',
 
   // Page settings
   demoMode: 'Demo mode (shows a "sample" banner)',
   template: 'Design',
+  palette: 'Colour palette',
   templateData: 'Design-specific details',
   lastUpdated: 'Last updated',
   defaultPublicVisible: 'Show rates publicly',
@@ -105,6 +108,29 @@ const KEY_LABELS: Record<string, string> = {
   multiplier: 'Price multiplier',
   currencySymbol: 'Currency symbol',
 
+  // Extra pages (shared by every design; blank items are hidden)
+  storyHeadline: 'Story headline',
+  storyParagraphs: 'Your story (one paragraph each)',
+  pullQuote: 'Highlighted quote',
+  milestones: 'Milestones',
+  extendedMetrics: 'More numbers',
+  growthLabel: 'What the growth chart shows',
+  growth: 'Growth over time',
+  growthNote: 'Growth note',
+  testimonials: 'What brands say about you',
+  process: 'How working with you goes',
+  faqs: 'Questions brands ask',
+  recognition: 'Press, features and awards (one per line)',
+  contentWall: 'Content wall (photos and posts)',
+  question: 'Question',
+  answer: 'Answer',
+  quote: 'Quote',
+  caption: 'Caption',
+  note: 'Small note',
+  year: 'Year',
+  role: 'Job title',
+  brand: 'Brand',
+
   // Short code shown on each item; kept so nobody edits it by accident
   id: "Short code (don't change)",
 };
@@ -117,6 +143,23 @@ const PARENT_OVERRIDES: Record<string, string> = {
   'metrics.value': 'Figure',
   'topCountries.code': 'Country code',
   'topCountries.percentage': 'Percent of audience',
+  'expanded.values': 'What you stand for',
+  'values.title': 'Heading',
+  'values.text': 'Short description',
+  'milestones.title': 'What happened',
+  'milestones.text': 'Short description',
+  'extendedMetrics.label': 'What it measures',
+  'extendedMetrics.value': 'Number',
+  'extendedMetrics.note': 'Small note (optional)',
+  'growth.label': 'Period (for example, Jan 2026)',
+  'growth.value': 'Number',
+  'testimonials.name': 'Their name',
+  'testimonials.quote': 'What they said',
+  'process.title': 'Step',
+  'process.text': 'What happens',
+  'contentWall.instagramUrl':
+    'Instagram post or reel link — paste the link and it appears like it does on Instagram',
+  'contentWall.caption': 'Caption (shown with a photo)',
 };
 
 // Words that should keep their usual capitalisation in fallback labels.
@@ -155,23 +198,27 @@ function fallbackLabel(key: string): string {
   return sentence.charAt(0).toUpperCase() + sentence.slice(1);
 }
 
-// Labels contributed by designs for their own extra fields, either `key` or `parent.key`.
-const EXTENSION_LABELS: Record<string, string> = Object.assign(
-  {},
-  ...TEMPLATE_METAS.map((t) => t.extensionLabels ?? {}),
-);
+// Labels a design contributes for its own extra fields (`key` or `parent.key`). They apply only
+// inside that design's block (`templateData.<id>`), so two designs can reuse a key name.
+function extensionLabel(scope: string | undefined, key: string, parentKey?: string): string | undefined {
+  if (scope === undefined) return undefined;
+  const labels = TEMPLATE_METAS.find((t) => t.id === scope)?.extensionLabels ?? {};
+  if (parentKey !== undefined && hasOwn(labels, `${parentKey}.${key}`)) return labels[`${parentKey}.${key}`];
+  return hasOwn(labels, key) ? labels[key] : undefined;
+}
 
-/** Friendly label for a data key (or a list position, shown as `#n`). */
-export function friendlyKey(key: string | number, parentKey?: string): string {
+/**
+ * Friendly label for a data key (or a list position, shown as `#n`). `scope` is the design id
+ * when the key sits inside `templateData.<id>`; a `parentKey` that is a design id implies it.
+ */
+export function friendlyKey(key: string | number, parentKey?: string, scope?: string): string {
   if (typeof key === 'number') return `#${key + 1}`;
   if (parentKey === 'templateData') {
     const t = TEMPLATE_METAS.find((m) => m.id === key);
     if (t) return `${t.label} design details`;
   }
-  if (parentKey !== undefined && hasOwn(EXTENSION_LABELS, `${parentKey}.${key}`)) {
-    return EXTENSION_LABELS[`${parentKey}.${key}`];
-  }
-  if (hasOwn(EXTENSION_LABELS, key) && !hasOwn(KEY_LABELS, key)) return EXTENSION_LABELS[key];
+  const ext = extensionLabel(scope ?? (hasTemplate(parentKey) ? parentKey : undefined), key, parentKey);
+  if (ext !== undefined) return ext;
   if (parentKey !== undefined && hasOwn(PARENT_OVERRIDES, `${parentKey}.${key}`)) {
     return PARENT_OVERRIDES[`${parentKey}.${key}`];
   }
@@ -188,6 +235,8 @@ const DOMAIN_OR_FILE_RE = /\.(com|org|net|io|dev|app|co|uk|me|edu|gov|html?|json
 function friendlyPathOf(path: string): string {
   const parts: string[] = [];
   let parentKey: string | undefined;
+  const keys = [...path.matchAll(PATH_TOKEN_RE)].filter((m) => m[1] !== undefined).map((m) => m[1]);
+  const scope = keys[0] === 'templateData' ? keys[1] : undefined;
   for (const m of path.matchAll(PATH_TOKEN_RE)) {
     if (m[2] !== undefined) {
       const position = friendlyKey(Number(m[2]));
@@ -195,7 +244,7 @@ function friendlyPathOf(path: string): string {
       else parts[parts.length - 1] += ` ${position}`;
     } else {
       const key = m[1];
-      parts.push(friendlyKey(key, parentKey));
+      parts.push(friendlyKey(key, parentKey, scope));
       parentKey = key;
     }
   }

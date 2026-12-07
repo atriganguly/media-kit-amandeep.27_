@@ -1,0 +1,753 @@
+{
+  "meta": {
+    "demoMode": true,
+    "template": "kindred",
+    "palette": "pinot-mauve",
+    "lastUpdated": "December 2026",
+    "liveUrl": "https://atriganguly.github.io/media-kit-builder-plus/",
+    "canonicalPdfPath": "./media-kit.pdf",
+    "pdfFileName": "Priya-Raman-Media-Kit.pdf",
+    "editionLabel": "Family & wellness media kit, 2027"
+  },
+  "creator": {
+    "fullName": "Priya Raman",
+    "initials": "PR",
+    "handle": "@theramanhouse",
+    "instagramUrl": "https://instagram.com/theramanhouse",
+    "tiktokHandle": "",
+    "tagline": "Modern motherhood, 20-minute family food and calm-home routines, shared in English, Hindi and Tamil.",
+    "editorialBio": "I'm Priya, a former product manager turned full-time mum of two in Mumbai. Our home is loud, loving and a little chaotic, and I share it honestly: the tiffin that actually got eaten, the ten-minute routine that keeps me feeling like me, and the small systems that make a family week run. Parents come for the recipes and stay for the real talk, and they buy what I recommend because I only recommend what we use.",
+    "pillarsList": [
+      "Raise: gentle parenting and real family days",
+      "Nourish: 20-minute recipes and tiffin ideas",
+      "Glow: 10-minute beauty and wellness for busy mums",
+      "Home: calm, organised spaces that work for kids"
+    ],
+    "locations": [
+      "Mumbai",
+      "Dubai",
+      "Chennai"
+    ],
+    "heroPortraitUrl": "https://images.unsplash.com/photo-1548142813-c348350df52b?fm=jpg&fit=crop&w=1000&q=80",
+    "heroPortraitAlt": "Priya laughing outdoors in a patterned blouse, warm evening light"
+  },
+  "verticals": [
+    {
+      "id": "all",
+      "label": "Everything we share",
+      "shortLabel": "All",
+      "description": "The full family: parenting, food, mum beauty and home."
+    },
+    {
+      "id": "raise",
+      "label": "Raise: parenting and family life",
+      "shortLabel": "Raise",
+      "description": "Gentle parenting, routines, learning and days out with kids aged 2 to 8."
+    },
+    {
+      "id": "nourish",
+      "label": "Nourish: family food",
+      "shortLabel": "Nourish",
+      "description": "Quick family recipes, tiffin boxes, festive cooking and pantry staples."
+    },
+    {
+      "id": "glow",
+      "label": "Glow: mum beauty and wellness",
+      "shortLabel": "Glow",
+      "description": "Ten-minute skincare, haircare and wellness that fits around family life."
+    },
+    {
+      "id": "home",
+      "label": "Home: organising and family spaces",
+      "shortLabel": "Home",
+      "description": "Kid-friendly organising, festive home resets and calm living spaces."
+    }
+  ],
+  "headlineMetrics": [
+    {
+      "id": "community",
+      "label": "Instagram community",
+      "value": "342K",
+      "sublabel": "+41% in the last 12 months",
+      "benchmarkNote": "92% organic growth"
+    },
+    {
+      "id": "reel-views",
+      "label": "Average Reel views",
+      "value": "186K",
+      "sublabel": "54% watched to the end",
+      "benchmarkNote": "Last 90 days"
+    },
+    {
+      "id": "engagement",
+      "label": "Engagement rate",
+      "value": "5.2%",
+      "sublabel": "About 3x the parenting median",
+      "benchmarkNote": "Likes, comments, saves, shares"
+    },
+    {
+      "id": "saves",
+      "label": "Saves per reach",
+      "value": "7.4%",
+      "sublabel": "Recipes and routines get kept",
+      "benchmarkNote": "Reels and carousels"
+    },
+    {
+      "id": "youtube",
+      "label": "YouTube subscribers",
+      "value": "128K",
+      "sublabel": "Weekly family vlogs",
+      "benchmarkNote": "7:40 average watch time"
+    },
+    {
+      "id": "reach",
+      "label": "Accounts reached a month",
+      "value": "1.9M",
+      "sublabel": "Instagram, last 30 days",
+      "benchmarkNote": "61% non-followers"
+    }
+  ],
+  "formatPerformance": [
+    {
+      "format": "Instagram Reels",
+      "avgViewsOrReach": "186K views",
+      "primaryKpiLabel": "Saves per reach",
+      "primaryKpiValue": "7.4%",
+      "secondaryKpiLabel": "Shares per Reel",
+      "secondaryKpiValue": "2.1K",
+      "editorialNote": "Where new parents find us: quick recipes, honest routines and gentle-parenting moments."
+    },
+    {
+      "format": "Carousels",
+      "avgViewsOrReach": "94K reach",
+      "primaryKpiLabel": "Saves per post",
+      "primaryKpiValue": "6.8K",
+      "secondaryKpiLabel": "Comments per post",
+      "secondaryKpiValue": "410",
+      "editorialNote": "Where they plan: tiffin weeks, festive checklists and product comparisons they keep."
+    },
+    {
+      "format": "Stories",
+      "avgViewsOrReach": "38K views",
+      "primaryKpiLabel": "Link clicks per series",
+      "primaryKpiValue": "2.6K",
+      "secondaryKpiLabel": "Poll and question taps",
+      "secondaryKpiValue": "9%",
+      "editorialNote": "Where they act: honest try-ons, discount codes and live Q&A with real answers."
+    },
+    {
+      "format": "YouTube vlogs",
+      "avgViewsOrReach": "64K views",
+      "primaryKpiLabel": "Average watch time",
+      "primaryKpiValue": "7:40",
+      "secondaryKpiLabel": "Comments per video",
+      "secondaryKpiValue": "620",
+      "editorialNote": "Where trust is built: full days, slow cooking and the long version of the story."
+    }
+  ],
+  "audience": {
+    "genderSplit": {
+      "female": 89,
+      "male": 10,
+      "other": 1
+    },
+    "ageBrackets": [
+      {
+        "range": "18-24",
+        "percentage": 9
+      },
+      {
+        "range": "25-34",
+        "percentage": 48
+      },
+      {
+        "range": "35-44",
+        "percentage": 29
+      },
+      {
+        "range": "45+",
+        "percentage": 12
+      }
+    ],
+    "topCountries": [
+      {
+        "country": "India",
+        "code": "IN",
+        "percentage": 58
+      },
+      {
+        "country": "United Arab Emirates",
+        "code": "AE",
+        "percentage": 11
+      },
+      {
+        "country": "United States",
+        "code": "US",
+        "percentage": 9
+      },
+      {
+        "country": "United Kingdom",
+        "code": "GB",
+        "percentage": 7
+      },
+      {
+        "country": "Singapore",
+        "code": "SG",
+        "percentage": 4
+      }
+    ],
+    "topCities": [
+      "Mumbai",
+      "Bengaluru",
+      "Dubai",
+      "Chennai",
+      "Pune",
+      "London"
+    ],
+    "purchasingPowerSignals": [
+      {
+        "label": "Are parents",
+        "value": "61%"
+      },
+      {
+        "label": "Of those, kids aged 0-10",
+        "value": "74%"
+      },
+      {
+        "label": "Make the household shopping calls",
+        "value": "82%"
+      },
+      {
+        "label": "Bought something I recommended",
+        "value": "64%"
+      }
+    ]
+  },
+  "caseStudies": [
+    {
+      "id": "little-harvest-tiffin",
+      "vertical": "nourish",
+      "verticalBadge": "Nourish",
+      "brandName": "Little Harvest Foods",
+      "campaignTitle": "The 20-minute tiffin series",
+      "deliverablesSummary": "4 Reels, 2 carousels, 3 Story sets with trial-pack codes",
+      "heroImage": "https://images.unsplash.com/photo-1556910103-1c02745aae4d?fm=jpg&fit=crop&w=1200&q=80",
+      "imageAlt": "A family cooking together in a bright kitchen",
+      "summary": "A school-term series built around the brand's millet trial packs: one honest weekday tiffin per Reel, with a printable weekly planner in the carousel.",
+      "metrics": [
+        {
+          "label": "Views across the series",
+          "value": "2.3M"
+        },
+        {
+          "label": "Saves",
+          "value": "18.4K"
+        },
+        {
+          "label": "Trial-pack sales vs. last term",
+          "value": "+31%"
+        }
+      ],
+      "clientQuote": "Priya's tiffin series moved more trial packs in six weeks than our whole spring sampling drive."
+    },
+    {
+      "id": "softnest-bedtime",
+      "vertical": "raise",
+      "verticalBadge": "Raise",
+      "brandName": "Softnest Baby",
+      "campaignTitle": "Bedtime, without the battle",
+      "deliverablesSummary": "1 YouTube integration, 3 Reels, 30-day paid usage",
+      "heroImage": "https://images.unsplash.com/photo-1555252333-9f8e92e65df9?fm=jpg&fit=crop&w=1200&q=80",
+      "imageAlt": "A baby's feet peeking out from a soft white blanket",
+      "summary": "A calm, no-faces bedtime routine for toddlers using the brand's organic sleep range, told over one week and answered live in Stories.",
+      "metrics": [
+        {
+          "label": "YouTube views",
+          "value": "212K"
+        },
+        {
+          "label": "Code redemptions",
+          "value": "6,900"
+        },
+        {
+          "label": "Paid-ad cost per click vs. brand average",
+          "value": "-38%"
+        }
+      ],
+      "clientQuote": "Parents trusted the routine because it looked like their own evenings. Our best-performing creator ads this year."
+    },
+    {
+      "id": "dew-and-dusk-glow",
+      "vertical": "glow",
+      "verticalBadge": "Glow",
+      "brandName": "Dew & Dusk Skincare",
+      "campaignTitle": "Ten minutes that are mine",
+      "deliverablesSummary": "2 Reels, 1 carousel, Story try-on with swipe-up",
+      "heroImage": "https://images.unsplash.com/photo-1515377905703-c4788e51af15?fm=jpg&fit=crop&w=1200&q=80",
+      "imageAlt": "A hand holding a serum dropper bottle in soft light",
+      "summary": "A morning routine for mums with ten minutes to spare, filmed during the school run rush and paired with an honest four-week skin diary.",
+      "metrics": [
+        {
+          "label": "Reel views",
+          "value": "640K"
+        },
+        {
+          "label": "Story link clicks",
+          "value": "11.2K"
+        },
+        {
+          "label": "Serum sold out on launch week",
+          "value": "4 days"
+        }
+      ],
+      "clientQuote": "The comments read like a product review section, and almost all of them were questions about where to buy."
+    }
+  ],
+  "brandPartners": [
+    {
+      "name": "Little Harvest Foods",
+      "vertical": "nourish",
+      "tier": "Ambassador"
+    },
+    {
+      "name": "Softnest Baby",
+      "vertical": "raise",
+      "tier": "Repeat partner"
+    },
+    {
+      "name": "Dew & Dusk",
+      "vertical": "glow",
+      "tier": "Campaign"
+    },
+    {
+      "name": "Tidyhaus",
+      "vertical": "home",
+      "tier": "Repeat partner"
+    },
+    {
+      "name": "Kokum & Co.",
+      "vertical": "nourish",
+      "tier": "Campaign"
+    },
+    {
+      "name": "Pebble Learning",
+      "vertical": "raise",
+      "tier": "Campaign"
+    },
+    {
+      "name": "Mornwell",
+      "vertical": "glow",
+      "tier": "Repeat partner"
+    },
+    {
+      "name": "Saffron Loom",
+      "vertical": "home",
+      "tier": "Festive edit"
+    }
+  ],
+  "expanded": {
+    "storyHeadline": "A loud, loving, three-language home, shared one real day at a time",
+    "storyParagraphs": [
+      "I started posting in 2019, on maternity leave with our first, mostly to remember what we ate and how we survived the week. Other new parents found the page because it looked like their lives: dal on the stove, toys on the floor, a mum trying to drink her chai while it was still warm.",
+      "Seven years and two kids later, The Raman House is a community of 340,000 parents who come for twenty-minute dinners, gentle routines and honest beauty for people with no time. We talk in English, Hindi and Tamil, and the comments read like a group chat.",
+      "Brands work with us because the audience acts on what we share. Every partnership is something we use at home first, and our children's faces stay off camera: their privacy is not part of the deal."
+    ],
+    "pullQuote": "We don't do perfect. We do twenty-minute dinners, honest skincare and bedtime stories in three languages.",
+    "values": [
+      {
+        "title": "Real over perfect",
+        "text": "Messy kitchens, real timings, no staged mornings."
+      },
+      {
+        "title": "Kids' privacy first",
+        "text": "No children's faces, names or schools on camera, ever."
+      },
+      {
+        "title": "Only what we use",
+        "text": "Every product lives in our home for at least two weeks first."
+      }
+    ],
+    "milestones": [
+      {
+        "year": "2019",
+        "title": "The first tiffin post",
+        "text": "A maternity-leave diary of what we ate and how we coped."
+      },
+      {
+        "year": "2020",
+        "title": "Tiffin Tuesdays takes off",
+        "text": "A weekly Reel series reaches 1M views in lockdown."
+      },
+      {
+        "year": "2022",
+        "title": "100K and a YouTube channel",
+        "text": "Long-form family vlogs and slow Sunday cooking."
+      },
+      {
+        "year": "2024",
+        "title": "First ambassadorship",
+        "text": "A year-long partnership with Little Harvest Foods."
+      },
+      {
+        "year": "2026",
+        "title": "342K and growing",
+        "text": "+41% in a year, nearly all from shares and saves."
+      }
+    ],
+    "extendedMetrics": [
+      {
+        "id": "sentiment",
+        "label": "Positive comment sentiment",
+        "value": "96%",
+        "note": "Sample of 4,000 comments, 2026"
+      },
+      {
+        "id": "repeat",
+        "label": "Code reuse on repeat orders",
+        "value": "38%",
+        "note": "Partner-reported, last 3 campaigns"
+      },
+      {
+        "id": "ctr",
+        "label": "Story link click-through",
+        "value": "4.8%",
+        "note": "Average across 2026 partnerships"
+      },
+      {
+        "id": "profile-visits",
+        "label": "Profile visits a month",
+        "value": "410K",
+        "note": "Instagram, last 30 days"
+      },
+      {
+        "id": "dms",
+        "label": "Parent questions a week",
+        "value": "1.2K",
+        "note": "DMs and Story replies"
+      },
+      {
+        "id": "shares",
+        "label": "Shares per Reel",
+        "value": "2.1K",
+        "note": "Sent to partners, family groups"
+      },
+      {
+        "id": "watch",
+        "label": "YouTube average watch time",
+        "value": "7:40",
+        "note": "Family vlogs, 18-24 min long"
+      },
+      {
+        "id": "returning",
+        "label": "Returning viewers",
+        "value": "71%",
+        "note": "YouTube, last 90 days"
+      }
+    ],
+    "growthLabel": "Instagram followers, 2026",
+    "growth": [
+      {
+        "label": "Jan",
+        "value": 243000
+      },
+      {
+        "label": "Feb",
+        "value": 249000
+      },
+      {
+        "label": "Mar",
+        "value": 256000
+      },
+      {
+        "label": "Apr",
+        "value": 262000
+      },
+      {
+        "label": "May",
+        "value": 271000
+      },
+      {
+        "label": "Jun",
+        "value": 279000
+      },
+      {
+        "label": "Jul",
+        "value": 288000
+      },
+      {
+        "label": "Aug",
+        "value": 297000
+      },
+      {
+        "label": "Sep",
+        "value": 309000
+      },
+      {
+        "label": "Oct",
+        "value": 321000
+      },
+      {
+        "label": "Nov",
+        "value": 334000
+      },
+      {
+        "label": "Dec",
+        "value": 342000
+      }
+    ],
+    "growthNote": "+99K followers in 2026. The festive and back-to-school months grow fastest.",
+    "testimonials": [
+      {
+        "id": "t-anjali",
+        "quote": "Priya briefs back better than most agencies. She told us which recipe would work, and she was right: our best-selling quarter.",
+        "name": "Anjali Mehta",
+        "role": "Brand Manager",
+        "brand": "Little Harvest Foods",
+        "avatar": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?fm=jpg&fit=crop&w=300&q=80"
+      },
+      {
+        "id": "t-hannah",
+        "quote": "Calm, honest and on time. The bedtime series still drives sign-ups a year later, and the comments are pure gold for our team.",
+        "name": "Hannah Okafor",
+        "role": "Head of Community",
+        "brand": "Softnest Baby",
+        "avatar": "https://images.unsplash.com/photo-1619895862022-09114b41f16f?fm=jpg&fit=crop&w=300&q=80"
+      },
+      {
+        "id": "t-ritu",
+        "quote": "Her audience asks real questions and then buys. We have rebooked her for every festive season since 2024.",
+        "name": "Ritu Sharma",
+        "role": "Marketing Lead",
+        "brand": "Tidyhaus",
+        "avatar": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?fm=jpg&fit=crop&w=300&q=80"
+      }
+    ],
+    "process": [
+      {
+        "title": "Say hello",
+        "text": "Send a short brief: product, timing, budget range. I reply within two working days."
+      },
+      {
+        "title": "We try it at home",
+        "text": "Two weeks with the product so the story is honest and the details are right."
+      },
+      {
+        "title": "Concept and approval",
+        "text": "A one-page idea with hooks and a shot list. One round of edits is included."
+      },
+      {
+        "title": "Shoot and publish",
+        "text": "Filmed at home, posted at our best times, with codes and links set up."
+      },
+      {
+        "title": "Results, shared",
+        "text": "A short report at 7 and 30 days: views, saves, clicks and the best comments."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Do you show your children's faces?",
+        "answer": "No. Hands, backs and voices only, and never their names or school. Briefs that need faces are a polite no."
+      },
+      {
+        "question": "Which languages can you create in?",
+        "answer": "English, Hindi and Tamil. Bilingual captions are included at no extra cost."
+      },
+      {
+        "question": "How far ahead should we book?",
+        "answer": "Four to six weeks. Diwali, back-to-school and Mother's Day fill up first."
+      },
+      {
+        "question": "Can we run the content as ads?",
+        "answer": "Yes, see the usage add-ons. Whitelisting from my handle is available."
+      },
+      {
+        "question": "Do you work on long-term partnerships?",
+        "answer": "I prefer them. Three to twelve month ambassadorships get the best results."
+      }
+    ],
+    "recognition": [
+      "\"Parents to follow\", City Family Magazine, 2025",
+      "Speaker, Mumbai Creators Summit, 2026",
+      "Finalist, Family Creator of the Year, Digital Parenting Awards, 2026"
+    ],
+    "contentWall": [
+      {
+        "id": "wall-1",
+        "image": "https://images.unsplash.com/photo-1466637574441-749b8f19452f?fm=jpg&fit=crop&w=900&q=80",
+        "imageAlt": "Vegetables, eggs and herbs on a wooden chopping board",
+        "instagramUrl": "",
+        "caption": "Tiffin prep, Sunday night"
+      },
+      {
+        "id": "wall-2",
+        "image": "https://images.unsplash.com/photo-1476703993599-0035a21b17a9?fm=jpg&fit=crop&w=900&q=80",
+        "imageAlt": "A mother reading to two small children on a sofa",
+        "instagramUrl": "",
+        "caption": "Story time, three languages"
+      },
+      {
+        "id": "wall-3",
+        "image": "https://images.unsplash.com/photo-1585937421612-70a008356fbe?fm=jpg&fit=crop&w=900&q=80",
+        "imageAlt": "Bowls of curry and rice on a table seen from above",
+        "instagramUrl": "",
+        "caption": "Festive thali, made easy"
+      },
+      {
+        "id": "wall-4",
+        "image": "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?fm=jpg&fit=crop&w=900&q=80",
+        "imageAlt": "A woman in a yoga pose silhouetted against a sunset",
+        "instagramUrl": "",
+        "caption": "Ten minutes, just for me"
+      },
+      {
+        "id": "wall-5",
+        "image": "https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?fm=jpg&fit=crop&w=900&q=80",
+        "imageAlt": "A toddler playing with toys on a white floor",
+        "instagramUrl": "",
+        "caption": "Play corner reset"
+      },
+      {
+        "id": "wall-6",
+        "image": "https://images.unsplash.com/photo-1504754524776-8f4f37790ca0?fm=jpg&fit=crop&w=900&q=80",
+        "imageAlt": "A table of breakfast plates, waffles and fruit",
+        "instagramUrl": "",
+        "caption": "Weekend brunch for six"
+      },
+      {
+        "id": "wall-7",
+        "image": "https://images.unsplash.com/photo-1531983412531-1f49a365ffed?fm=jpg&fit=crop&w=900&q=80",
+        "imageAlt": "A mother hugging her child by the sea",
+        "instagramUrl": "",
+        "caption": "Holiday mornings"
+      },
+      {
+        "id": "wall-8",
+        "image": "https://images.unsplash.com/photo-1556228453-efd6c1ff04f6?fm=jpg&fit=crop&w=900&q=80",
+        "imageAlt": "A calm living room with a sofa, plants and soft light",
+        "instagramUrl": "",
+        "caption": "The calm-room edit"
+      },
+      {
+        "id": "wall-9",
+        "image": "https://images.unsplash.com/photo-1543342384-1f1350e27861?fm=jpg&fit=crop&w=900&q=80",
+        "imageAlt": "Parents holding their newborn by a window",
+        "instagramUrl": "",
+        "caption": "Where it all began"
+      }
+    ]
+  },
+  "pricing": {
+    "defaultPublicVisible": true,
+    "remoteFlagUrl": "",
+    "currencySymbol": "$",
+    "packages": [
+      {
+        "id": "pkg-moment",
+        "name": "One family moment",
+        "verticalFit": [
+          "raise",
+          "nourish",
+          "glow",
+          "home"
+        ],
+        "startingPriceUsd": 2400,
+        "turnaroundDays": 10,
+        "deliverables": [
+          "1 Instagram Reel",
+          "3-frame Story set with link",
+          "Bilingual caption",
+          "Organic usage, credited reposts"
+        ],
+        "idealFor": "Product launches and first collaborations."
+      },
+      {
+        "id": "pkg-series",
+        "name": "The weekday series",
+        "verticalFit": [
+          "raise",
+          "nourish",
+          "glow",
+          "home"
+        ],
+        "startingPriceUsd": 6800,
+        "turnaroundDays": 21,
+        "deliverables": [
+          "3 Instagram Reels",
+          "1 saveable carousel",
+          "2 Story sets with codes",
+          "7- and 30-day results report"
+        ],
+        "idealFor": "Recipes, routines and anything people save to try later."
+      },
+      {
+        "id": "pkg-season",
+        "name": "Festive season ambassador",
+        "verticalFit": [
+          "raise",
+          "nourish",
+          "glow",
+          "home"
+        ],
+        "startingPriceUsd": 18500,
+        "turnaroundDays": 30,
+        "deliverables": [
+          "3 months, 2 Reels a month",
+          "1 YouTube integration",
+          "Monthly Story takeovers",
+          "Category exclusivity included"
+        ],
+        "idealFor": "Diwali, back-to-school and year-long family brands."
+      }
+    ],
+    "usageRightsMultipliers": [
+      {
+        "id": "usage-organic",
+        "label": "Organic only",
+        "multiplier": 1,
+        "description": "Posted on my channels. You can repost with credit."
+      },
+      {
+        "id": "usage-30d",
+        "label": "30 days of paid use",
+        "multiplier": 1.25,
+        "description": "Run the content as ads from your handle or mine for 30 days."
+      },
+      {
+        "id": "usage-90d",
+        "label": "90 days of paid use",
+        "multiplier": 1.6,
+        "description": "Ads, your website and retail screens for 90 days."
+      }
+    ],
+    "exclusivityMultipliers": [
+      {
+        "id": "excl-none",
+        "label": "No exclusivity",
+        "multiplier": 1,
+        "description": "I may work with other brands in your category."
+      },
+      {
+        "id": "excl-30d",
+        "label": "30 days",
+        "multiplier": 1.2,
+        "description": "No competing brands in your category for 30 days."
+      },
+      {
+        "id": "excl-90d",
+        "label": "90 days",
+        "multiplier": 1.45,
+        "description": "No competing brands in your category for 90 days."
+      }
+    ],
+    "privateInquiryMessage": "Our current rates are shared on request. Tell us a little about your brand and timing, and we will send the rate card within two working days."
+  },
+  "contact": {
+    "representationLabel": "Represented by Banyan Talent Co.",
+    "managerName": "Meera Iyer",
+    "bookingEmail": "collabs@theramanhouse.example",
+    "pressEmail": "press@theramanhouse.example",
+    "phoneDisplay": "+91 22 5550 0142",
+    "giftingCityNote": "PR and gifting: Bandra West, Mumbai (address on request)"
+  }
+}

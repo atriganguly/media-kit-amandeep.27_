@@ -55,7 +55,16 @@ export interface TemplateMeta {
   /** Shown to creators in the editor. */
   label: string;
   description: string;
-  /** <meta name="theme-color"> and favicon colours. */
+  /** Who the design is made for, in a few plain words (shown in the editor's design picker). */
+  niche: string;
+  /**
+   * Wine palette ids (src/templates/palettes.ts) this design offers. The first is the design's
+   * default. Absent or empty: the design has no colour choice and `meta.palette` is ignored.
+   */
+  palettes?: string[];
+  /** Page names of the printed/expanded kit, in order (for docs, the editor and PDF reports). */
+  pages?: Array<{ id: string; label: string }>;
+  /** <meta name="theme-color"> and favicon colours (palette designs use the palette instead). */
   themeColor: string;
   faviconBg: string;
   faviconFg: string;

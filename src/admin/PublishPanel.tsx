@@ -3,6 +3,7 @@ import { createGitHubClient, parseRepo, utf8ToBase64, type RepoRef } from './lib
 import { friendlyError, NO_PUSH_MESSAGE } from './lib/friendlyErrors.ts';
 import { IMAGE_DIR } from './lib/images.ts';
 import type { Json } from './lib/jsonTree.ts';
+import { keepNewerShape } from './lib/templates.ts';
 import type { RemoteImage, StagedImage } from './types.ts';
 
 const KIT_PATH = 'src/data/kit.data.json';
@@ -46,6 +47,19 @@ function serializeKit(doc: Json): string {
   return `${JSON.stringify(doc, null, 2)}\n`;
 }
 
+/**
+ * The document to publish: the draft, plus any sections the live file has that the draft
+ * lacks (saved by a newer version of the editor), so going live never drops them.
+ */
+function withLiveShape(doc: Json, remoteText: string | undefined): Json {
+  if (remoteText === undefined) return doc;
+  try {
+    return keepNewerShape(doc, JSON.parse(remoteText) as Json);
+  } catch {
+    return doc;
+  }
+}
+
 function countWord(count: number, one: string, many: string): string {
   return `${count} ${count === 1 ? one : many}`;
 }
@@ -76,7 +90,8 @@ export function PublishPanel({
   const [error, setError] = useState<string | null>(null);
   const [commitUrl, setCommitUrl] = useState<string | null>(null);
 
-  const serialized = serializeKit(doc);
+  const publishDoc = withLiveShape(doc, session?.remoteText);
+  const serialized = serializeKit(publishDoc);
   const kitChanged = session !== null && serialized !== session.remoteText;
   const changeCount =
     (kitChanged ? 1 : 0) + staged.length + pendingDeletes.length;
@@ -159,7 +174,7 @@ export function PublishPanel({
       }
 
       onPublished({
-        doc,
+        doc: publishDoc,
         stagedNames: staged.map((img) => img.name),
         deletedNames: [...pendingDeletes],
       });
