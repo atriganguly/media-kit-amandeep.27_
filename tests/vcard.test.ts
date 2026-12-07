@@ -4,8 +4,9 @@ import { describe, it } from 'node:test';
 import type { MediaKitData } from '../src/types/mediaKit.ts';
 import { buildVCard, vCardFileName } from '../src/utils/vcard.ts';
 
+// A fixed sample kit, not the live content: publishing from the editor must never fail a test.
 const kit: MediaKitData = JSON.parse(
-  readFileSync(new URL('../src/data/kit.data.json', import.meta.url), 'utf-8')
+  readFileSync(new URL('../src/templates/editorial/demo.json', import.meta.url), 'utf-8')
 );
 
 const withData = (patch: {
