@@ -23,7 +23,8 @@ import { getTemplateMeta, TEMPLATE_METAS } from '../src/templates/meta.ts';
 const publicDir = fileURLToPath(new URL('../public/', import.meta.url));
 const opts = { fileExists: (rel: string) => existsSync(publicDir + rel) };
 const clone = <T>(v: T): T => JSON.parse(JSON.stringify(v));
-const kit = (): any => JSON.parse(readFileSync(new URL('../src/data/kit.data.json', import.meta.url), 'utf-8'));
+// A fixed sample kit, not the live content: publishing from the editor must never fail a test.
+const kit = (): any => JSON.parse(readFileSync(new URL('../src/templates/editorial/demo.json', import.meta.url), 'utf-8'));
 const SAMPLES: Json[] = [{ expanded: EMPTY_EXPANDED } as unknown as Json, ...TEMPLATE_METAS.map((t) => clone(t.demo) as unknown as Json)];
 
 describe('newListItem ("Add another")', () => {
@@ -129,8 +130,7 @@ describe('normalizeKit (older kits and drafts)', () => {
     assert.deepEqual(out.expanded.testimonials[0], { quote: 'Great', name: 'Ana', id: '', role: '', brand: '', avatar: '' });
   });
 
-  it('is a no-op on the shipped kit and every sample kit', () => {
-    assert.deepEqual(normalizeKit(kit()), kit());
+  it('is a no-op on every sample kit', () => {
     for (const t of TEMPLATE_METAS) {
       if (!t.demo.expanded) continue;
       assert.deepEqual(normalizeKit(clone(t.demo) as unknown as Json), clone(t.demo), t.id);

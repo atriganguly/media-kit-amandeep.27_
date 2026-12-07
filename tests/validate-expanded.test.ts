@@ -6,7 +6,8 @@ import { validateKit } from '../scripts/validate-kit.ts';
 import { EMPTY_EXPANDED } from '../src/data/expanded.ts';
 import { TEMPLATE_METAS } from '../src/templates/meta.ts';
 
-const raw = readFileSync(new URL('../src/data/kit.data.json', import.meta.url), 'utf-8');
+// A fixed sample kit, not the live content: publishing from the editor must never fail a test.
+const raw = readFileSync(new URL('../src/templates/editorial/demo.json', import.meta.url), 'utf-8');
 const clone = <T>(v: T): T => JSON.parse(JSON.stringify(v));
 // Every local image "exists" except names containing "missing".
 const opts = { fileExists: (rel: string) => !rel.includes('missing') };

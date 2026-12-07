@@ -4,7 +4,9 @@ import { describe, it } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { validateKit, type ValidateOptions } from '../scripts/validate-kit.ts';
 
-const raw = readFileSync(new URL('../src/data/kit.data.json', import.meta.url), 'utf-8');
+// Rules are tested on a fixed sample kit; only the first check below reads the live content.
+const raw = readFileSync(new URL('../src/templates/editorial/demo.json', import.meta.url), 'utf-8');
+const shipped = readFileSync(new URL('../src/data/kit.data.json', import.meta.url), 'utf-8');
 const publicDir = fileURLToPath(new URL('../public/', import.meta.url));
 
 const fresh = () => JSON.parse(raw);
@@ -22,7 +24,7 @@ const hasError = (errors: string[], fragment: string) =>
 
 describe('validateKit on the shipped kit.data.json', () => {
   it('has no errors', () => {
-    const { errors } = validateKit(fresh(), {
+    const { errors } = validateKit(JSON.parse(shipped), {
       fileExists: (rel) => existsSync(publicDir + rel),
     });
     assert.deepEqual(errors, []);
