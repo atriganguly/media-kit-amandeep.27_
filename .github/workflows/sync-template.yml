@@ -1,0 +1,100 @@
+name: Sync from template
+
+# Runs in personal copies only: brings in the code of the template's latest release,
+# keeps this repository's own content, and pushes only if everything still builds.
+
+on:
+  schedule:
+    - cron: '17 3 * * *' # daily, 03:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sync-template
+  cancel-in-progress: false
+
+env:
+  TEMPLATE_REPO: atriganguly/media-kit-builder-plus
+
+jobs:
+  sync:
+    if: github.repository != 'atriganguly/media-kit-builder-plus'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Look for a new release
+        id: release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SYNC_TOKEN: ${{ secrets.SYNC_TOKEN }}
+        run: |
+          if [ -z "$SYNC_TOKEN" ]; then
+            echo "::warning::Updates are off: add the SYNC_TOKEN secret to turn them on."
+            exit 0
+          fi
+          if ! tag=$(gh api "repos/$TEMPLATE_REPO/releases/latest" --jq .tag_name 2>error.txt); then
+            if grep -q 'HTTP 404' error.txt; then echo "No release yet."; exit 0; fi
+            cat error.txt; exit 1
+          fi
+          rm -f error.txt
+          if [ "$tag" = "$(cat .template-version 2>/dev/null)" ]; then
+            echo "Already on $tag."
+            exit 0
+          fi
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+
+      - name: Apply the release, keeping this repository's content
+        if: steps.release.outputs.tag
+        env:
+          TAG: ${{ steps.release.outputs.tag }}
+        run: |
+          # overlay-begin
+          set -euo pipefail
+          git fetch --no-tags --depth=1 "${TEMPLATE_URL:-https://github.com/$TEMPLATE_REPO}" "refs/tags/$TAG"
+          git rm -rq .
+          git checkout FETCH_HEAD -- .
+          # Personal files: never taken from the template.
+          for path in src/data/kit.data.json public/images public/CNAME; do
+            git rm -rq --cached --ignore-unmatch "$path"
+            rm -rf "$path"
+            if git cat-file -e "HEAD:$path" 2>/dev/null; then git checkout HEAD -- "$path"; fi
+          done
+          # Dependency updates arrive through template releases.
+          git rm -q --ignore-unmatch .github/dependabot.yml
+          echo "$TAG" > .template-version
+          git add .template-version
+          # overlay-end
+
+      - uses: actions/setup-node@v7
+        if: steps.release.outputs.tag
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Check that this kit still builds
+        if: steps.release.outputs.tag
+        run: |
+          npm ci
+          npm run check:data
+          npm test
+          npm run check:launch
+          npm run build
+          npx playwright install --with-deps chromium
+          npm run generate:pdf
+
+      - name: Publish the update
+        if: steps.release.outputs.tag
+        env:
+          TAG: ${{ steps.release.outputs.tag }}
+          SYNC_TOKEN: ${{ secrets.SYNC_TOKEN }}
+        # A push made with SYNC_TOKEN starts the deploy workflow.
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -qm "Update to template $TAG"
+          git push "https://x-access-token:${SYNC_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "HEAD:${GITHUB_REF_NAME}"
