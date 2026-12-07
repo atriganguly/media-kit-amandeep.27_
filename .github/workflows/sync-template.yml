@@ -42,6 +42,10 @@ jobs:
             cat error.txt; exit 1
           fi
           rm -f error.txt
+          if ! [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::Release tag '$tag' is not in the vMAJOR.MINOR.PATCH form."
+            exit 1
+          fi
           if [ "$tag" = "$(cat .template-version 2>/dev/null)" ]; then
             echo "Already on $tag."
             exit 0
@@ -64,8 +68,8 @@ jobs:
             rm -rf "$path"
             if git cat-file -e "HEAD:$path" 2>/dev/null; then git checkout HEAD -- "$path"; fi
           done
-          # Dependency updates arrive through template releases.
-          git rm -q --ignore-unmatch .github/dependabot.yml
+          # Template-only automation: pull request checks, releases, dependency updates.
+          git rm -qf --ignore-unmatch .github/dependabot.yml .github/workflows/ci.yml .github/workflows/release.yml
           echo "$TAG" > .template-version
           git add .template-version
           # overlay-end
@@ -97,4 +101,6 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git commit -qm "Update to template $TAG"
-          git push "https://x-access-token:${SYNC_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "HEAD:${GITHUB_REF_NAME}"
+          git tag -f "$TAG"
+          # Branch and version tag go up together, or not at all.
+          git push --atomic "https://x-access-token:${SYNC_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "HEAD:${GITHUB_REF_NAME}" "+refs/tags/$TAG"
