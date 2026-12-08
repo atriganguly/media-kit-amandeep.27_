@@ -158,7 +158,7 @@ const PARENT_OVERRIDES: Record<string, string> = {
   'process.title': 'Step',
   'process.text': 'What happens',
   'contentWall.instagramUrl':
-    'Instagram post or reel link — paste the link and it appears like it does on Instagram',
+    'Instagram post or reel link — visitors tap the tile to watch it on your page. A photo here is its cover (optional)',
   'contentWall.caption': 'Caption (shown with a photo)',
 };
 

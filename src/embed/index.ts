@@ -1,4 +1,5 @@
-export { InstagramEmbed, DEFAULT_EMBED_LABELS, type EmbedLabels, type InstagramEmbedProps } from './InstagramEmbed';
+export { DEFAULT_EMBED_LABELS, type EmbedLabels } from './labels';
+export { InstagramTile, type InstagramTileProps } from './InstagramTile';
 export { ContentWall, WallImage, type ContentWallProps, type WallLayout } from './ContentWall';
 export { InstagramGlyph } from './InstagramGlyph';
 export {
@@ -8,5 +9,6 @@ export {
   instagramEmbedSrc,
   parseMeasureMessage,
   clampEmbedHeight,
+  cropEmbed,
   type WallEntry,
 } from './wall';

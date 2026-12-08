@@ -1030,17 +1030,13 @@ html[data-template='hearth'] body {
   grid-auto-rows: var(--hh-wall-row);
   grid-auto-flow: dense;
 }
-[data-template='hearth'] .hh-wall .content-wall__item--image:first-child {
+[data-template='hearth'] .hh-wall .content-wall__item:first-child {
   grid-column: span 2;
   grid-row: span 2;
 }
-[data-template='hearth'] .hh-wall .content-wall__item--instagram {
-  grid-column: span 2;
-  grid-row: span 3;
-}
 /* Two columns: an even photo count leaves one tile alone on the last row; widen it. */
 @media screen and (max-width: 719px) {
-  [data-template='hearth'] .hh-wall .content-wall--grid:has(> :first-child:nth-last-child(2n)) > .content-wall__item--image:last-child {
+  [data-template='hearth'] .hh-wall .content-wall--grid:has(> :first-child:nth-last-child(2n)) > .content-wall__item:last-child {
     grid-column: span 2;
   }
 }
@@ -1543,13 +1539,13 @@ html[data-template='hearth'] body {
     --hh-wall-cols: 4;
     --hh-wall-row: 10.5rem;
   }
-  /* Four columns, lead tile 2x2: close the last row whatever the photo count (photos only). */
-  [data-template='hearth'] .hh-wall .content-wall--grid:not(:has(.content-wall__item--instagram)):has(> :first-child:nth-last-child(4n + 2)) > :nth-child(7) {
+  /* Four columns, lead tile 2x2: close the last row whatever the tile count. */
+  [data-template='hearth'] .hh-wall .content-wall--grid:has(> :first-child:nth-last-child(4n + 2)) > :nth-child(7) {
     grid-column: span 2;
     grid-row: span 2;
   }
-  [data-template='hearth'] .hh-wall .content-wall--grid:not(:has(.content-wall__item--instagram)):has(> :first-child:nth-last-child(4n + 3)) > :nth-last-child(-n + 2),
-  [data-template='hearth'] .hh-wall .content-wall--grid:not(:has(.content-wall__item--instagram)):has(> :first-child:nth-last-child(4n + 4)) > :last-child {
+  [data-template='hearth'] .hh-wall .content-wall--grid:has(> :first-child:nth-last-child(4n + 3)) > :nth-last-child(-n + 2),
+  [data-template='hearth'] .hh-wall .content-wall--grid:has(> :first-child:nth-last-child(4n + 4)) > :last-child {
     grid-column: span 2;
   }
   [data-template='hearth'] .hh-quotes {

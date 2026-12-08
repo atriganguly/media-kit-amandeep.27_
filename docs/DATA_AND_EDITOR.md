@@ -9,7 +9,7 @@ in-page editor safe. The binding rules are in [AGENTS.md](../AGENTS.md).
 |---|---|
 | `meta.palette?` | Wine palette id (`src/templates/palettes.ts`). Used only by designs that offer palettes. |
 | `expanded?` | Shared "extra pages" block used by every design: story (`storyHeadline`, `storyParagraphs`, `pullQuote`, `values`, `milestones`), numbers (`extendedMetrics`, `growthLabel`, `growth`, `growthNote`), proof (`testimonials`, `recognition`), working together (`process`, `faqs`) and `contentWall`. |
-| `expanded.contentWall[]` | `{ id, image, imageAlt, instagramUrl, caption }`. A non-empty `instagramUrl` shows the post as an Instagram embed; otherwise `image` shows. |
+| `expanded.contentWall[]` | `{ id, image, imageAlt, instagramUrl, caption }`. A valid `instagramUrl` makes the tile open the post in an on-page player, with `image` as its optional cover; otherwise `image` shows. |
 
 - `src/data/expanded.ts`: `EMPTY_EXPANDED` (blank defaults, one blank item per list) and
   `resolveExpanded(data.expanded)` (merge over the defaults; use it in components).
@@ -27,7 +27,7 @@ The editor (`src/admin/`) edits the JSON tree generically, so data shapes must f
    published kit or in a design's sample kit (`newListItem` in `src/admin/lib/jsonTree.ts`).
    New items get a fresh short code (`id`) automatically.
 3. No enums, unions, `null` or mixed types. Derive behaviour from which field is filled
-   (e.g. `instagramUrl` non-empty = embed); use booleans for switches.
+   (e.g. `instagramUrl` non-empty = playable post); use booleans for switches.
 4. Photos are recognised by key name only: `heroImage, heroPortraitUrl, ogImage, logo, logoUrl,
    image, imageUrl, avatar` (`IMAGE_FIELD_KEYS` = `IMAGE_KEYS`, a test keeps them equal). Values
    are `./images/<file>` (uploads; `images/<file>` is accepted too) or `https://` links.
@@ -40,7 +40,7 @@ The editor (`src/admin/`) edits the JSON tree generically, so data shapes must f
 8. Instagram links go through `parseInstagramUrl` (`src/utils/instagram.ts`): only
    `https://(www.)instagram.com/(p|reel|reels|tv)/<code>/` (optionally after `/<username>`),
    query/hash stripped. Pasted embed code is rejected. Embeds are built from the parsed code
-   (`embedUrl` = `.../<kind>/<code>/embed/captioned/`), never from user HTML.
+   (`embedUrl` = `.../<kind>/<code>/embed/captioned/`; the player uses `.../embed/`), never from user HTML.
 
 ### Older kits and drafts
 

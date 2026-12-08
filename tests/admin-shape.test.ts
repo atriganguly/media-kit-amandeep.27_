@@ -197,7 +197,7 @@ describe('extra page labels', () => {
     }
     assert.equal(
       friendlyKey('instagramUrl', 'contentWall'),
-      'Instagram post or reel link — paste the link and it appears like it does on Instagram',
+      'Instagram post or reel link — visitors tap the tile to watch it on your page. A photo here is its cover (optional)',
     );
     assert.equal(friendlyKey('palette', 'meta'), 'Colour palette');
   });

@@ -118,7 +118,7 @@ export const boldExtra = {
   feed: {
     eyebrow: 'On the grid',
     title: 'The feed',
-    blurb: 'Recent Reels and posts. Instagram links play right here.',
+    blurb: 'Recent Reels and posts. Tap an Instagram post to watch it here.',
     proof: 'What brands say',
   },
   rates: {

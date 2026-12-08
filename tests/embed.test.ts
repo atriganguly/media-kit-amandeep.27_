@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import {
   clampEmbedHeight,
+  cropEmbed,
   EMBED_MAX_HEIGHT,
   EMBED_MIN_HEIGHT,
   instagramEmbedSrc,
@@ -90,6 +91,13 @@ describe('Instagram embed helpers', () => {
     ]) {
       assert.equal(parseMeasureMessage(bad), null, JSON.stringify(bad)?.slice(0, 40));
     }
+  });
+
+  it('cropEmbed keeps only the media, or nothing when the shape is implausible', () => {
+    assert.deepEqual(cropEmbed(607, 400), { top: 54, height: 400 });
+    assert.deepEqual(cropEmbed(707, 400), { top: 54, height: 500 });
+    assert.equal(cropEmbed(300, 400), null);
+    assert.equal(cropEmbed(1100, 326), null);
   });
 
   it('clampEmbedHeight keeps heights in 300..1100', () => {

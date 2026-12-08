@@ -18,7 +18,7 @@ Register in `src/templates/meta.ts` (order = picker order) and `registry.tsx`; C
 ```ts
 import { KitPage, PageNav, numberPages, filledItems, hasText } from '../../pages';
 import { Reveal, CountUp, Marquee, ScrollProgress, Parallax, TiltCard, useInView, imageLoading } from '../../motion';
-import { ContentWall, InstagramEmbed, InstagramGlyph, wallItems } from '../../embed';
+import { ContentWall, InstagramGlyph, wallItems } from '../../embed';
 import { SectionHead, StatTile, AreaChart, Sparkline, BarList, Donut, ScriptAccent } from '../../ui';
 import { SkipLink, DemoRibbon, PrintFooter, AdminLink, KitUtilityBar, KitRates } from '../shared';
 import { resolveExpanded } from '../../data/expanded';   // ExpandedData with blank defaults
@@ -61,7 +61,7 @@ const pages = numberPages([
 ## 5. Content wall + Instagram (`src/embed`)
 - Data: `expanded.contentWall: ContentWallItem[]` (`{ id, image, imageAlt, instagramUrl, caption }`). A valid IG link (post/reel/tv) wins; otherwise the image; blank rows are skipped. `wallItems(items)` is the pure filter.
 - `<ContentWall items={x.contentWall} layout="masonry|grid|row" reveal="fade-up" labels={...} label="Selected work" renderImage={(entry, i) => ...} />`. Vars: `--wall-columns`, `--wall-gap`, `--wall-radius`, `--wall-min`. Classes: `.content-wall`, `.content-wall__item--image|--instagram`, `.wall-image__img`, `.wall-image__caption`.
-- `<InstagramEmbed url caption captioned labels />`: Instagram's own `/embed/captioned/` iframe in a white card (max 540px), mounted 300px before view, IG-style skeleton, 8s timeout to an "Open on Instagram" card, height from IG `MEASURE` messages (origin + source checked, clamp 300-1100). Print: static card (kind, `instagram.com/<kind>/<code>`, QR in the design's QR colours, caption). Not mounted under automation (PDF build never waits on Instagram).
+- Instagram posts are drawn with your `renderImage` tile (`item.image` is the optional cover; without one a blank 4:5 image is passed), so tiles need no Instagram styling. Give the tile image a fixed `aspect-ratio`. A click opens the on-page player: Instagram's `/embed/` iframe clipped to the media (`cropEmbed`, fixed header/footer heights, full embed when the shape is implausible), loaded only then. Print: the cover tile as a link, or without a cover a card (short link, QR, caption).
 - Never accept pasted embed HTML or load `embed.js`. Never use Instagram CDN image URLs (they expire and break the PDF build).
 - Copy: pass `labels={{ open, loading, frameTitle, post, reel, video }}` from your `copy.ts`.
 - Images: use `loading={imageLoading()}` for below-the-fold images (lazy for visitors, eager in the PDF build). Hero: eager + `fetchPriority="high"` + width/height.
@@ -123,8 +123,8 @@ Do not `npm run build` into `dist/` while others work; use `npx vite build --out
 Shoot with Playwright + system Edge (bundled Chromium may be missing):
 ```js
 import { chromium } from 'playwright';
-const b = await chromium.launch({ channel: 'msedge' });            // automation => motion off, embeds static
-// add args: ['--disable-blink-features=AutomationControlled'] to see motion + live embeds
+const b = await chromium.launch({ channel: 'msedge' });            // automation => motion off
+// add args: ['--disable-blink-features=AutomationControlled'] to see motion
 const p = await b.newPage({ viewport: { width: 1440, height: 900 } });
 await p.goto('http://localhost:51xx/?preview=<id>', { waitUntil: 'networkidle' });
 await p.screenshot({ path: 'out/1440.png', fullPage: true });       // also 390 wide

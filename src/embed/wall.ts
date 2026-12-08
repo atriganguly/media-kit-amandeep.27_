@@ -50,6 +50,20 @@ export function instagramEmbedSrc(link: InstagramLink, captioned = true): string
   return captioned ? link.embedUrl : `${link.canonicalUrl}embed/`;
 }
 
+/** Fixed parts of Instagram's uncaptioned embed (px), measured at 326-540px wide. */
+export const EMBED_HEADER_HEIGHT = 54;
+export const EMBED_FOOTER_HEIGHT = 153;
+
+/**
+ * Which slice of the uncaptioned embed is the photo or video, from the height Instagram reports.
+ * Null when the result is not a plausible media shape, so the whole embed is shown instead.
+ */
+export function cropEmbed(height: number, width: number): { top: number; height: number } | null {
+  const media = height - EMBED_HEADER_HEIGHT - EMBED_FOOTER_HEIGHT;
+  const ratio = media / width;
+  return ratio >= 0.5 && ratio <= 1.8 ? { top: EMBED_HEADER_HEIGHT, height: media } : null;
+}
+
 /** Height (px) from an Instagram embed `MEASURE` postMessage payload (JSON string or object). */
 export function parseMeasureMessage(data: unknown): number | null {
   let msg: unknown = data;

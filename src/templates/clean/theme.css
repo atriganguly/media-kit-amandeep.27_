@@ -1243,6 +1243,11 @@ html[data-template="clean"] .cl-tile img {
   height: auto;
   transition: scale 900ms var(--reveal-ease);
 }
+/* Instagram covers keep the tile shape whatever the photo's own proportions. */
+html[data-template="clean"] .ig-tile .cl-tile img {
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
 html[data-template="clean"] .cl-tile:hover img {
   scale: 1.035;
 }

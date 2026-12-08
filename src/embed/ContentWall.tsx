@@ -3,7 +3,8 @@ import { imageLoading } from '../motion/env';
 import { Reveal, type RevealVariant } from '../motion/Reveal';
 import type { ContentWallItem } from '../types/mediaKit';
 import './embed.css';
-import { InstagramEmbed, type EmbedLabels } from './InstagramEmbed';
+import { InstagramTile } from './InstagramTile';
+import type { EmbedLabels } from './labels';
 import { wallItems, type WallEntry } from './wall';
 
 export type WallLayout = 'masonry' | 'grid' | 'row';
@@ -12,7 +13,7 @@ export interface ContentWallProps {
   items: readonly ContentWallItem[] | undefined;
   /** masonry = CSS columns (default); grid = equal cells; row = horizontal swipe on screen, grid in print. */
   layout?: WallLayout;
-  /** Custom renderer for uploaded images (default: figure + img + caption). */
+  /** Custom renderer for photo tiles, also used for Instagram posts (default: figure + img + caption). */
   renderImage?: (entry: Extract<WallEntry, { kind: 'image' }>, index: number) => ReactNode;
   /** Reveal each tile as it scrolls in (default 'fade-up'; false = none). */
   reveal?: RevealVariant | false;
@@ -35,13 +36,13 @@ export function ContentWall({ items, layout = 'masonry', renderImage, reveal = '
     <ul className={['content-wall', `content-wall--${layout}`, className].filter(Boolean).join(' ')} aria-label={label}>
       {entries.map((entry, index) => {
         const key = entry.item.id || `wall-${index}`;
+        const tile = (item: ContentWallItem) =>
+          renderImage ? renderImage({ kind: 'image', item }, index) : <WallImage item={item} />;
         const body =
           entry.kind === 'instagram' ? (
-            <InstagramEmbed url={entry.item.instagramUrl} caption={entry.item.caption} labels={labels} />
-          ) : renderImage ? (
-            renderImage(entry, index)
+            <InstagramTile item={entry.item} link={entry.link} render={tile} labels={labels} />
           ) : (
-            <WallImage item={entry.item} />
+            tile(entry.item)
           );
         const cls = `content-wall__item content-wall__item--${entry.kind} avoid-break`;
         return reveal ? (
